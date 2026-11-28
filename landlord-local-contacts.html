@@ -1,128 +1,134 @@
 <!-- landlord-local-contacts.html -->
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<link rel="stylesheet" href="app.css">
-<style>
-header.app { background: #D7DDD7; }
-.header-divider { border-top: 1px solid #C5D0C8; }
-body { background: #D7DDD7; }
-  nav.app-nav a.back-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid rgba(32,63,53,.22);
-  background: rgba(255,255,255,.57);
-  border-radius: 999px;
-  padding: 12px 18px;
-  color: #203f35;
-  text-decoration: none;
-  font-size: 13px;
-}
-</style>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Landlord & Local Contacts - Customer Dashboard</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body { background: #E0E8E1; }
+header.app { background: #E0E8E1; }
+.page-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:112px;padding:20px 0 22px;margin-bottom:35px;border-bottom:1px solid #e6e6e1}
+.brand-home{display:inline-flex;align-items:center;text-decoration:none}
+.page-logo{display:block;width:clamp(228px,30vw,355px);height:auto}
+.dashboard-return{display:inline-flex;gap:10px;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #c8d7cd;border-radius:999px;padding:13px 23px;min-height:46px;color:#264a3e;text-decoration:none;font-size:14px;font-weight:600;background:#fff}
+.thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px;min-width:0;width:100%;box-sizing:border-box}
+.thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;box-sizing:border-box}
+.thumb.filled{background:#fff}
+.thumb.empty{border-style:dashed;color:#717B75;cursor:default}
+.thumb strong{display:block;color:#223E35;font-size:11px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thumb span{font-size:10px;line-height:1.3;color:#717B75}
+@media(max-width:700px){.thumb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 40px)}
+dialog .dlg-body{padding:24px}
+dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
+dialog .fld:first-of-type{margin-top:8px}
+dialog input[type=text],dialog input[type=email],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
+dialog textarea{min-height:70px}
+dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
+.limit-note{font-size:12px;color:#717B75;margin:6px 0 0}
+</style>
 </head>
 <body>
-<header class="app"><div class="wrap bar">
-<a class="brand-mini" href="dashboard.html"><img src="3PromisesThailand_Icon.svg" alt=""> 3PromisesThailand</a>
-<nav class="app-nav"><a href="dashboard.html" class="back-home">← Back to Dashboard</a></nav>
-</div><div class="wrap"><hr class="header-divider"></div></header>
 <main class="page"><div class="wrap">
-<p class="crumb">Customer Dashboard / Landlord & Local Contacts</p>
+<header class="app">
+<div class="page-topbar">
+<a class="brand-home" href="/"><img class="page-logo" alt="3PromisesUS" src="../logo-v26-dark.svg"></a>
+<a class="dashboard-return" href="dashboard.html">← Back to Dashboard</a>
+</div>
+</header>
 <h1>Landlord & Local Contacts</h1>
-<p class="panel-desc"><strong>The people, places, and activities that make up your life in Thailand.</strong><br>Keep a record of the people you know, places you frequent, and activities you enjoy in Thailand. If something happens to you, this information may help your designated contacts and appropriate authorities understand your local connections, identify people who know you, and know where to begin.</p>
-<p><a class="back" href="dashboard.html">← Back to Dashboard</a></p>
 
-<div class="sage-note"><strong>Your information. Your choice.</strong><br>All information is optional. The customer decides how much information to provide, and can update or delete it at any time.</div>
-
-<div class="ll-tabs">
-<button type="button" class="ll-tab active" data-tab="people">People</button>
-<button type="button" class="ll-tab" data-tab="places">Places</button>
-<button type="button" class="ll-tab" data-tab="activities">Activities</button>
+<div class="panel">
+<h3>Add a local contact</h3>
+<p class="panel-desc">Keep landlord and trusted local contacts in one place. Demo only — nothing is saved.</p>
+<button type="button" class="btn-save" id="open-new">+ New Contact</button>
 </div>
 
-<div class="panel" id="tab-people">
-<h3>People You Know</h3>
-<label>Type of contact<select class="financial-select" name="p-type"><option value="">Select type</option><option>Landlord</option><option>Property Manager</option><option>Roommate / Housemate</option><option>Neighbor</option><option>Local Friend</option><option>Girlfriend / Boyfriend / Romantic Partner</option><option>Recent Acquaintance / Someone Recently Met</option><option>Other</option></select></label>
-<label>Full name or nickname<input class="financial-input" name="p-name" autocomplete="off"></label>
-<label>Relationship / Connection<input class="financial-input" name="p-rel" autocomplete="off"></label>
-<label>Address or general location<textarea class="financial-textarea" name="p-addr" rows="2"></textarea></label>
-<div class="fin-grid">
-<label>Phone number<input class="financial-input" name="p-phone"></label>
-<label>Email address<input class="financial-input" name="p-email"></label>
-<label>LINE ID<input class="financial-input" name="p-line"></label>
-<label>WhatsApp<input class="financial-input" name="p-wa"></label>
-</div>
-<label>Where or how you met<input class="financial-input" name="p-met"></label>
-<label>Additional notes<textarea class="financial-textarea" name="p-notes" rows="3"></textarea></label>
-<label>Photo uploads (optional)<input type="file" name="p-photos" accept=".jpg,.jpeg,.png,.webp" multiple></label>
-<div class="action-row"><div class="action-main">
-<button type="button" class="btn-save">Save</button>
-<button type="button" class="btn-add">Add Another</button>
-</div><button type="button" class="btn-delete">Delete</button></div>
-<h4>Saved People</h4>
-<div class="saved-grid"><p class="saved-sub">No people saved yet.</p></div>
+<div class="panel">
+<h3>Saved Landlord &amp; Local Contacts</h3>
+<p class="panel-desc">Click a thumbnail to view, edit, save, or delete. Demo only.</p>
+<div class="thumb-grid" id="thumbs"></div>
 </div>
 
-<div class="panel" id="tab-places" style="display:none;">
-<h3>Places You Visit</h3>
-<label>Type of place<select class="financial-select" name="pl-type"><option value="">Select type</option><option>Restaurant</option><option>Café / Coffee Shop</option><option>Bar / Pub</option><option>Shopping Center / Store</option><option>Market</option><option>Gym / Fitness Center</option><option>Social Club</option><option>Entertainment Venue</option><option>Regular Gathering Place</option><option>Other</option></select></label>
-<label>Business or place name<input class="financial-input" name="pl-name"></label>
-<label>Address or general location<textarea class="financial-textarea" name="pl-addr" rows="2"></textarea></label>
-<label>Contact person<input class="financial-input" name="pl-contact"></label>
-<div class="fin-grid">
-<label>Phone number<input class="financial-input" name="pl-phone"></label>
-<label>Email address<input class="financial-input" name="pl-email"></label>
-<label>LINE ID<input class="financial-input" name="pl-line"></label>
-<label>WhatsApp<input class="financial-input" name="pl-wa"></label>
+<div class="panel">
+<h3>&nbsp;</h3>
+<p class="panel-desc"></p>
 </div>
-<label>Website<input class="financial-input" name="pl-web" placeholder="https://"></label>
-<label>Additional notes<textarea class="financial-textarea" name="pl-notes" rows="3"></textarea></label>
-<label>Photo uploads (optional)<input type="file" name="pl-photos" accept=".jpg,.jpeg,.png,.webp" multiple></label>
-<div class="action-row"><div class="action-main">
-<button type="button" class="btn-save">Save</button>
-<button type="button" class="btn-add">Add Another</button>
-</div><button type="button" class="btn-delete">Delete</button></div>
-<h4>Saved Places</h4>
-<div class="saved-grid"><p class="saved-sub">No places saved yet.</p></div>
-</div>
-
-<div class="panel" id="tab-activities" style="display:none;">
-<h3>Activities & Interests</h3>
-<label>Activity or interest<input class="financial-input" name="a-name"></label>
-<label>Organization, club, or group<input class="financial-input" name="a-org"></label>
-<label>Meeting place or address<textarea class="financial-textarea" name="a-addr" rows="2"></textarea></label>
-<label>Contact person<input class="financial-input" name="a-contact"></label>
-<div class="fin-grid">
-<label>Phone number<input class="financial-input" name="a-phone"></label>
-<label>Email address<input class="financial-input" name="a-email"></label>
-<label>LINE ID<input class="financial-input" name="a-line"></label>
-<label>WhatsApp<input class="financial-input" name="a-wa"></label>
-</div>
-<label>Additional notes<textarea class="financial-textarea" name="a-notes" rows="3"></textarea></label>
-<label>Photo uploads (optional)<input type="file" name="a-photos" accept=".jpg,.jpeg,.png,.webp" multiple></label>
-<div class="action-row"><div class="action-main">
-<button type="button" class="btn-save">Save</button>
-<button type="button" class="btn-add">Add Another</button>
-</div><button type="button" class="btn-delete">Delete</button></div>
-<h4>Saved Activities</h4>
-<div class="saved-grid"><p class="saved-sub">No activities saved yet.</p></div>
-</div>
-
-<div class="cream-note"><strong>Why this information matters</strong><p>If something happens to you in Thailand, the people trying to help may not know your local connections or familiar places. Keeping this information current may help authorized individuals and authorities identify useful contacts and locations when appropriate.</p></div>
 
 </div></main>
+
+<dialog id="ll-dialog">
+<div class="dlg-body">
+<h3 id="dlg-title">Contact</h3>
+<label class="fld" for="f-type">Contact type</label>
+<select id="f-type"><option>Landlord</option><option>Property Manager</option><option>Neighbor</option><option>Local Friend</option><option>Other</option></select>
+<label class="fld" for="f-name">Full name or nickname</label><input type="text" id="f-name">
+<label class="fld" for="f-phone">Phone</label><input type="text" id="f-phone">
+<label class="fld" for="f-email">Email</label><input type="email" id="f-email">
+<label class="fld" for="f-addr">Address or general location</label><textarea id="f-addr" rows="2"></textarea>
+<label class="fld" for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea>
+<div class="action-row"><div class="action-main">
+<button type="button" class="btn-save" id="dlg-save">Save</button>
+<button type="button" class="btn-add" id="dlg-delete">Delete</button>
+<button type="button" class="btn-add" id="dlg-close">Close</button>
+</div></div>
+</div>
+</dialog>
+
 <script>
-document.querySelectorAll('.ll-tab').forEach(function(t){
-  t.addEventListener('click', function(){
-    document.querySelectorAll('.ll-tab').forEach(function(x){ x.classList.remove('active'); });
-    t.classList.add('active');
-    ['people','places','activities'].forEach(function(k){
-      document.getElementById('tab-'+k).style.display = (k === t.dataset.tab) ? 'block' : 'none';
-    });
-  });
-});
+const samples = [
+{type:"Landlord",name:"Khun Malee",phone:"+66-81-555-0142",email:"",addr:"Bangkok condo, Building B",notes:"Sample landlord contact."},
+{type:"Property Manager",name:"Khun Som",phone:"+66-81-555-0198",email:"",addr:"Office near lobby",notes:"Sample manager contact."},
+{type:"Neighbor",name:"Anna",phone:"",email:"anna@example.com",addr:"Room next door",notes:"Sample neighbor."},
+{type:"Local Friend",name:"David",phone:"+66-81-555-0165",email:"",addr:"Chiang Mai",notes:"Sample local friend."}
+];
+let extra = [];
+let editing = -1;
+const thumbs = document.getElementById('thumbs');
+const dlg = document.getElementById('ll-dialog');
+function all(){ return [...samples, ...extra]; }
+function render(){
+thumbs.innerHTML="";
+const list = all();
+for(let i=0;i<8;i++){
+const b=document.createElement('button');
+if(i<list.length){b.className="thumb filled";b.innerHTML="<strong>"+list[i].name+"</strong><span>"+list[i].type+"</span>";b.onclick=()=>openEdit(i);}
+else{b.className="thumb empty";b.innerHTML="<strong>&nbsp;</strong><span>Empty</span>";}
+thumbs.appendChild(b);
+}
+}
+function openEdit(i){
+editing=i;const m=all()[i];
+document.getElementById('dlg-title').textContent=m.name||"Contact";
+document.getElementById('f-type').value=m.type||"Landlord";
+document.getElementById('f-name').value=m.name||"";
+document.getElementById('f-phone').value=m.phone||"";
+document.getElementById('f-email').value=m.email||"";
+document.getElementById('f-addr').value=m.addr||"";
+document.getElementById('f-notes').value=m.notes||"";
+dlg.showModal();
+}
+document.getElementById('open-new').onclick=()=>{
+editing=-1;
+document.getElementById('dlg-title').textContent="New contact";
+document.getElementById('f-type').value="Landlord";
+['f-name','f-phone','f-email','f-addr','f-notes'].forEach(id=>document.getElementById(id).value="");
+dlg.showModal();
+};
+document.getElementById('dlg-close').onclick=()=>dlg.close();
+document.getElementById('dlg-save').onclick=()=>{
+const m={type:document.getElementById('f-type').value,name:document.getElementById('f-name').value,phone:document.getElementById('f-phone').value,email:document.getElementById('f-email').value,addr:document.getElementById('f-addr').value,notes:document.getElementById('f-notes').value};
+if(editing<0){extra.push(m);}else if(editing<4){samples[editing]=m;}else{extra[editing-4]=m;}
+render();dlg.close();
+};
+document.getElementById('dlg-delete').onclick=()=>{
+if(editing>=4){extra.splice(editing-4,1);}
+else if(editing>=0){samples.splice(editing,1);}
+render();dlg.close();
+};
+render();
 </script>
 </body>
 </html>
