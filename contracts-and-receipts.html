@@ -13,13 +13,13 @@ header.app { background: #E0E8E1; }
 .brand-home{display:inline-flex;align-items:center;text-decoration:none}
 .page-logo{display:block;width:clamp(228px,30vw,355px);height:auto}
 .dashboard-return{display:inline-flex;gap:10px;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #c8d7cd;border-radius:999px;padding:13px 23px;min-height:46px;color:#264a3e;text-decoration:none;font-size:14px;font-weight:600;background:#fff}
-.thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
-.thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px;min-width:0;width:100%;box-sizing:border-box}
+.thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;box-sizing:border-box}
 .thumb.filled{background:#fff}
 .thumb.empty{border-style:dashed;color:#717B75;cursor:default}
 .thumb strong{display:block;color:#223E35;font-size:11px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .thumb span{font-size:10px;line-height:1.3;color:#717B75}
-@media(max-width:700px){.thumb-grid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:700px){.thumb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 40px)}
 dialog .dlg-body{padding:24px}
 dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
@@ -34,11 +34,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 <main class="page"><div class="wrap">
 <header class="app">
 <div class="page-topbar">
-<a class="brand-home" href="/"><img class="page-logo" alt="3PromisesThailand" src="3PromisesThailand_Logo_Horizontal_Refined.svg"></a>
+<a class="brand-home" href="/"><img class="page-logo" alt="3PromisesUS" src="logo-v26-dark.svg"></a>
 <a class="dashboard-return" href="dashboard.html">← Back to Dashboard</a>
 </div>
 </header>
-<p class="crumb">Customer Dashboard / Contracts and Receipts</p>
 <h1>Contracts and Receipts</h1>
 
 <div class="panel">
