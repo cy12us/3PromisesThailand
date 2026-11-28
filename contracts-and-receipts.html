@@ -1,89 +1,136 @@
 <!-- contracts-and-receipts.html -->
 <!doctype html>
-<html>
+<html lang="en">
 <head>
-<link rel="stylesheet" href="app.css">
-<style>
-header.app { background: #FFFFFF; }
-.header-divider { border-top: 1px solid #E1E4DE; }
-body { background: #FFFFFF; }
-  nav.app-nav a.back-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  border: 1px solid rgba(32,63,53,.22);
-  background: rgba(255,255,255,.57);
-  border-radius: 999px;
-  padding: 12px 18px;
-  color: #203f35;
-  text-decoration: none;
-  font-size: 13px;
-}
-</style>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contracts and Receipts - Customer Dashboard</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body { background: #E0E8E1; }
+header.app { background: #E0E8E1; }
+.page-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:112px;padding:20px 0 22px;margin-bottom:35px;border-bottom:1px solid #e6e6e1}
+.brand-home{display:inline-flex;align-items:center;text-decoration:none}
+.page-logo{display:block;width:clamp(228px,30vw,355px);height:auto}
+.dashboard-return{display:inline-flex;gap:10px;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #c8d7cd;border-radius:999px;padding:13px 23px;min-height:46px;color:#264a3e;text-decoration:none;font-size:14px;font-weight:600;background:#fff}
+.thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
+.thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.thumb.filled{background:#fff}
+.thumb.empty{border-style:dashed;color:#717B75;cursor:default}
+.thumb strong{display:block;color:#223E35;font-size:11px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thumb span{font-size:10px;line-height:1.3;color:#717B75}
+@media(max-width:700px){.thumb-grid{grid-template-columns:repeat(4,1fr)}}
+dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 40px)}
+dialog .dlg-body{padding:24px}
+dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
+dialog .fld:first-of-type{margin-top:8px}
+dialog input[type=text],dialog input[type=number],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
+dialog textarea{min-height:70px}
+dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
+.limit-note{font-size:12px;color:#717B75;margin:6px 0 0}
+</style>
 </head>
 <body>
-<header class="app"><div class="wrap bar">
-<a class="brand-mini" href="dashboard.html"><img src="3PromisesThailand_Icon.svg" alt=""> 3PromisesThailand</a>
-<nav class="app-nav"><a href="dashboard.html" class="back-home">← Back to Dashboard</a></nav>
-</div><div class="wrap"><hr class="header-divider"></div></header>
 <main class="page"><div class="wrap">
+<header class="app">
+<div class="page-topbar">
+<a class="brand-home" href="/"><img class="page-logo" alt="3PromisesThailand" src="3PromisesThailand_Logo_Horizontal_Refined.svg"></a>
+<a class="dashboard-return" href="dashboard.html">← Back to Dashboard</a>
+</div>
+</header>
 <p class="crumb">Customer Dashboard / Contracts and Receipts</p>
 <h1>Contracts and Receipts</h1>
-<p><a class="back" href="dashboard.html">← Back to Dashboard</a></p>
-<div class="panel" id="arrangements-panel">
-<h3>Your Service Arrangements</h3>
-<p class="panel-desc">Keep a record of services you've arranged and paid for with independent providers.</p>
 
-<div class="arrangement" data-arrangement="1">
-<h4>Arrangement 1</h4>
-<label>Company name<input type="text" name="arr1-company" autocomplete="off"></label>
-<label>Company address<textarea name="arr1-address" rows="2"></textarea></label>
-<label>Salesperson / Contact name<input type="text" name="arr1-contact" autocomplete="off"></label>
-<label>Contact phone number<input type="tel" name="arr1-phone" autocomplete="off"></label>
-
-<label>Description of contracted service<textarea name="arr1-service" rows="3" placeholder="What the provider agreed to deliver"></textarea></label>
-
-<div class="check-group">
-<h5>Payment 1</h5>
-<label>Amount paid<input type="number" name="arr1-amount-1" step="0.01" min="0" placeholder="0.00"></label>
-<label>Currency<select name="arr1-currency-1"><option>THB</option><option>USD</option><option>Other</option></select></label>
-<label>Date paid<input type="date" name="arr1-date-1"></label>
-<label>Payment method<select name="arr1-method-1" class="pay-method"><option value="">Select method</option><option>Bank Transfer</option><option>Cashier's Check</option><option>Cash</option><option>Credit / Debit Card</option><option>Other</option></select></label>
-<label class="other-method" style="display:none;">Please specify payment method<input type="text" name="arr1-method-other-1"></label>
-<label>Payment reference / transaction number (optional)<input type="text" name="arr1-ref-1" placeholder="Transfer ref, check number"></label>
-<label>Payment receipt<input type="file" name="arr1-receipt-1" accept=".pdf,.jpg,.jpeg,.png,.webp" multiple></label>
+<div class="panel">
+<h3>Add a contract or receipt</h3>
+<p class="panel-desc">Keep a record of services you've arranged and paid for with independent providers. Demo only — nothing is saved.</p>
+<button type="button" class="btn-save" id="open-new">+ New Arrangement</button>
 </div>
 
-<button type="button" class="btn-add add-payment">+ Add Another Payment</button>
-
-<div class="check-group">
-<h5>Contracts</h5>
-<label>Signed contract (optional)<input type="file" name="arr1-contract" accept=".pdf,.jpg,.jpeg,.png,.webp" multiple></label>
+<div class="panel">
+<h3>Saved Contracts &amp; Receipts</h3>
+<p class="panel-desc">Click a thumbnail to view, edit, save, or delete. Demo only.</p>
+<div class="thumb-grid" id="thumbs"></div>
 </div>
 
-<label>Notes<textarea name="arr1-notes" rows="3" placeholder="Notes about this transaction"></textarea></label>
-
-<div class="action-row">
-<div class="action-main">
-<button type="button" class="btn-save"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5 11-11"/></svg> Save Arrangement</button>
-<button type="button" class="btn-add"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Add Another</button>
-</div>
-<button type="button" class="btn-delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg> Delete Arrangement</button>
-</div>
+<div class="panel">
+<h3>&nbsp;</h3>
+<p class="panel-desc"></p>
 </div>
 
-<p class="panel-foot">3PromisesThailand does not collect payments for independent providers. These records help verify what was arranged, what was paid, and what documents are available.</p>
-</div>
 </div></main>
+
+<dialog id="cr-dialog">
+<div class="dlg-body">
+<h3 id="dlg-title">Arrangement</h3>
+<label class="fld" for="f-company">Company name</label><input type="text" id="f-company">
+<label class="fld" for="f-contact">Salesperson / Contact name</label><input type="text" id="f-contact">
+<label class="fld" for="f-service">Description of contracted service</label><textarea id="f-service" rows="2"></textarea>
+<label class="fld" for="f-amount">Amount paid</label><input type="number" id="f-amount" step="0.01" min="0">
+<label class="fld" for="f-date">Date paid</label><input type="date" id="f-date">
+<label class="fld" for="f-files">Payment receipt / Signed contract</label><input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
+<p class="limit-note">Attachments count toward your 10GB limit. Demo only — files are not uploaded.</p>
+<label class="fld" for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea>
+<div class="action-row"><div class="action-main">
+<button type="button" class="btn-save" id="dlg-save">Save</button>
+<button type="button" class="btn-add" id="dlg-delete">Delete</button>
+<button type="button" class="btn-add" id="dlg-close">Close</button>
+</div></div>
+</div>
+</dialog>
+
 <script>
-document.querySelectorAll('.pay-method').forEach(function(sel){
-  sel.addEventListener('change', function(){
-    var other = sel.closest('.check-group').querySelector('.other-method');
-    if(other) other.style.display = sel.value === 'Other' ? 'block' : 'none';
-  });
-});
+const samples = [
+{company:"Bangkok Memorial Services",contact:"Khun Nid",service:"Pre-arranged cremation service",amount:"45000",date:"2025-08-12",notes:"Contract signed and paid in full. Copy in files."},
+{company:"Mu much Insurance",contact:"Agent Somchai",service:"Life insurance policy",amount:"12000",date:"2026-01-15",notes:"Annual premium receipt."},
+{company:"Bumrungrad Hospital",contact:"Billing Dept",service:"Health checkup package",amount:"18500",date:"2026-03-02",notes:"Receipt for annual checkup."},
+{company:"SCB Bank",contact:"Branch manager",service:"Safe deposit box rental",amount:"2500",date:"2026-05-20",notes:"Yearly rental receipt."}
+];
+let extra = [];
+let editing = -1;
+const thumbs = document.getElementById('thumbs');
+const dlg = document.getElementById('cr-dialog');
+function all(){ return [...samples, ...extra]; }
+function render(){
+thumbs.innerHTML="";
+const list = all();
+for(let i=0;i<8;i++){
+const b=document.createElement('button');
+if(i<list.length){b.className="thumb filled";b.innerHTML="<strong>"+list[i].company+"</strong><span>View</span>";b.onclick=()=>openEdit(i);}
+else{b.className="thumb empty";b.innerHTML="<strong>&nbsp;</strong><span>Empty</span>";}
+thumbs.appendChild(b);
+}
+}
+function openEdit(i){
+editing=i;const m=all()[i];
+document.getElementById('dlg-title').textContent=m.company||"Arrangement";
+document.getElementById('f-company').value=m.company||"";
+document.getElementById('f-contact').value=m.contact||"";
+document.getElementById('f-service').value=m.service||"";
+document.getElementById('f-amount').value=m.amount||"";
+document.getElementById('f-date').value=m.date||"";
+document.getElementById('f-notes').value=m.notes||"";
+dlg.showModal();
+}
+document.getElementById('open-new').onclick=()=>{
+editing=-1;
+document.getElementById('dlg-title').textContent="New arrangement";
+['f-company','f-contact','f-service','f-amount','f-date','f-notes'].forEach(id=>document.getElementById(id).value="");
+document.getElementById('f-files').value="";
+dlg.showModal();
+};
+document.getElementById('dlg-close').onclick=()=>dlg.close();
+document.getElementById('dlg-save').onclick=()=>{
+const m={company:document.getElementById('f-company').value,contact:document.getElementById('f-contact').value,service:document.getElementById('f-service').value,amount:document.getElementById('f-amount').value,date:document.getElementById('f-date').value,notes:document.getElementById('f-notes').value};
+if(editing<0){extra.push(m);}else if(editing<4){samples[editing]=m;}else{extra[editing-4]=m;}
+render();dlg.close();
+};
+document.getElementById('dlg-delete').onclick=()=>{
+if(editing>=4){extra.splice(editing-4,1);}
+else if(editing>=0){samples.splice(editing,1);}
+render();dlg.close();
+};
+render();
 </script>
 </body>
 </html>
