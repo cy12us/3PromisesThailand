@@ -22,9 +22,13 @@ header.app { background: #E0E8E1; }
 @media(max-width:700px){.thumb-grid{grid-template-columns:repeat(4,1fr)}}
 dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 40px)}
 dialog .dlg-body{padding:24px}
-dialog label{display:block;margin:12px 0 4px;font-size:13px;color:#223E35}
-dialog input,dialog textarea,dialog select{width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px}
+dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
+dialog .fld:first-of-type{margin-top:8px}
+dialog input[type=text],dialog input[type=email],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
 dialog textarea{min-height:110px}
+dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
+.date-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.limit-note{font-size:12px;color:#717B75;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -60,13 +64,20 @@ dialog textarea{min-height:110px}
 <dialog id="msg-dialog">
 <div class="dlg-body">
 <h3 id="dlg-title">Personal message</h3>
-<label>Recipient's name<input id="f-name"></label>
-<label>Recipient email<input id="f-email" type="email"></label>
-<label>Recipient LINE / contact<input id="f-line"></label>
-<label>Delivery method<select id="f-method"><option value="email">Email</option><option value="line">LINE, where supported</option></select></label>
-<label>Days after verification<input id="f-days" type="number" min="0"></label>
-<label>Future occasion (optional)<input id="f-occasion"></label>
-<label>Your message<textarea id="f-message"></textarea></label>
+<label class="fld" for="f-name">Recipient's name</label><input type="text" id="f-name">
+<label class="fld" for="f-email">Recipient email</label><input type="email" id="f-email">
+<label class="fld" for="f-line">Recipient LINE / contact</label><input type="text" id="f-line">
+<label class="fld" for="f-method">Delivery method</label>
+<select id="f-method"><option value="email">Email</option><option value="line">LINE, where supported</option></select>
+<label class="fld">Specific delivery date</label>
+<div class="date-row">
+<select id="f-month"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select>
+<select id="f-day"><option value="">Day</option></select>
+<select id="f-year"><option value="">Year</option></select>
+</div>
+<label class="fld" for="f-message">Your message</label><textarea id="f-message"></textarea>
+<label class="fld" for="f-files">Attachments</label><input type="file" id="f-files" multiple>
+<p class="limit-note">Attachments count toward your 10GB limit. Demo only — files are not uploaded.</p>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="dlg-save">Save</button>
 <button type="button" class="btn-add" id="dlg-delete">Delete</button>
@@ -77,15 +88,19 @@ dialog textarea{min-height:110px}
 
 <script>
 const samples = [
-{name:"Sarah Williams",email:"sarah.w@example.com",line:"",method:"email",days:"3",occasion:"",message:"My dearest Sarah, thank you for a lifetime of love and patience. If you are reading this, please know I loved you completely. Be kind to yourself, lean on family, and know I am at peace."},
-{name:"Maya",email:"",line:"",method:"email",days:"7",occasion:"",message:"Dear Maya, I broke your heart and I have regretted hurting you ever since. You deserved more patience and kindness than I gave. I am truly sorry, and I wish you only love and happiness."},
-{name:"Daniel Kim",email:"",line:"",method:"email",days:"7",occasion:"",message:"Dear Daniel, my old classmate and friend. I always wished we had kept in touch after school. You made those years better. I hope life was good to you."},
-{name:"James Carter",email:"",line:"",method:"email",days:"14",occasion:"",message:"Dear James, I was really bad to you and I am sorry. There is no excuse. I hope you can forgive me, and I wish you and your family well."}
+{name:"Sarah Williams",email:"sarah.w@example.com",line:"",method:"email",month:"",day:"",year:"",message:"My dearest Sarah, thank you for a lifetime of love and patience. If you are reading this, please know I loved you completely. Be kind to yourself, lean on family, and know I am at peace."},
+{name:"Maya",email:"",line:"",method:"email",month:"",day:"",year:"",message:"Dear Maya, I broke your heart and I have regretted hurting you ever since. You deserved more patience and kindness than I gave. I am truly sorry, and I wish you only love and happiness."},
+{name:"Daniel Kim",email:"",line:"",method:"email",month:"",day:"",year:"",message:"Dear Daniel, my old classmate and friend. I always wished we had kept in touch after school. You made those years better. I hope life was good to you."},
+{name:"James Carter",email:"",line:"",method:"email",month:"",day:"",year:"",message:"Dear James, I was really bad to you and I am sorry. There is no excuse. I hope you can forgive me, and I wish you and your family well."}
 ];
 let extra = [];
 let editing = -1;
 const thumbs = document.getElementById('thumbs');
 const dlg = document.getElementById('msg-dialog');
+const dSel=document.getElementById('f-day'),ySel=document.getElementById('f-year');
+for(let d=1;d<=31;d++){const o=document.createElement('option');o.textContent=d;o.value=d;dSel.appendChild(o);}
+const thisYear=new Date().getFullYear();
+for(let y=thisYear;y<=thisYear+30;y++){const o=document.createElement('option');o.textContent=y;o.value=y;ySel.appendChild(o);}
 function all(){ return [...samples, ...extra]; }
 function render(){
 thumbs.innerHTML="";
@@ -104,21 +119,24 @@ document.getElementById('f-name').value=m.name||"";
 document.getElementById('f-email').value=m.email||"";
 document.getElementById('f-line').value=m.line||"";
 document.getElementById('f-method').value=m.method||"email";
-document.getElementById('f-days').value=m.days||"";
-document.getElementById('f-occasion').value=m.occasion||"";
+document.getElementById('f-month').value=m.month||"";
+document.getElementById('f-day').value=m.day||"";
+document.getElementById('f-year').value=m.year||"";
 document.getElementById('f-message').value=m.message||"";
 dlg.showModal();
 }
 document.getElementById('open-new').onclick=()=>{
 editing=-1;
 document.getElementById('dlg-title').textContent="New personal message";
-['f-name','f-email','f-line','f-days','f-occasion','f-message'].forEach(id=>document.getElementById(id).value="");
+['f-name','f-email','f-line','f-message'].forEach(id=>document.getElementById(id).value="");
 document.getElementById('f-method').value="email";
+document.getElementById('f-month').value="";document.getElementById('f-day').value="";document.getElementById('f-year').value="";
+document.getElementById('f-files').value="";
 dlg.showModal();
 };
 document.getElementById('dlg-close').onclick=()=>dlg.close();
 document.getElementById('dlg-save').onclick=()=>{
-const m={name:document.getElementById('f-name').value,email:document.getElementById('f-email').value,line:document.getElementById('f-line').value,method:document.getElementById('f-method').value,days:document.getElementById('f-days').value,occasion:document.getElementById('f-occasion').value,message:document.getElementById('f-message').value};
+const m={name:document.getElementById('f-name').value,email:document.getElementById('f-email').value,line:document.getElementById('f-line').value,method:document.getElementById('f-method').value,month:document.getElementById('f-month').value,day:document.getElementById('f-day').value,year:document.getElementById('f-year').value,message:document.getElementById('f-message').value};
 if(editing<0){extra.push(m);}else if(editing<4){samples[editing]=m;}else{extra[editing-4]=m;}
 render();dlg.close();
 };
