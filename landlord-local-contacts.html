@@ -24,7 +24,7 @@ dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;wid
 dialog .dlg-body{padding:24px}
 dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
 dialog .fld:first-of-type{margin-top:8px}
-dialog input[type=text],dialog input[type=email],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
+dialog input[type=text],dialog input[type=email],dialog input[type=file],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
 dialog textarea{min-height:70px}
 dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
 .limit-note{font-size:12px;color:#717B75;margin:6px 0 0}
@@ -68,6 +68,8 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 <label class="fld" for="f-phone">Phone</label><input type="text" id="f-phone">
 <label class="fld" for="f-email">Email</label><input type="email" id="f-email">
 <label class="fld" for="f-addr">Address or general location</label><textarea id="f-addr" rows="2"></textarea>
+<label class="fld" for="f-files">Attachments</label><input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
+<p class="limit-note">Attachments count toward your 10GB limit. Demo only — files are not uploaded.</p>
 <label class="fld" for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="dlg-save">Save</button>
@@ -108,6 +110,7 @@ document.getElementById('f-phone').value=m.phone||"";
 document.getElementById('f-email').value=m.email||"";
 document.getElementById('f-addr').value=m.addr||"";
 document.getElementById('f-notes').value=m.notes||"";
+document.getElementById('f-files').value="";
 dlg.showModal();
 }
 document.getElementById('open-new').onclick=()=>{
@@ -115,6 +118,7 @@ editing=-1;
 document.getElementById('dlg-title').textContent="New contact";
 document.getElementById('f-type').value="Landlord";
 ['f-name','f-phone','f-email','f-addr','f-notes'].forEach(id=>document.getElementById(id).value="");
+document.getElementById('f-files').value="";
 dlg.showModal();
 };
 document.getElementById('dlg-close').onclick=()=>dlg.close();
