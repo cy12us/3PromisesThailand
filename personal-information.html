@@ -23,7 +23,12 @@ header.app { background: #E0E8E1; }
 #ec-thumbs .thumb.empty,#sc-thumbs .thumb.empty{border-style:dashed;color:#717B75;cursor:default}
 #ec-thumbs .thumb strong,#sc-thumbs .thumb strong{display:block;color:#223E35;font-size:11px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ec-thumbs .thumb span,#sc-thumbs .thumb span{font-size:10px;line-height:1.3;color:#717B75}
-@media(max-width:700px){.ec-row{flex-direction:column}.ec-label{flex:none}}
+@media(max-width:700px){.ec-row{flex-direction:column}.ec-label{flex:none}
+#ec-thumbs,#sc-thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+#ec-thumbs .thumb,#sc-thumbs .thumb{min-height:84px;padding:12px 10px}
+#ec-thumbs .thumb strong,#sc-thumbs .thumb strong{font-size:12px}
+#ec-thumbs .thumb span,#sc-thumbs .thumb span{font-size:11px}
+}
 dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 40px)}
 dialog .dlg-body{padding:24px}
 dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
