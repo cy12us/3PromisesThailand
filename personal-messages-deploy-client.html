@@ -1,0 +1,341 @@
+<!-- personal-messages-deploy-client.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Messages - Client View</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:#E0E8E1}header.app{background:#E0E8E1}
+.page-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:112px;padding:20px 0 22px;margin-bottom:35px;border-bottom:1px solid #e6e6e1}
+.brand-home{display:inline-flex;align-items:center;text-decoration:none}.page-logo{display:block;width:clamp(228px,30vw,355px);height:auto}
+.top-actions{display:flex;gap:10px;align-items:center}
+.dashboard-return,.view-switch{display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #c8d7cd;border-radius:999px;padding:12px 17px;min-height:44px;color:#264a3e;text-decoration:none;font-size:13px;font-weight:600;background:#fff}
+.thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
+.thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
+.thumb.filled{background:#fff}.thumb.empty{border-style:dashed;color:#717B75;cursor:default}
+.thumb strong{display:block;color:#223E35;font-size:11px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thumb span{font-size:10px;line-height:1.3;color:#717B75}
+@media(max-width:700px){.thumb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.top-actions{flex-wrap:wrap;justify-content:flex-end}.dashboard-return,.view-switch{padding:10px 12px;font-size:12px}}
+dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:560px;width:calc(100% - 40px)}
+dialog .dlg-body{padding:24px}dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
+dialog .fld:first-of-type{margin-top:8px}
+dialog input[type=text],dialog input[type=email],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
+dialog textarea{min-height:110px}dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
+.note{font-size:12px;line-height:1.5;color:#596b61;margin:9px 0 0}
+.status{font-size:13px;line-height:1.5;color:#395950;margin:12px 0 0}.status[data-state=error]{color:#9b3028}
+</style>
+</head>
+<body>
+<main class="page"><div class="wrap">
+<header class="app">
+  <div class="page-topbar">
+    <a class="brand-home" href="/" aria-label="3PromisesThailand home"><img class="page-logo" alt="3PromisesThailand" src="../logo-v26-dark.svg"></a>
+    <div class="top-actions">
+      <a class="view-switch" href="personal-messages-deploy-admin.html">Admin view</a>
+      <a class="dashboard-return" href="dashboard.html">← Back to Dashboard</a>
+    </div>
+  </div>
+</header>
+<p class="crumb">Customer Dashboard / Personal Messages / Client View</p>
+<h1>Personal Messages</h1>
+
+<div class="panel">
+  <h3>Enter your personal message</h3>
+  <p class="panel-desc">Write a message and choose the recipient who should receive it.</p>
+  <button type="button" class="btn-save" id="open-new">+ New Message</button>
+</div>
+
+<div class="panel">
+  <h3>Saved Messages</h3>
+  <p class="panel-desc">Select a message to view or edit it. Message contents are encrypted in this browser demo.</p>
+  <div class="thumb-grid" id="thumbs"></div>
+  <p class="status" id="page-status" role="status" aria-live="polite">Checking browser encryption…</p>
+</div>
+</div></main>
+
+<dialog id="msg-dialog">
+<div class="dlg-body">
+  <h3 id="dlg-title">Personal message</h3>
+  <label class="fld" for="f-name">Recipient's name</label><input type="text" id="f-name" autocomplete="name">
+  <label class="fld" for="f-email">Recipient email</label><input type="email" id="f-email" autocomplete="email">
+  <label class="fld" for="f-line">Recipient LINE / contact</label><input type="text" id="f-line">
+  <label class="fld" for="f-method">Delivery method</label>
+  <select id="f-method"><option value="email">Email</option><option value="line">LINE, where supported</option></select>
+  <label class="fld" for="f-date">Specific delivery date</label><input type="date" id="f-date">
+  <label class="fld" for="f-message">Your message</label><textarea id="f-message"></textarea>
+  <label class="fld" for="f-files">Attachments</label><input type="file" id="f-files" multiple>
+  <p class="note" id="attachment-note">Message text and selected attachments are encrypted in this browser demo. Recipient and delivery details are stored separately for the admin view.</p>
+  <p class="status" id="dialog-status" role="status" aria-live="polite"></p>
+  <div class="action-row"><div class="action-main">
+    <button type="button" class="btn-save" id="dlg-save">Encrypt &amp; Add</button>
+    <button type="button" class="btn-add" id="dlg-delete" hidden>Delete</button>
+    <button type="button" class="btn-add" id="dlg-close">Close</button>
+  </div></div>
+</div>
+</dialog>
+
+<script>
+(() => {
+'use strict';
+
+const STORAGE_KEY = '3pt-personal-messages-demo-v1';
+const KEY_PREFIX = '3pt-personal-message-key-v1:';
+let records = [];
+let editingId = null;
+let busy = false;
+
+const $ = id => document.getElementById(id);
+const thumbs = $('thumbs');
+const dialog = $('msg-dialog');
+const saveButton = $('dlg-save');
+const deleteButton = $('dlg-delete');
+const closeButton = $('dlg-close');
+const pageStatus = $('page-status');
+const dialogStatus = $('dialog-status');
+const fileInput = $('f-files');
+
+function setStatus(element, text, error = false) {
+  element.textContent = text;
+  element.dataset.state = error ? 'error' : '';
+}
+
+function randomId() {
+  return [...crypto.getRandomValues(new Uint8Array(16))]
+    .map(byte => byte.toString(16).padStart(2, '0')).join('');
+}
+
+function toBase64(bytes) {
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(binary);
+}
+
+function fromBase64(value) {
+  const binary = atob(value);
+  const bytes = new Uint8Array(binary.length);
+  for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+  return bytes;
+}
+
+function loadRecords() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (!Array.isArray(parsed)) throw new Error('Invalid demo record format.');
+    return parsed;
+  } catch {
+    throw new Error('Could not read the browser demo records. They may be unavailable or damaged.');
+  }
+}
+
+function saveRecords() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+async function getKey(id, create = false) {
+  const storageKey = KEY_PREFIX + id;
+  const encoded = sessionStorage.getItem(storageKey);
+
+  if (encoded) {
+    return crypto.subtle.importKey('raw', fromBase64(encoded), {name:'AES-GCM'}, false, ['encrypt','decrypt']);
+  }
+  if (!create) throw new Error('This message key is not available in this browser session.');
+
+  const rawKey = crypto.getRandomValues(new Uint8Array(32));
+  sessionStorage.setItem(storageKey, toBase64(rawKey));
+  return crypto.subtle.importKey('raw', rawKey, {name:'AES-GCM'}, false, ['encrypt','decrypt']);
+}
+
+async function encryptText(text, key) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext = await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(text));
+  return {iv:toBase64(iv), ciphertext:toBase64(new Uint8Array(ciphertext))};
+}
+
+async function decryptText(payload, key) {
+  const clear = await crypto.subtle.decrypt(
+    {name:'AES-GCM', iv:fromBase64(payload.iv)},
+    key,
+    fromBase64(payload.ciphertext)
+  );
+  return new TextDecoder().decode(clear);
+}
+
+async function encryptAttachment(file, key) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ciphertext = await crypto.subtle.encrypt(
+    {name:'AES-GCM', iv},
+    key,
+    await file.arrayBuffer()
+  );
+  return {
+    iv:toBase64(iv),
+    ciphertext:toBase64(new Uint8Array(ciphertext)),
+    size:file.size
+  };
+}
+
+function render() {
+  thumbs.replaceChildren();
+  for (let i = 0; i < 8; i++) {
+    const button = document.createElement('button');
+    button.type = 'button';
+
+    if (records[i]) {
+      button.className = 'thumb filled';
+      const name = document.createElement('strong');
+      name.textContent = records[i].recipientName || 'Recipient';
+      const label = document.createElement('span');
+      label.textContent = 'Encrypted message';
+      button.append(name, label);
+      button.addEventListener('click', () => openEdit(records[i].id));
+    } else {
+      button.className = 'thumb empty';
+      button.disabled = true;
+      const name = document.createElement('strong');
+      name.innerHTML = '&nbsp;';
+      const label = document.createElement('span');
+      label.textContent = 'Empty';
+      button.append(name, label);
+    }
+    thumbs.appendChild(button);
+  }
+}
+
+function setBusy(value) {
+  busy = value;
+  saveButton.disabled = value;
+  deleteButton.disabled = value;
+  closeButton.disabled = value;
+}
+
+function clearForm() {
+  ['f-name','f-email','f-line','f-message','f-date'].forEach(id => $(id).value = '');
+  $('f-method').value = 'email';
+  fileInput.value = '';
+}
+
+async function openEdit(id) {
+  if (busy) return;
+  const record = records.find(item => item.id === id);
+  if (!record) return;
+
+  try {
+    setStatus(dialogStatus, 'Decrypting this message in your browser…');
+    const key = await getKey(id);
+    const message = await decryptText(record.message, key);
+
+    editingId = id;
+    $('dlg-title').textContent = 'Message to ' + (record.recipientName || 'recipient');
+    $('f-name').value = record.recipientName || '';
+    $('f-email').value = record.recipientEmail || '';
+    $('f-line').value = record.lineContact || '';
+    $('f-method').value = record.method || 'email';
+    $('f-date').value = record.deliveryDate || '';
+    $('f-message').value = message;
+    fileInput.value = '';
+    $('attachment-note').textContent = (record.attachments || []).length
+      ? record.attachments.length + ' encrypted attachment(s) saved. New attachments will be encrypted when you save.'
+      : 'Message text and selected attachments are encrypted in this browser demo. Recipient and delivery details are stored separately for the admin view.';
+    saveButton.textContent = 'Encrypt & Save';
+    deleteButton.hidden = false;
+    setStatus(dialogStatus, '');
+    dialog.showModal();
+  } catch (error) {
+    setStatus(dialogStatus, error.message || 'Could not open this message.', true);
+    dialog.showModal();
+  }
+}
+
+$('open-new').addEventListener('click', () => {
+  if (busy) return;
+  editingId = null;
+  clearForm();
+  $('dlg-title').textContent = 'New personal message';
+  $('attachment-note').textContent = 'Message text and selected attachments are encrypted in this browser demo. Recipient and delivery details are stored separately for the admin view.';
+  saveButton.textContent = 'Encrypt & Add';
+  deleteButton.hidden = true;
+  setStatus(dialogStatus, '');
+  dialog.showModal();
+});
+
+closeButton.addEventListener('click', () => { if (!busy) dialog.close(); });
+dialog.addEventListener('close', () => { clearForm(); setStatus(dialogStatus, ''); });
+
+saveButton.addEventListener('click', async () => {
+  if (busy) return;
+  setBusy(true);
+  setStatus(dialogStatus, 'Encrypting message and attachments in this browser…');
+
+  try {
+    const id = editingId || randomId();
+    const key = await getKey(id, !editingId);
+    const encryptedMessage = await encryptText($('f-message').value, key);
+    const previous = editingId ? records.find(item => item.id === editingId) : null;
+    const attachments = previous ? [...(previous.attachments || [])] : [];
+
+    for (const file of fileInput.files) {
+      attachments.push(await encryptAttachment(file, key));
+    }
+
+    const record = {
+      id,
+      recipientName:$('f-name').value.trim(),
+      recipientEmail:$('f-email').value.trim(),
+      lineContact:$('f-line').value.trim(),
+      method:$('f-method').value,
+      deliveryDate:$('f-date').value,
+      message:encryptedMessage,
+      attachments,
+      updatedAt:new Date().toISOString()
+    };
+
+    if (editingId) records = records.map(item => item.id === editingId ? record : item);
+    else records.push(record);
+
+    saveRecords();
+    render();
+    setStatus(pageStatus, 'Saved. Message contents and attachments are encrypted in this browser demo. No email is sent.');
+    dialog.close();
+  } catch (error) {
+    setStatus(dialogStatus, error.message || 'Encryption or saving failed. The message was not saved.', true);
+  } finally {
+    setBusy(false);
+  }
+});
+
+deleteButton.addEventListener('click', () => {
+  if (busy || !editingId) return;
+  records = records.filter(item => item.id !== editingId);
+  sessionStorage.removeItem(KEY_PREFIX + editingId);
+  saveRecords();
+  render();
+  setStatus(pageStatus, 'Message deleted from this browser demo.');
+  dialog.close();
+});
+
+function initialize() {
+  if (!globalThis.crypto?.subtle || !crypto.getRandomValues) {
+    setStatus(pageStatus, 'Browser encryption is unavailable. Open this page over HTTPS in a supported browser.', true);
+    $('open-new').disabled = true;
+    return;
+  }
+
+  try {
+    records = loadRecords();
+    render();
+    setStatus(pageStatus, 'Message contents are encrypted in this browser demo. Recipient and delivery details remain visible to the admin view. No email is sent.');
+  } catch (error) {
+    setStatus(pageStatus, error.message, true);
+    $('open-new').disabled = true;
+  }
+}
+
+initialize();
+})();
+</script>
+</body>
+</html>
