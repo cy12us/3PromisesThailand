@@ -1,0 +1,159 @@
+<!-- personal-messages-deploy-admin.html -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Messages - Admin View</title>
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:#E0E8E1}header.app{background:#E0E8E1}
+.page-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:112px;padding:20px 0 22px;margin-bottom:35px;border-bottom:1px solid #e6e6e1}
+.brand-home{display:inline-flex;align-items:center;text-decoration:none}.page-logo{display:block;width:clamp(228px,30vw,355px);height:auto}
+.top-actions{display:flex;gap:10px;align-items:center}
+.dashboard-return,.view-switch,.refresh-button{display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #c8d7cd;border-radius:999px;padding:12px 17px;min-height:44px;color:#264a3e;text-decoration:none;font-size:13px;font-weight:600;background:#fff}
+.refresh-button{cursor:pointer}
+.notice{font-size:13px;line-height:1.55;color:#395950}
+.status{font-size:13px;line-height:1.5;color:#395950;margin:12px 0 0}.status[data-state=error]{color:#9b3028}
+.admin-list{display:grid;gap:14px}
+.admin-card{background:#fff;border:1px solid #E1E4DE;border-radius:16px;padding:18px;min-width:0}
+.admin-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.admin-head h3{margin:0 0 5px;color:#223E35}
+.badge{display:inline-block;border-radius:999px;padding:5px 10px;background:#e8eee8;color:#315a4b;font-size:11px;font-weight:600;white-space:nowrap}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 18px;margin:15px 0}
+.meta div{min-width:0}.meta dt{font-size:11px;color:#717B75;margin-bottom:3px}.meta dd{font-size:13px;color:#223E35;margin:0;overflow-wrap:anywhere}
+.payload{border-top:1px solid #e6e6e1;padding-top:12px}
+.payload summary{cursor:pointer;font-size:13px;font-weight:600;color:#264a3e}
+.payload pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;background:#f4f3f0;border-radius:10px;padding:12px;font:11px/1.45 ui-monospace,SFMono-Regular,Consolas,monospace;color:#344b41}
+.empty-state{padding:18px;border:1px dashed #b9c9bf;border-radius:14px;color:#596b61;background:rgba(255,255,255,.5)}
+@media(max-width:700px){.top-actions{flex-wrap:wrap;justify-content:flex-end}.dashboard-return,.view-switch,.refresh-button{padding:10px 12px;font-size:12px}.meta{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.meta{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="page"><div class="wrap">
+<header class="app">
+  <div class="page-topbar">
+    <a class="brand-home" href="/" aria-label="3PromisesThailand home"><img class="page-logo" alt="3PromisesThailand" src="../logo-v26-dark.svg"></a>
+    <div class="top-actions">
+      <a class="view-switch" href="personal-messages-deploy-client.html">Client view</a>
+      <button type="button" class="refresh-button" id="refresh">Refresh</button>
+      <a class="dashboard-return" href="dashboard.html">← Back to Dashboard</a>
+    </div>
+  </div>
+</header>
+<p class="crumb">Customer Dashboard / Personal Messages / Admin View</p>
+<h1>Personal Messages</h1>
+
+<div class="panel">
+  <h3>Admin view</h3>
+  <p class="notice">This demo shows delivery metadata and encrypted message payloads. It does not display message text or decryption keys. Records are stored only in this browser; no email is sent.</p>
+  <p class="status" id="admin-status" role="status" aria-live="polite">Loading demo records…</p>
+</div>
+
+<div class="panel">
+  <h3>Client records</h3>
+  <div class="admin-list" id="records"></div>
+</div>
+</div></main>
+
+<script>
+(() => {
+'use strict';
+
+const STORAGE_KEY = '3pt-personal-messages-demo-v1';
+const list = document.getElementById('records');
+const status = document.getElementById('admin-status');
+
+function setStatus(text, error = false) {
+  status.textContent = text;
+  status.dataset.state = error ? 'error' : '';
+}
+
+function addField(container, label, value) {
+  const item = document.createElement('div');
+  const term = document.createElement('dt');
+  term.textContent = label;
+  const description = document.createElement('dd');
+  description.textContent = value || 'Not provided';
+  item.append(term, description);
+  container.appendChild(item);
+}
+
+function render() {
+  list.replaceChildren();
+
+  let records;
+  try {
+    records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (!Array.isArray(records)) throw new Error('Unexpected record format.');
+  } catch {
+    setStatus('Could not read the browser demo records. They may be unavailable or damaged.', true);
+    return;
+  }
+
+  if (!records.length) {
+    const empty = document.createElement('div');
+    empty.className = 'empty-state';
+    empty.textContent = 'No personal-message demo records are saved in this browser yet.';
+    list.appendChild(empty);
+    setStatus('No records found.');
+    return;
+  }
+
+  for (const record of records) {
+    const card = document.createElement('article');
+    card.className = 'admin-card';
+
+    const head = document.createElement('div');
+    head.className = 'admin-head';
+
+    const titleWrap = document.createElement('div');
+    const title = document.createElement('h3');
+    title.textContent = record.recipientName || 'Recipient not named';
+    const subtitle = document.createElement('div');
+    subtitle.textContent = 'Personal message record';
+    titleWrap.append(title, subtitle);
+
+    const badge = document.createElement('span');
+    badge.className = 'badge';
+    badge.textContent = 'Encrypted content';
+    head.append(titleWrap, badge);
+
+    const metadata = document.createElement('dl');
+    metadata.className = 'meta';
+    addField(metadata, 'Recipient email', record.recipientEmail);
+    addField(metadata, 'LINE / contact', record.lineContact);
+    addField(metadata, 'Delivery method', record.method);
+    addField(metadata, 'Requested delivery date', record.deliveryDate);
+    addField(metadata, 'Encrypted attachments', String((record.attachments || []).length));
+    addField(metadata, 'Last updated', record.updatedAt ? new Date(record.updatedAt).toLocaleString() : '');
+
+    const payload = document.createElement('details');
+    payload.className = 'payload';
+    const summary = document.createElement('summary');
+    summary.textContent = 'View encrypted payload';
+    const pre = document.createElement('pre');
+    pre.textContent = JSON.stringify({
+      message:record.message,
+      attachments:record.attachments || []
+    }, null, 2);
+    payload.append(summary, pre);
+
+    card.append(head, metadata, payload);
+    list.appendChild(card);
+  }
+
+  setStatus(records.length + ' record(s). Admin view contains recipient/delivery metadata and ciphertext only.');
+}
+
+document.getElementById('refresh').addEventListener('click', render);
+window.addEventListener('storage', event => {
+  if (event.key === STORAGE_KEY || event.key === null) render();
+});
+
+render();
+})();
+</script>
+</body>
+</html>
