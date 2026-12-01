@@ -71,12 +71,12 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
   transition:background .25s,transform .25s,border-color .25s}
 .secondary:hover{background:#fff;border-color:rgba(32,63,53,.4);transform:translateY(-2px)}
 .fineprint{margin:13px 0 0;font:400 12px/1.65 var(--font);color:#74877a}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:23px 0 0}
+.details{display:grid;grid-template-columns:1fr;gap:16px;margin:23px 0 0}
 .detail{padding:26px 30px 24px;border-radius:22px;min-height:161px;border:1px solid rgba(46,84,62,.07)}
 .detail.included{background:rgba(255,255,255,.56)}
-.detail.separate{background:rgba(247,237,223,.76)}
-.detail h3{font:400 16px/1.3 var(--font);letter-spacing:-.01em;margin:0 0 11px;color:#234737}
 .detail p{font-size:14px;line-height:1.65;color:#53695d;margin:0}
+.detail p + p{margin-top:10px}
+.detail h3{font:400 16px/1.3 var(--font);letter-spacing:-.01em;margin:0 0 11px;color:#234737}
 .footer{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:26px 3px 0;color:#5c7569}
 .footer p{margin:0;font:300 14px/1.5 var(--font)}
 .footer nav{display:flex;gap:10px;flex-wrap:wrap}
@@ -138,20 +138,11 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
     <a class="secondary" href="try-demo-free.html">Try the demo free</a>
   </div>
   <p class="fineprint">The initial payment activates the 3PromisesThailand service after successful enrollment—not before required checks are completed.</p>
-  <section class="details" aria-label="Included service and separate costs">
+  <section class="details" aria-label="Included service">
     <div class="detail included">
       <h3>What your plan includes</h3>
-      <p>
-
-A secure, private online repository you can manage and update throughout your lifetime. Encrypted information, documents, and personal messages delivered to your designated recipients after verified death. Professional stewardship of services you've independently arranged and paid for. <p>
-
-We follow up with your chosen providers, monitor their progress, and keep your designated contacts informed. Once services are completed, we verify and document their completion.</p>
-    </div>
-    <div class="detail separate">
-      <h3>What is paid separately</h3>
-      <p>Our role is professional stewardship of any third-party services independently selected, contracted, and paid for by you.
-
-We will follow up with your chosen providers, monitor their progress, and keep your designated contacts informed. Once services are completed, we verify and document their completion.</p>
+      <p>A secure, private online repository you can manage and update throughout your lifetime. Encrypted information, documents, and personal messages delivered to your designated recipients after verified death. Professional stewardship of services you've independently arranged and paid for.</p>
+      <p>We follow up with your chosen providers, monitor their progress, and keep your designated contacts informed. Once services are completed, we verify and document their completion.</p>
     </div>
   </section>
   <footer class="footer">
