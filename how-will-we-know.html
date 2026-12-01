@@ -1,0 +1,312 @@
+<!-- how-will-we-know.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="light" name="color-scheme"/>
+<meta content="Two simple ways to notify 3PromisesThailand, and what we do if a client is incapacitated or a death is reported." name="description"/>
+<title>How Will We Know When It's Time to Help? | 3PromisesThailand</title>
+<style>
+    :root {
+      --ink: #23453d;
+      --muted: #597168;
+      --muted-soft:#7b8e89;
+      --line:rgba(45,76,69,.14);
+      --sage:#e2eee7;
+      --cream:#faf9f7;
+      --peach:#f8eee3;
+      --lavender:#f1eaf5;
+      --teal:#23746a;
+      --shadow:0 18px 38px rgba(39,82,76,.035);
+      --font: 'Helvetica Neue', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; min-height:100vh; color:var(--ink); font-family:var(--font); background:#dce9f2; line-height:1.58; -webkit-font-smoothing:antialiased; position:relative; isolation:isolate}
+    body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;background:radial-gradient(ellipse 55% 63% at 94% 9%,rgba(126,207,187,.39),transparent 75%),radial-gradient(ellipse 64% 50% at 44% 48%,rgba(244,249,248,.2),transparent 75%),linear-gradient(113deg,#dceaf3 0%,#dbeaf1 52%,#d3e7e9 100%)}
+    body::after{content:"";position:fixed;pointer-events:none;z-index:-1;left:0;right:0;bottom:0;height:38vh;background:linear-gradient(0deg,rgba(216,232,242,.35),transparent)}
+    a{color:inherit}
+    .wrap{width:min(990px,calc(100% - 44px));margin:0 auto}
+    .site-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:25px}
+    .brand{display:flex;align-items:center;max-width:355px;min-width:0}
+    .brand img{width:340px;max-width:100%;height:auto;display:block}
+    .back{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:10px 16px;border-radius:100px;border:1px solid rgba(33,70,61,.16);background:rgba(255,255,255,.62);text-decoration:none;font-size:12px;font-weight:500;transition:background .2s,transform .2s;box-shadow:0 2px 8px rgba(53,85,83,.025)}
+    .back:hover{background:#fff;transform:translateY(-1px)}
+    .back svg{width:15px;height:15px}
+    .hero{padding:52px 0 29px}
+    .eyebrow{font-family:'Inter',var(--font);letter-spacing:.22em;font-size:10px;font-weight:750;color:#4e6f66;text-transform:uppercase;margin:0 0 13px}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{letter-spacing:-.056em;font-weight:200}
+    h1{max-width:820px;font-size:clamp(35px,4.1vw,51px);line-height:1.16;margin:0 0 14px;color:#173f38}
+    .intro{font-size:17px;font-weight:350;line-height:1.6;color:#557068;margin:0;max-width:700px}
+    .section-rule{margin:0 0 24px;border:0;border-top:1px solid rgba(54,89,82,.14)}
+    .steps{display:grid;grid-template-columns:1fr 1fr;gap:17px;align-items:stretch}
+    .step-card{min-height:425px;border-radius:23px;border:1px solid rgba(255,255,255,.4);padding:27px 29px 28px;display:flex;flex-direction:column;box-shadow:var(--shadow);}
+    .step-one{background:rgba(255,255,255,.79)}
+    .step-two{background:rgba(229,239,232,.83)}
+    .kicker{font-size:10px;text-transform:uppercase;letter-spacing:.16em;font-weight:750;color:#36594f;margin:0 0 20px;font-family:'Inter',var(--font)}
+    .step-card h2{font-size:clamp(25px,2.4vw,31px);line-height:1.23;margin-bottom:13px}
+    .step-card p{font-size:13.4px;color:#557067;line-height:1.72;margin:0}
+    .quote{font-weight:550!important;color:#28534a!important;font-size:15px!important;line-height:1.48!important;letter-spacing:-.01em;}
+    .mini-card{border-radius:15px;background:linear-gradient(120deg,#f9f5ed,#f9f8f4);border:1px solid rgba(71,89,78,.12);margin-top:auto;padding:16px 18px 15px;position:relative;box-shadow:0 5px 15px rgba(46,62,51,.035);display:grid;grid-template-columns:minmax(0,1fr) 111px;gap:14px;align-items:center}
+    .mini-card .small-label{font-size:9px;font-weight:750;letter-spacing:.09em;color:#55756c;text-transform:uppercase;margin-bottom:6px}
+    .mini-card strong{font-size:12px;font-weight:550;line-height:1.52;display:block;letter-spacing:-.01em;color:#2b4c45}
+    .mini-card .small-sub{font-size:10px;color:#7c8a82;margin-top:12px;line-height:1.45}
+    .qr-placeholder{height:108px;width:108px;background:#e9f3eb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;border:1px solid rgba(38,107,73,.15);border-radius:11px;color:#276e50}
+    .qr-placeholder::before,.qr-placeholder::after{content:"";position:absolute;width:17px;height:17px;border-color:#4f9c70;border-style:solid;pointer-events:none}
+    .qr-placeholder::before{top:10px;left:10px;border-width:2px 0 0 2px}
+    .qr-placeholder::after{right:10px;bottom:10px;border-width:0 2px 2px 0}
+    .qr-placeholder svg{height:29px;width:29px}
+    .qr-placeholder span{font-family:'Inter',var(--font);font-size:9px;font-weight:750;letter-spacing:.06em}
+    .qr-placeholder em{font-style:normal;font-size:8px;color:#648679}
+    .card-note{font-size:10.5px!important;color:#789088!important;margin:11px 0 0!important}
+    .email-sample{background:rgba(255,255,255,.55);border:1px solid rgba(67,99,83,.1);padding:18px 18px 17px;border-radius:15px;margin-top:auto}
+    .email-label{font-size:10px;font-weight:750;letter-spacing:.09em;color:#658376;text-transform:uppercase;margin-bottom:10px}
+    .copy-btn{margin:13px 0 0;display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(43,92,73,.18);border-radius:100px;padding:8px 13px;cursor:pointer;font-family:var(--font);font-size:11px;color:#27594a;background:#fff;transition:background .2s}
+    .copy-btn:hover{background:#f1faf5}
+    .copy-btn svg{width:14px;height:14px}
+    .ease-strip{display:flex;gap:15px;align-items:center;justify-content:space-between;margin:18px 0 25px;padding:16px 20px;border:1px solid rgba(55,98,83,.13);border-radius:16px;background:rgba(255,255,255,.40)}
+    .ease-label{font-size:12px;font-weight:550;color:#365b51;white-space:nowrap}
+    .channels{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+    .channel{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.60);border:1px solid rgba(55,98,83,.12);border-radius:100px;padding:6px 10px;font-size:11px;color:#526e62}
+    .channel.primary{color:#25784c;background:#edf8ef;border-color:#a9d9bc;font-weight:650}
+    .channel svg{width:14px;height:14px}
+    .after-card{border-radius:24px;padding:33px 34px 29px;background:rgba(245,239,248,.83);border:1px solid rgba(255,255,255,.48);box-shadow:var(--shadow)}
+    .after-head{display:flex;gap:28px;align-items:flex-start;justify-content:space-between;margin:0 0 25px}
+    .after-card .kicker{margin-bottom:9px}
+    .after-card h2{font-size:clamp(28px,2.8vw,37px);line-height:1.16;margin:0}
+    .after-lede{max-width:510px;font-size:13.5px;line-height:1.74;color:#567268;margin:6px 0 0}
+    .priority{display:inline-flex;align-items:center;gap:8px;font-weight:650;color:#32594e;white-space:nowrap}
+    .priority .dot{height:8px;width:8px;border-radius:50%;background:#bd8a4f;box-shadow:0 0 0 4px rgba(200,158,98,.16)}
+    .outcomes{display:grid;grid-template-columns:1fr 1fr;gap:15px;align-items:stretch}
+    .outcome{border-radius:19px;padding:25px 25px 24px;border:1px solid rgba(47,90,70,.09);min-height:285px;display:flex;flex-direction:column}
+    .outcome.medical{background:rgba(255,255,255,.77)}
+    .outcome.death{background:rgba(225,239,231,.75)}
+    .outcome-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+    .outcome-tag{font-family:'Inter',var(--font);font-size:9px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:#547669}
+    .outcome-icon{width:41px;height:41px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#faeee6;border:1px solid rgba(116,83,68,.08);color:#9c725c;flex:none}
+    .outcome.death .outcome-icon{background:#eef7ef;color:#42795b}
+    .outcome-icon svg{width:21px;height:21px}
+    .outcome h3{font-size:23px;font-weight:350;line-height:1.23;letter-spacing:-.05em;margin:0 0 15px;max-width:340px;color:#1e463e}
+    .outcome p{font-size:13px;line-height:1.75;color:#556e64;margin:0}
+    .outcome-bottom{font-size:12px;line-height:1.65;color:#325d4d;margin-top:auto;padding-top:19px;font-weight:550}
+    .outcome-bottom strong{font-weight:650}
+    .client-flowchart{max-width:100%;margin:0 auto}
+    .flow-center{display:flex;align-items:center;flex-direction:column}
+    .flow-node{width:min(100%,470px);border-radius:20px;text-align:center;padding:21px 29px 23px;border:1px solid rgba(41,94,77,.12);box-shadow:0 10px 22px rgba(43,73,66,.025)}
+    .flow-start{background:rgba(255,255,255,.88)}
+    .flow-contact{background:rgba(243,248,244,.90)}
+    .flow-label,.flow-choice-label,.flow-next-label{display:block;font-family:'Inter',var(--font);letter-spacing:.14em;font-size:9px;font-weight:750;color:#658477;margin-bottom:6px}
+    .flow-node h3{font-size:24px;font-weight:350;line-height:1.2;letter-spacing:-.05em;margin:0 0 5px}
+    .flow-node p{font-size:12.5px;color:#5a746a;line-height:1.7;margin:0}
+    .flow-arrow{position:relative;display:block;width:2px;height:35px;background:#93b0a2;flex-shrink:0;margin:0 auto}
+    .flow-arrow::after{content:"";position:absolute;left:-4px;bottom:0;width:10px;height:10px;border-right:2px solid #93b0a2;border-bottom:2px solid #93b0a2;transform:translateY(-1px) rotate(45deg)}
+    .flow-choice{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:42px;margin-top:37px;position:relative;align-items:stretch}
+    .flow-choice::before{content:"";position:absolute;top:-17px;left:25%;right:25%;height:2px;background:#93b0a2}
+    .flow-choice::after{content:"";position:absolute;top:-37px;left:50%;width:2px;height:20px;background:#93b0a2;transform:translateX(-50%)}
+    .flow-reached,.flow-unreachable{position:relative;border-radius:18px;padding:20px 23px 22px;border:1px solid rgba(45,85,71,.1);min-height:177px}
+    .flow-reached{background:rgba(255,255,255,.69)}
+    .flow-unreachable{background:rgba(251,242,227,.87)}
+    .flow-reached::before,.flow-unreachable::before{content:"";position:absolute;width:2px;height:18px;background:#93b0a2;top:-18px;left:50%;transform:translateX(-50%)}
+    .flow-choice-label{font-size:9px;margin-bottom:9px}
+    .flow-reached strong,.flow-unreachable strong{font-size:19px;letter-spacing:-.045em;font-weight:400;line-height:1.25;display:block;margin:0 0 8px}
+    .flow-reached p,.flow-unreachable p{font-size:12.5px;line-height:1.65;color:#5e756b;margin:0}
+    .flow-next{width:50%;margin:0 0 0 auto;text-align:center;display:flex;align-items:center;flex-direction:column}
+    .flow-next .flow-arrow{height:34px}
+    .flow-next-label{margin:16px 0 25px;color:#587a6c}
+    .flow-outcomes{position:relative;padding-top:17px}
+    .flow-outcomes::before{content:"";position:absolute;top:0;left:25%;right:25%;height:2px;background:#93b0a2}
+    .flow-outcomes::after{content:"";position:absolute;top:-17px;left:75%;width:2px;height:17px;background:#93b0a2}
+    .flow-outcomes .outcome{position:relative;min-height:255px}
+    .flow-outcomes .outcome::before{content:"";position:absolute;width:2px;height:17px;top:-17px;left:50%;background:#93b0a2}
+    .flow-unconfirmed{border-radius:12px;text-align:center;font-size:11.5px;line-height:1.65;color:#688176;margin:14px auto 0;max-width:650px}
+    @media(max-width:760px){
+      .flow-choice{gap:15px}.flow-reached,.flow-unreachable{padding:17px 16px;min-height:196px}.flow-next-label{font-size:8px}
+    }
+    @media(max-width:560px){
+      .flow-node{padding:18px 17px}.flow-node h3{font-size:22px}
+      .flow-choice{grid-template-columns:1fr;gap:32px;margin-top:33px}
+      .flow-choice::before{display:none}.flow-choice::after{top:-33px;height:33px}
+      .flow-reached,.flow-unreachable{min-height:0}
+      .flow-reached::before{left:50%}.flow-unreachable::before{content:"OR";position:absolute;left:50%;top:-28px;width:32px;height:22px;transform:translateX(-50%);background:transparent;text-align:center;color:#658477;font-size:10px;font-weight:700;letter-spacing:.1em}
+      .flow-next{width:100%}.flow-next-label{margin-bottom:22px}
+      .flow-outcomes{padding-top:0;gap:29px}.flow-outcomes::before,.flow-outcomes::after{display:none}
+      .flow-outcomes .outcome::before{display:none}
+      .flow-outcomes .outcome:nth-child(2)::before{display:block;content:"OR";position:absolute;left:50%;top:-24px;width:32px;height:20px;transform:translateX(-50%);background:transparent;color:#658477;font-size:10px;font-weight:700;letter-spacing:.1em;text-align:center}
+    }
+    .promises-line{margin-top:17px;padding:17px 21px;border:1px solid rgba(52,85,72,.09);background:rgba(255,255,255,.34);border-radius:14px;color:#466b5d;font-size:12.5px;line-height:1.74}
+    .promises-line strong{color:#30574a;font-weight:650}
+    .footnote{font-size:11px;color:#698179;padding:18px 3px 0;margin:0}
+    footer{display:flex;gap:15px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:28px 0 36px;font-size:12.5px}
+    footer p{margin:0}
+    footer nav{display:flex;gap:9px;flex-wrap:wrap}
+    footer a{display:inline-flex;text-decoration:none;border:1px solid rgba(42,72,65,.15);border-radius:100px;padding:7px 14px;background:rgba(255,255,255,.37);font-size:11px}
+    footer a:hover{background:rgba(255,255,255,.8)}
+    @media (max-width:760px){
+      .site-header{padding-top:18px}.brand{max-width:235px}.brand img{width:235px}.back{padding:8px 11px;font-size:10px;gap:5px}
+      .hero{padding:36px 0 25px}.steps{grid-template-columns:1fr}.step-card{min-height:0;padding:23px 23px 23px}.step-one .mini-card{margin-top:24px}.step-two .email-sample{margin-top:24px}
+      .ease-strip{align-items:flex-start;flex-direction:column}.channels{justify-content:flex-start}.after-head{display:block}.after-lede{margin-top:14px}.outcomes{grid-template-columns:1fr}.outcome{min-height:0}.after-card{padding:25px 23px}
+      footer{align-items:flex-start;flex-direction:column}.wrap{width:min(100% - 30px,990px)}
+    }
+    @media (max-width:440px){
+      .brand{max-width:200px}.brand img{width:200px}.back{font-size:0;padding:9px}.back svg{width:18px;height:18px}
+      h1{font-size:37px}.intro{font-size:15px}.mini-card{grid-template-columns:minmax(0,1fr) 100px;padding:14px}.qr-placeholder{width:99px;height:102px}
+      .channel{font-size:10px}.step-card h2{font-size:27px}.outcome{padding:23px 21px}.outcome h3{font-size:22px}.promises-line{padding:15px 17px}.after-head{gap:14px}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header class="site-header">
+<a aria-label="3PromisesThailand Home" class="brand" href="index.html">
+<img alt="3PromisesThailand" height="110" src="logo-v26-dark.svg" width="450"/>
+</a>
+<a class="back" href="index.html"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24"><path d="M19 12H5m7 7-7-7 7-7"></path></svg>Back to Home</a>
+</header>
+<section aria-labelledby="page-title" class="hero">
+<p class="eyebrow">HOW WE'RE NOTIFIED</p>
+<h1 id="page-title">How will we know when it's time to help?</h1>
+<p class="intro">Just two simple steps help us know when our services are needed.</p>
+</section>
+<hr class="section-rule"/>
+<section aria-label="Two simple steps" class="steps">
+<article class="step-card step-one">
+<p class="kicker">STEP ONE</p>
+<h2>Share your notification cards.</h2>
+<p>Give our Thai-English cards to your landlord, neighbor, friend, or anyone you trust to contact us if something happens to you.</p>
+<div aria-label="Illustration of a notification card, not a working LINE QR code" class="mini-card">
+<div>
+<div class="small-label">3PromisesThailand card</div>
+<strong>“If something happens to me, please contact 3PromisesThailand.”</strong>
+<div class="small-sub">Your customer reference number and our phone number are included.</div>
+</div>
+<div aria-label="LINE QR code placeholder, not scannable" class="qr-placeholder">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 32 32"><rect height="7" rx="1.1" width="7" x="6" y="6"></rect><rect height="7" rx="1.1" width="7" x="19" y="6"></rect><rect height="7" rx="1.1" width="7" x="6" y="19"></rect><path d="M19 19h3v3h-3zM25 19v7h-6m3-1v-3m-6-6h3"></path></svg>
+<span>LINE QR CODE</span>
+<em>Preview only</em>
+</div>
+</div>
+<p class="card-note">They simply scan the LINE QR code on the actual card, add us, and send a message.</p>
+</article>
+<article class="step-card step-two">
+<p class="kicker">STEP TWO</p>
+<h2>Tell your emergency contacts.</h2>
+<p>Send a quick email or message to your emergency contacts. There's nothing complicated to explain.</p>
+<div class="email-sample">
+<div class="email-label">Suggested message</div>
+<p class="quote" id="sample-message">“I'm a 3PromisesThailand member. If something happens to me, please contact them.”</p>
+<button aria-label="Copy suggested message" class="copy-btn" id="copy-message" type="button">
+<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24"><rect height="12" rx="2" width="12" x="8" y="8"></rect><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"></path></svg>
+<span id="copy-text">Copy message</span>
+</button>
+</div>
+<p class="card-note">That's it. Two easy things you can do today.</p>
+</article>
+</section>
+<aside aria-label="Ways to reach 3PromisesThailand" class="ease-strip">
+<span class="ease-label">Easy to reach, day or night.</span>
+<div class="channels">
+<span class="channel primary"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 18l-1 3 4-2c5 2 13-1 13-7 0-5-4-8-9-8s-9 3-9 8c0 2 1 4 2 6z"></path></svg> LINE first</span>
+<span class="channel">24/7 Thai &amp; English phone</span>
+<span class="channel">Email</span><span class="channel">AI chat</span>
+</div>
+</aside>
+<section aria-labelledby="after-title" class="after-card">
+<div class="after-head">
+<div>
+<p class="kicker">WHAT HAPPENS AFTER SOMEONE NOTIFIES US?</p>
+<h2 id="after-title">We take it from there.</h2>
+</div>
+<p class="after-lede">Whether you're seriously ill or a death is reported, your case receives Priority One attention.</p>
+</div>
+<div aria-label="Our Priority One response process" class="client-flowchart" role="group">
+<div class="flow-center">
+<div class="flow-node flow-start">
+<div class="flow-label">PRIORITY ONE</div>
+<h3>Someone notifies us.</h3>
+<p>Through LINE, phone, email or AI chat.</p>
+</div>
+<span aria-hidden="true" class="flow-arrow"></span>
+<div class="flow-node flow-contact">
+<div class="flow-label">FIRST THING WE DO</div>
+<h3>We try to contact you.</h3>
+<p>We reach out to you directly before taking further action.</p>
+</div>
+</div>
+<div aria-label="Two possible results of contacting the client" class="flow-choice">
+<div class="flow-reached">
+<span class="flow-choice-label">IF WE REACH YOU AND YOU'RE SAFE</span>
+<strong>We close the report.</strong>
+<p>Nothing further is needed.</p>
+</div>
+<div class="flow-unreachable">
+<span class="flow-choice-label">IF WE CAN'T REACH YOU</span>
+<strong>We find out what happened.</strong>
+<p>Our local Thai representatives seek available information from police, hospitals, and the embassy or consulate, as appropriate.</p>
+</div>
+</div>
+<div class="flow-next">
+<span aria-hidden="true" class="flow-arrow"></span>
+<p class="flow-next-label">THEN, BASED ON WHAT WE LEARN</p>
+</div>
+<div aria-label="Possible responses after checking available information" class="outcomes flow-outcomes">
+<article class="outcome medical">
+<div class="outcome-top">
+<span class="outcome-tag">IF YOU'RE ALIVE BUT INCAPACITATED</span>
+<span aria-hidden="true" class="outcome-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M21 8.5c0 5.1-9 11-9 11s-9-5.9-9-11a5.2 5.2 0 0 1 9-3.4 5.2 5.2 0 0 1 9 3.4Z"></path><path d="M5.5 11.2h3l1.4-2.8 2.6 5.4 1.5-2.6h4.2"></path></svg>
+</span>
+</div>
+<h3>We notify your emergency contacts.</h3>
+<p>We share the information available to us, including the hospital, embassy or consulate, and police contact details when known, so your emergency contacts can reach them directly.</p>
+<div class="outcome-bottom">Your post-death instructions stay protected.</div>
+</article>
+<article class="outcome death">
+<div class="outcome-top">
+<span class="outcome-tag">IF YOUR DEATH IS REPORTED</span>
+<span aria-hidden="true" class="outcome-icon">
+<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"></path><path d="m8.3 12.2 2.5 2.5 5.2-5.4"></path></svg>
+</span>
+</div>
+<h3>We notify, verify, and fulfill our promises.</h3>
+<p>We notify your emergency contacts and share available hospital, embassy or consulate, and police contact details so they can follow up directly. We then seek official confirmation of your death.</p>
+<div class="outcome-bottom"><strong>Only after your death is officially verified do we carry out your post-death instructions.</strong></div>
+</article>
+</div>
+<p class="flow-unconfirmed">If a report cannot be confirmed, your private information remains protected while we continue appropriate checks.</p>
+</div>
+<div class="promises-line"><strong>What that means:</strong> We deliver your designated information, documents, and messages according to your instructions. We also follow up with providers you've independently arranged and paid for, monitor their progress, and verify and document completed services.</div>
+</section>
+<p class="footnote">If someone needs immediate medical help, contact Thai emergency services first (1669). 3PromisesThailand is not an emergency-response or medical service. We only share information we are authorized to disclose.</p>
+<footer>
+<p>We protect what matters today and preserve it for tomorrow.</p>
+<nav aria-label="Footer navigation">
+<a href="how-it-works.html">How It Works</a>
+<a href="pricing.html">Pricing</a>
+<a href="contact.html">Contact Us</a>
+</nav>
+</footer>
+</main>
+<script>
+    const message = "I'm a 3PromisesThailand member. If something happens to me, please contact them.";
+    const button = document.getElementById('copy-message');
+    const feedback = document.getElementById('copy-text');
+    button.addEventListener('click', async () => {
+      let copied = false;
+      try { await navigator.clipboard.writeText(message); copied = true; }
+      catch (_err) {
+        const fallback = document.createElement('textarea');
+        fallback.value = message;
+        fallback.style.position = 'fixed'; fallback.style.opacity = 0;
+        document.body.appendChild(fallback); fallback.select();
+        try { copied = document.execCommand('copy'); } catch (_err2) {}
+        fallback.remove();
+      }
+      feedback.textContent = copied ? 'Copied!' : 'Select the text to copy';
+      if (!copied) document.getElementById('sample-message').focus?.();
+    });
+</script>
+</body>
+</html>
