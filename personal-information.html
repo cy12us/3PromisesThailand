@@ -36,12 +36,14 @@ dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;wid
 dialog .dlg-body{padding:24px}
 dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
 dialog .fld:first-of-type{margin-top:8px}
-dialog input[type=text],dialog input[type=email],dialog input[type=date],dialog textarea{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
+dialog input[type=text],dialog input[type=email],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff;font-family:inherit}
 dialog textarea{min-height:80px}
-dialog input:focus,dialog textarea:focus{outline:3px solid #395950;outline-offset:2px}
+dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
 dialog .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 dialog .row2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
+dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 .check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:8px 0}
+.addr-note{font-size:12px;color:#717B75;margin:6px 0 0}
 </style>
 </head>
 <body>
@@ -104,6 +106,12 @@ dialog .row2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
 <div><label class="fld" for="yi-nat">Nationality</label><input type="text" id="yi-nat"></div>
 <div><label class="fld" for="yi-pass">Passport number</label><input type="text" id="yi-pass"></div>
 </div>
+<div class="row3">
+<div><label class="fld" for="yi-province">Province</label><select id="yi-province"><option value="">Select province</option></select></div>
+<div><label class="fld" for="yi-district">District</label><select id="yi-district" disabled><option value="">Select province first</option></select></div>
+<div><label class="fld" for="yi-subdistrict">Sub-District</label><select id="yi-subdistrict" disabled><option value="">Select district first</option></select></div>
+</div>
+<p class="addr-note">Official Thai provinces listed. Districts and sub-districts load after you choose — full DOPA list requires the district dataset to be added.</p>
 <label class="fld" for="yi-cur">Current address in Thailand</label><textarea id="yi-cur" rows="2"></textarea>
 <label class="fld" for="yi-prev">Previous address in Thailand (add dates if known)</label><textarea id="yi-prev" rows="2"></textarea>
 <label class="fld" for="yi-home">Home address in home country</label><textarea id="yi-home" rows="2"></textarea>
@@ -151,16 +159,49 @@ dialog .row2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
 </dialog>
 
 <script>
-let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",cur:"",prev:"",home:""};
+let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",province:"",district:"",subdistrict:"",cur:"",prev:"",home:""};
 const yiDlg=document.getElementById('yi-dialog');
+const yiProvince=document.getElementById('yi-province');
+const yiDistrict=document.getElementById('yi-district');
+const yiSub=document.getElementById('yi-subdistrict');
+
+const TH_PROVINCES=["Amnat Charoen","Ang Thong","Ayutthaya","Bangkok","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Phang Nga","Phatthalung","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surat Thani","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"];
+
+function fillProvinces(){
+  yiProvince.innerHTML='<option value="">Select province</option>';
+  TH_PROVINCES.forEach(p=>{
+    const o=document.createElement('option');o.value=p;o.textContent=p;yiProvince.appendChild(o);
+  });
+}
+fillProvinces();
+
+yiProvince.addEventListener('change',()=>{
+  yiDistrict.innerHTML='<option value="">Select district</option>';
+  yiSub.innerHTML='<option value="">Select district first</option>';
+  yiSub.disabled=true;
+  if(!yiProvince.value){yiDistrict.disabled=true;yiDistrict.innerHTML='<option value="">Select province first</option>';return;}
+  yiDistrict.disabled=false;
+  const o=document.createElement('option');o.value="";o.textContent="Official district list to be added";o.disabled=true;o.selected=true;yiDistrict.appendChild(o);
+});
+yiDistrict.addEventListener('change',()=>{
+  yiSub.innerHTML='<option value="">Select sub-district</option>';
+  if(!yiDistrict.value||yiDistrict.value===""){yiSub.disabled=true;return;}
+  yiSub.disabled=false;
+});
+
 function yiOpen(){
 ['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>document.getElementById('yi-'+k).value=yiData[k]||"");
+yiProvince.value=yiData.province||"";
+if(yiProvince.value){yiDistrict.disabled=false;} 
+yiDistrict.value=yiData.district||"";
+yiSub.value=yiData.subdistrict||"";
 yiDlg.showModal();
 }
 document.getElementById('yi-new').onclick=yiOpen;
 document.getElementById('yi-close').onclick=()=>yiDlg.close();
 document.getElementById('yi-save').onclick=()=>{
 ['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>yiData[k]=document.getElementById('yi-'+k).value);
+yiData.province=yiProvince.value;yiData.district=yiDistrict.value;yiData.subdistrict=yiSub.value;
 yiDlg.close();
 };
 
