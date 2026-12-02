@@ -16,7 +16,6 @@
   --ivory:#F7F3EA; --card-personal:#E0E8E1; --card-account:#344D46;
   --card-special:#EFE2CF; --card-landlord:#D7DDD7;
   --card-belongings:#E6DAEF; --card-contracts:#D9E8F0; --card-financial:#F2ECF7;
-  --card-local:#F4F0E8; --card-infosec:#E3EFEA;
   --radius:20px; --pad:28px; --gap:18px;
   --shadow:0 1px 2px rgba(34,55,51,.05),0 4px 14px rgba(34,55,51,.06);
   --shadow-hover:0 2px 4px rgba(34,55,51,.07),0 8px 20px rgba(34,55,51,.09);
@@ -53,9 +52,9 @@ nav.app-nav a.back-home{display:inline-flex;align-items:center;gap:9px;border:1p
 .card h2{margin:0 0 8px;font-weight:500;line-height:1.25}
 .card p{margin:0;line-height:1.5}
 .c-personal h2{font-size:24px}.c-special h2{font-size:23px}.c-financial h2{font-size:21px}
-.c-account h2,.c-contracts h2,.c-landlord h2,.c-belongings h2,.c-local h2,.c-infosec h2{font-size:19px}
+.c-account h2,.c-contracts h2,.c-landlord h2,.c-belongings h2{font-size:19px}
 .c-personal p,.c-special p,.c-financial p{font-size:14px}
-.c-account p,.c-contracts p,.c-landlord p,.c-belongings p,.c-local p,.c-infosec p{font-size:13px}
+.c-account p,.c-contracts p,.c-landlord p,.c-belongings p{font-size:13px}
 .card .arrow{position:absolute;right:22px;bottom:22px;font-size:18px;line-height:1}
 .span2{grid-column:span 2}
 .c-personal{background:var(--card-personal)}.c-personal p{color:#587064}.c-personal .icon{color:var(--sage)}
@@ -65,8 +64,6 @@ nav.app-nav a.back-home{display:inline-flex;align-items:center;gap:9px;border:1p
 .c-special{background:var(--card-special)}.c-special h2{color:#493B2D}.c-special p{color:#75614D}.c-special .icon{color:var(--copper)}
 .c-landlord{background:var(--card-landlord)}.c-landlord p{color:#60726B}.c-landlord .icon{color:var(--sage)}
 .c-financial{background:var(--card-financial)}.c-financial .icon{color:var(--sage)}
-.c-local{background:var(--card-local)}.c-local p{color:#60726B}.c-local .icon{color:var(--sage)}
-.c-infosec{background:var(--card-infosec)}.c-infosec p{color:#587064}.c-infosec .icon{color:var(--sage)}
 footer.app{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--secondary);font-size:13px}
 footer.app a{color:var(--forest)}
 @media(max-width:1024px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.span2{grid-column:span 2}}
@@ -119,14 +116,6 @@ footer.app a{color:var(--forest)}
 <a class="card span2 c-financial" href="financial-institutional-contacts.html">
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3.5 20.5h17"/></svg>
 <div class="body"><h2>Financial, Insurance &amp; Benefits Contacts</h2><p>Record your banks, insurers, pensions, and government benefits—and choose who receives each institution's information.</p></div>
-<span class="arrow" aria-hidden="true">↗</span></a>
-<a class="card c-local" href="our-local-network.html">
-<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-<div class="body"><h2>Local Support — Wherever You Live</h2><p>Learn how we build and maintain your local support network.</p></div>
-<span class="arrow" aria-hidden="true">↗</span></a>
-<a class="card span2 c-infosec" href="information-security.html">
-<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-<div class="body"><h2>Information Security</h2><p>Learn how your information is protected and securely delivered to your designated recipients.</p></div>
 <span class="arrow" aria-hidden="true">↗</span></a>
 </section>
 </div></main>
