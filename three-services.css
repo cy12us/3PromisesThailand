@@ -1,0 +1,79 @@
+/* Three Services — original exact CSS from approved HTML. Wat Arun gradient overlays and mobile positioning are included below. */
+:root{--ivory:#F7F5EE;--muted:#DCE5DE;--gold:#EAC18A;--line:rgba(233,210,170,.34);--font:"Helvetica Neue","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#063b40;color:var(--ivory);font-family:var(--font);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.page{position:relative;min-height:100vh;isolation:isolate;overflow:hidden;background:#063b40}
+.page:before{content:"";position:absolute;z-index:-2;inset:0;background-image:
+ linear-gradient(90deg,rgba(1,47,51,.42) 0%,rgba(2,48,53,.17) 40%,rgba(3,48,52,0) 72%),
+ linear-gradient(180deg,rgba(2,32,38,.15) 0%,rgba(2,32,38,.06) 60%,rgba(3,42,45,.73) 100%),
+ url('../assets/wat-arun-background.webp');background-size:100% 100%,100% 100%,cover;background-position:center,center,center 35%;background-repeat:no-repeat}
+.shell{width:min(1320px,calc(100% - 110px));margin:0 auto;position:relative}
+.header{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:25px 0 13px}
+.brand{width:280px;max-width:60%;display:block;line-height:0}
+.brand img{width:100%;height:auto;display:block;filter:drop-shadow(0 2px 8px rgba(4,30,31,.16))}
+.back{display:inline-flex;align-items:center;gap:12px;border:1px solid rgba(236,203,153,.6);border-radius:999px;padding:11px 17px;background:rgba(0,51,55,.31);font-size:13px;color:#F7E4C2;font-weight:500;transition:background .2s}
+.back svg{width:17px;height:17px;stroke-width:1.7}
+.back:hover{background:rgba(13,83,83,.82)}
+a:focus-visible{outline:3px solid #f4bf79;outline-offset:4px}
+.main{padding:56px 0 78px;min-height:720px}
+.eyebrow{display:flex;gap:13px;align-items:center;margin:0 0 18px;font-size:11px;font-family:Inter,var(--font);font-weight:650;letter-spacing:.23em;text-transform:uppercase;color:var(--gold)}
+.eyebrow:before{content:"";height:1px;width:38px;background:var(--gold)}
+h1{margin:0;line-height:1.08;letter-spacing:-.066em;font-weight:200;font-size:clamp(62px,6.7vw,92px);color:#F8F6F1;text-wrap:balance}
+.intro{margin:17px 0 31px;font-size:clamp(17px,1.5vw,20px);line-height:1.65;max-width:540px;color:var(--muted);letter-spacing:-.015em}
+.services{max-width:615px;padding:0 0 4px}
+.service{border-top:1px solid var(--line);padding:18px 0 20px}
+.service:last-child{border-bottom:1px solid var(--line)}
+.service-head{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:baseline}
+.service-number{font:550 13px/1.4 Inter,var(--font);letter-spacing:.065em;color:var(--gold);font-variant-numeric:tabular-nums}
+h2{margin:0;color:var(--ivory);font-size:clamp(23px,2.25vw,30px);font-weight:350;letter-spacing:-.045em;line-height:1.17}
+.service p{font-size:clamp(16px,1.25vw,18px);color:var(--muted);line-height:1.55;margin:10px 0 0 68px;max-width:520px;letter-spacing:-.01em}
+.footer-border{height:1px;background:rgba(237,218,181,.34)}
+.footer{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:23px 0 32px}
+.footer p{margin:0;font-size:12px;color:#D4E1D8;line-height:1.6}
+.footer nav{display:flex;flex-wrap:wrap;gap:23px}
+.footer a{font-size:12px;color:#E8D6B5}
+.footer a:hover{text-decoration:underline;color:white}
+@media(max-width:1090px){
+ .shell{width:calc(100% - 76px)}
+ .main{min-height:690px;padding-top:64px}
+ .services{max-width:590px}
+ .page:before{background-position:center,center,59% 35%}
+}
+@media(min-width:741px) and (max-width:1090px){
+ .services{max-width:470px}
+ .service h2{font-size:24px}
+ .service p{font-size:16px}
+ .page:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(1,40,43,.55) 0%,rgba(1,40,43,.39) 48%,transparent 78%)}
+}
+@media(max-width:740px){
+ .shell{width:calc(100% - 42px)}
+ .header{padding:17px 0 8px;gap:10px}
+ .brand{width:min(220px,56vw)}
+ .back{font-size:11px;gap:6px;padding:9px 11px}
+ .back svg{width:15px;height:15px}
+ .page:before{background-image:
+  linear-gradient(180deg,rgba(4,40,43,.13) 0%,rgba(4,40,43,0) 27%,rgba(3,49,52,.03) 36%,rgba(3,50,51,.55) 44%,#083f43 57%,#083f43 100%),
+  url('../assets/wat-arun-background.webp');background-size:100% 100%,auto 1040px;background-position:center,70% top;background-repeat:no-repeat}
+ .main{padding:40px 0 51px;min-height:0}
+ .eyebrow{margin-bottom:18px;font-size:10px}
+ h1{font-size:clamp(56px,11.8vw,73px);letter-spacing:-.07em}
+ .intro{margin:17px 0 0;max-width:360px;font-size:17px;line-height:1.5}
+ .scenic-space{height:340px}
+ .services{max-width:none;padding:0}
+ .service{padding:21px 0 24px}
+ .service-head{grid-template-columns:38px 1fr;gap:9px}
+ .service-number{font-size:12px}
+ h2{font-size:clamp(24px,6.3vw,30px);line-height:1.24}
+ .service p{font-size:16px;line-height:1.62;margin:12px 0 0 47px;max-width:520px}
+ .footer{display:block;padding:23px 0 32px}
+ .footer nav{margin-top:16px;gap:16px}
+}
+@media(max-width:390px){
+ .scenic-space{height:300px}
+ .back{padding:9px}
+ .brand{width:194px}
+}
+@media(min-width:741px){.scenic-space{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}; .back{transition:none}}
