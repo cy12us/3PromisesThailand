@@ -58,12 +58,17 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
 .benefits-heading h2{font-weight:200;letter-spacing:-.05em;font-size:44px;margin:0;}
 .benefits-heading p{font-size:14px;max-width:380px;line-height:1.5;color:#d3e1d9;margin:0}
 .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.benefit-card{min-height:208px;border-radius:20px;padding:26px 27px 25px;background:rgba(4,70,70,.54);border:1px solid rgba(202,239,225,.29);box-shadow:0 15px 36px rgba(0,22,29,.12);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);}
-.benefit-card svg{color:#edc584;margin-bottom:20px}
-.benefit-card h3{margin:0 0 13px;font-size:21px;font-weight:500;line-height:1.18;letter-spacing:-.025em}
-.benefit-card p{margin:0;font-size:13px;line-height:1.55;color:#e3eee6;max-width:300px}
-.promise-lines{display:flex;flex-direction:column;gap:5px}.promise-lines p{font-size:12px;line-height:1.42;max-width:none}.promise-lines strong{font-weight:600;color:#f1d09a}
-.benefit-3{background:rgba(155,117,63,.40);border-color:rgba(231,192,128,.43)}
+.benefit-card{min-height:208px;border-radius:20px;padding:26px 27px 25px;background:rgba(4,70,70,.54);border:1px solid rgba(38,68,64,.25);box-shadow:0 15px 36px rgba(0,22,29,.12);backdrop-filter:blur(17px);-webkit-backdrop-filter:blur(17px);color:#264440;}
+.benefit-card svg{color:#264440;margin-bottom:20px}
+.benefit-card h3{margin:0 0 13px;font-size:21px;font-weight:500;line-height:1.18;letter-spacing:-.025em;color:#264440;}
+.benefit-card p{margin:0;font-size:13px;line-height:1.55;color:#264440;max-width:300px}
+.promise-lines{display:flex;flex-direction:column;gap:5px}.promise-lines p{font-size:12px;line-height:1.42;max-width:none}.promise-lines strong{font-weight:600;color:#264440}
+.benefit-card.benefit-6{background:rgba(184,201,182,.9);}
+.benefit-card.benefit-1{background:rgba(201,192,215,.9);}
+.benefit-card.benefit-3{background:rgba(229,203,164,.9);}
+.benefit-card.benefit-2{background:rgba(182,206,216,.9);}
+.benefit-card.benefit-4{background:rgba(185,210,196,.9);}
+.benefit-card.benefit-5{background:rgba(215,192,203,.9);}
 .benefit-card.benefit-6{cursor:default}
 .benefit-card.benefit-6:hover{transform:none}
 .bottom-note{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:43px;color:#ebc385;font-size:21px;opacity:.93}
@@ -83,7 +88,7 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
 @media(max-width:500px){.benefit-grid{grid-template-columns:1fr}.benefit-card{min-height:155px}.hero-cta{gap:9px}.cta{width:100%}.quote-section{margin-top:120px}.benefits-heading h2{font-size:32px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta{transition:none}}
 .benefit-card[href]{display:block;color:inherit;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
-.benefit-card[href]:hover{background-color:rgba(9,83,81,.61);border-color:rgba(231,204,155,.58);transform:translateY(-2px)}
+.benefit-card[href]:hover{filter:brightness(.97);transform:translateY(-2px)}
 .benefit-card[href]:focus-visible{outline:3px solid #e6b978;outline-offset:4px}
 .benefit-card[href] h3{font-size:clamp(18px,1.5vw,21px)}
 @media(prefers-reduced-motion:reduce){.benefit-card[href]{transition:none}}
