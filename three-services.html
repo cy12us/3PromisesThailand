@@ -8,43 +8,35 @@
 <title>Three Services | 3PromisesThailand</title>
 <link rel="stylesheet" href="css/three-services.css">
 <style>
-/* Service 01 panel refinement only */
-.main{position:relative;}
-.service-01{position:static;}
+/* 1. Left-align services: number above heading, same left edge as title */
+.service-head{display:block;}
+.service-number{display:block;margin:0 0 10px;}
+.service > p{margin-left:0 !important;max-width:640px;}
+/* 2. Inline expandable panel - in normal flow, no absolute/fixed */
+.svc-inline{
+  display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows 400ms ease, opacity 250ms ease, margin 400ms ease;
+  margin-top:0;
+}
+.svc-inline > div{overflow:hidden;min-height:0;}
+.service-01.is-open .svc-inline{grid-template-rows:1fr;opacity:1;margin-top:18px;}
 .svc-panel{
-  position:absolute;z-index:30;
-  top:118px;right:0;left:auto;
-  width:min(430px,42%);
   background:rgba(3,55,59,.30);
   -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
   border:1px solid rgba(234,193,138,.55);
   border-radius:16px;
   padding:26px 28px;
-  box-shadow:0 18px 44px rgba(0,20,22,.25);
-  opacity:0;pointer-events:none;
-  transform:translateY(8px);
-  transition:opacity 250ms ease, transform 250ms ease;
 }
-.service-01.is-open .svc-panel{opacity:1;pointer-events:auto;transform:translateY(0);}
 .svc-panel p{
   margin:0 0 14px;
   font-family:'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;
-  font-weight:400;font-size:15px;line-height:1.6;
-  color:#F7F5EE;
+  font-weight:400;font-size:15px;line-height:1.6;color:#F7F5EE;
 }
 .svc-panel p:last-child{margin-bottom:0;}
 .svc-panel strong{font-weight:700;color:#EAC18A;}
+.service-01{cursor:pointer;}
 .service-01:focus-visible{outline:3px solid #f4bf79;outline-offset:4px;border-radius:8px;}
-@media(max-width:1090px){
-  .svc-panel{width:min(400px,48%);top:110px;}
-}
-@media(max-width:740px){
-  .svc-panel{position:absolute;top:auto;bottom:auto;left:0;right:0;width:100%;margin-top:12px;
-    position:relative;top:auto;right:auto;
-    padding:22px 20px;}
-  .svc-panel p{font-size:15px;}
-}
-@media(prefers-reduced-motion:reduce){.svc-panel{transition:none;transform:none;}}
+@media(prefers-reduced-motion:reduce){.svc-inline{transition:none;}}
 </style>
 </head>
 <body>
@@ -62,13 +54,15 @@
   <article class="service service-01" aria-labelledby="service1" tabindex="0" aria-expanded="false">
     <div class="service-head"><span class="service-number" aria-hidden="true">01</span><h2 id="service1">Communication &amp; Coordination Safety Net</h2></div>
     <p>We connect the people who can help you with the information they need when it matters.</p>
-    <div class="svc-panel" role="region" aria-label="Why the safety net matters">
-      <p>If something happens to you in Thailand, the person who finds you will call the police. Will anyone at the scene know your emergency contacts?</p>
-      <p>The police will pick you up, file a report, transfer you to a hospital or morgue, and may notify your embassy. Will the police know your emergency contacts?</p>
-      <p>The hospital, the morgue, your embassy, they receive the report. They all face the same problem. Will they know your emergency contacts?</p>
-      <p><strong>Meanwhile, your family overseas has no idea that anything has happened to you.</strong></p>
-      <p>This is the communication gap that 3PromisesThailand is designed to bridge.</p>
-    </div>
+    <div class="svc-inline"><div>
+      <div class="svc-panel" role="region" aria-label="Why the safety net matters">
+        <p>If something happens to you in Thailand, the person who finds you will call the police. Will anyone at the scene know your emergency contacts?</p>
+        <p>The police will pick you up, file a report, transfer you to a hospital or morgue, and may notify your embassy. Will the police know your emergency contacts?</p>
+        <p>The hospital, the morgue, your embassy, they receive the report. They all face the same problem. Will they know your emergency contacts?</p>
+        <p><strong>Meanwhile, your family overseas has no idea that anything has happened to you.</strong></p>
+        <p>This is the communication gap that 3PromisesThailand is designed to bridge.</p>
+      </div>
+    </div></div>
   </article>
   <article class="service" aria-labelledby="service2">
     <div class="service-head"><span class="service-number" aria-hidden="true">02</span><h2 id="service2">Secure Online Information Management &amp; Delivery</h2></div>
@@ -88,25 +82,28 @@
   var svc = document.querySelector('.service-01');
   if(!svc) return;
   var panel = svc.querySelector('.svc-panel');
-  var closeTimer = null;
-  function open(){ if(closeTimer){clearTimeout(closeTimer);closeTimer=null;} svc.classList.add('is-open'); svc.setAttribute('aria-expanded','true'); }
-  function scheduleClose(){ if(closeTimer) clearTimeout(closeTimer); closeTimer=setTimeout(function(){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); },120); }
+  var hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  function open(){ svc.classList.add('is-open'); svc.setAttribute('aria-expanded','true'); }
+  function close(){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); }
   function isOpen(){ return svc.classList.contains('is-open'); }
-  svc.addEventListener('mouseenter', open);
-  svc.addEventListener('mouseleave', scheduleClose);
-  panel.addEventListener('mouseenter', open);
-  panel.addEventListener('mouseleave', scheduleClose);
+  if(hoverCapable){
+    svc.addEventListener('mouseenter', open);
+    svc.addEventListener('mouseleave', close);
+  }
   svc.addEventListener('focusin', open);
-  svc.addEventListener('focusout', function(e){ if(!svc.contains(e.relatedTarget)) scheduleClose(); });
+  svc.addEventListener('focusout', function(e){ if(!svc.contains(e.relatedTarget)) close(); });
+  // Touch: tap heading/description toggles; tap inside panel never closes; tap outside closes
   svc.addEventListener('click', function(e){
-    if(window.matchMedia('(hover: hover)').matches) return;
-    if(isOpen() && panel.contains(e.target)) return;
-    if(isOpen()){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); } else open();
-    e.stopPropagation();
+    if(hoverCapable) return;
+    if(panel.contains(e.target)) return;
+    if(isOpen()) close(); else open();
   });
-  document.addEventListener('click', function(e){ if(isOpen() && !svc.contains(e.target) && !panel.contains(e.target)){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); } });
-  document.addEventListener('touchstart', function(e){ if(isOpen() && !svc.contains(e.target) && !panel.contains(e.target)){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); } }, {passive:true});
-  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && isOpen()){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); svc.focus(); } });
+  document.addEventListener('click', function(e){
+    if(isOpen() && !svc.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && isOpen()){ close(); svc.focus(); }
+  });
 })();
 </script>
 </body>
