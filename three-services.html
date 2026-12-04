@@ -7,6 +7,39 @@
 <meta name="description" content="Explore the three services of 3PromisesThailand: communication and coordination safety net, secure information management and delivery, and professional stewardship.">
 <title>Three Services | 3PromisesThailand</title>
 <link rel="stylesheet" href="css/three-services.css">
+<style>
+/* Service 01 hover-reveal panel only — no existing styles changed */
+.service-01{position:relative;}
+.svc-panel{
+  position:absolute;top:100%;left:0;right:0;z-index:20;
+  margin-top:12px;
+  background:rgba(3,55,59,.88);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border:1px solid rgba(234,193,138,.45);
+  border-radius:16px;
+  padding:28px 30px;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 250ms ease, visibility 250ms ease;
+  box-shadow:0 18px 44px rgba(0,20,22,.35);
+}
+.service-01.is-open .svc-panel{opacity:1;visibility:visible;pointer-events:auto;}
+.svc-panel p{
+  margin:0 0 14px;
+  font-family:'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;
+  font-weight:400;font-size:16px;line-height:1.65;
+  color:#F7F5EE;
+}
+.svc-panel p:last-child{margin-bottom:0;}
+.svc-panel strong{font-weight:700;color:#EAC18A;}
+.service-01:focus-visible{outline:3px solid #f4bf79;outline-offset:4px;border-radius:8px;}
+@media(max-width:740px){
+  .svc-panel{padding:22px 20px;}
+  .svc-panel p{font-size:15px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .svc-panel{transition:none;}
+}
+</style>
 </head>
 <body>
 <div class="page"><div class="shell">
@@ -20,9 +53,16 @@
  <p class="intro">These are the three services 3PromisesThailand provides:</p>
  <div class="scenic-space" aria-hidden="true"></div>
  <section class="services" aria-label="Our three services">
-  <article class="service" aria-labelledby="service1">
+  <article class="service service-01" aria-labelledby="service1" tabindex="0" aria-expanded="false">
     <div class="service-head"><span class="service-number" aria-hidden="true">01</span><h2 id="service1">Communication &amp; Coordination Safety Net</h2></div>
     <p>We connect the people who can help you with the information they need when it matters.</p>
+    <div class="svc-panel" role="region" aria-label="Why the safety net matters">
+      <p>If something happens to you in Thailand, the person who finds you will call the police. Will anyone at the scene know your emergency contacts?</p>
+      <p>The police will pick you up, file a report, transfer you to a hospital or morgue, and may notify your embassy. Will the police know your emergency contacts?</p>
+      <p>The hospital, the morgue, your embassy, they receive the report. They all face the same problem. Will they know your emergency contacts?</p>
+      <p>Meanwhile, your family overseas has no idea that anything has happened to you.</p>
+      <p><strong>This is the communication gap that 3PromisesThailand is designed to bridge.</strong></p>
+    </div>
   </article>
   <article class="service" aria-labelledby="service2">
     <div class="service-head"><span class="service-number" aria-hidden="true">02</span><h2 id="service2">Secure Online Information Management &amp; Delivery</h2></div>
@@ -37,5 +77,41 @@
 <div class="footer-border"></div>
 <footer class="footer"><p>We protect what matters today and preserve it for tomorrow.</p><nav aria-label="Footer navigation"><a href="https://www.3promisesthailand.com/how-it-works.html">How It Works</a><a href="https://www.3promisesthailand.com/three-promises.html">Three Promises</a><a href="https://www.3promisesthailand.com/contact.html">Contact Us</a></nav></footer>
 </div></div>
+<script>
+(function(){
+  var svc = document.querySelector('.service-01');
+  if(!svc) return;
+  var panel = svc.querySelector('.svc-panel');
+  function open(){ svc.classList.add('is-open'); svc.setAttribute('aria-expanded','true'); }
+  function close(){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); }
+  function isOpen(){ return svc.classList.contains('is-open'); }
+  // Desktop hover: keep open while over section OR panel (panel is inside section)
+  svc.addEventListener('mouseenter', open);
+  svc.addEventListener('mouseleave', close);
+  // Keyboard focus
+  svc.addEventListener('focusin', open);
+  svc.addEventListener('focusout', function(e){
+    if(!svc.contains(e.relatedTarget)) close();
+  });
+  // Mobile tap to toggle
+  svc.addEventListener('click', function(e){
+    if(window.matchMedia('(hover: hover)').matches) return;
+    if(isOpen() && panel.contains(e.target)) return;
+    if(isOpen()) close(); else open();
+    e.stopPropagation();
+  });
+  // Tap outside to dismiss
+  document.addEventListener('click', function(e){
+    if(isOpen() && !svc.contains(e.target)) close();
+  });
+  document.addEventListener('touchstart', function(e){
+    if(isOpen() && !svc.contains(e.target)) close();
+  }, {passive:true});
+  // Escape to dismiss
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && isOpen()){ close(); svc.focus(); }
+  });
+})();
+</script>
 </body>
 </html>
