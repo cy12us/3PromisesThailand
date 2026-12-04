@@ -11,8 +11,8 @@
 .service-head{display:block;}
 .service-number{display:block;margin:0 0 10px;}
 .service > p{margin-left:0 !important;max-width:640px;}
-.service-01,.service-02{cursor:pointer;}
-.service-01:focus-visible,.service-02:focus-visible{outline:3px solid #f4bf79;outline-offset:4px;border-radius:8px;}
+.service-01,.service-02,.service-03{cursor:pointer;}
+.service-01:focus-visible,.service-02:focus-visible,.service-03:focus-visible{outline:3px solid #f4bf79;outline-offset:4px;border-radius:8px;}
 .svc-inline{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows 400ms ease,opacity 250ms ease,margin 400ms ease;margin-top:0;}
 .svc-inline > div{overflow:hidden;min-height:0;}
 .is-open .svc-inline{grid-template-rows:1fr;opacity:1;margin-top:18px;}
@@ -69,9 +69,21 @@
       </div>
     </div></div>
   </article>
-  <article class="service" aria-labelledby="service3">
+  <article class="service service-03" aria-labelledby="service3" tabindex="0" aria-expanded="false">
     <div class="service-head"><span class="service-number" aria-hidden="true">03</span><h2 id="service3">Professional Stewardship</h2></div>
     <p>We follow up with independently arranged and paid service providers, document their progress, and keep your designated contacts informed.</p>
+    <div class="svc-inline"><div>
+      <div class="svc-panel" role="region" aria-label="How professional stewardship works">
+        <p>If you independently arrange and pay for services such as funeral, cremation or repatriation services during your lifetime, you can securely store your service agreements, contracts and receipts with us, updating them whenever your arrangements change.</p>
+        <p>After your death is officially verified, we:</p>
+        <ul>
+          <li>Contact your designated service providers and follow up on the services you have arranged and paid for.</li>
+          <li>Monitor their progress and document the completion or non-completion of their services.</li>
+          <li>Keep your designated contacts informed throughout the process.</li>
+        </ul>
+        <p><strong>You make the arrangements. We follow through.</strong></p>
+      </div>
+    </div></div>
   </article>
  </section>
 </main>
@@ -80,9 +92,7 @@
 </div></div>
 <script>
 (function(){
-  var svc1 = document.querySelector('.service-01');
-  var svc2 = document.querySelector('.service-02');
-  var svcs = [svc1, svc2].filter(Boolean);
+  var svcs = Array.prototype.slice.call(document.querySelectorAll('.service-01, .service-02, .service-03'));
   var hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   function open(svc){ svcs.forEach(function(s){ if(s!==svc){ s.classList.remove('is-open'); s.setAttribute('aria-expanded','false'); } }); svc.classList.add('is-open'); svc.setAttribute('aria-expanded','true'); }
   function close(svc){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); }
