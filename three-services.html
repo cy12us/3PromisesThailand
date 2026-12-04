@@ -8,21 +8,36 @@
 <title>Three Services | 3PromisesThailand</title>
 <link rel="stylesheet" href="css/three-services.css">
 <style>
-/* Service 01 hover-reveal panel only — no existing styles changed */
+/* Restore Wat Arun background even if css path is stale - root-relative from HTML */
+.page:before{
+  background-image:
+    linear-gradient(90deg,rgba(1,47,51,.42) 0%,rgba(2,48,53,.17) 40%,rgba(3,48,52,0) 72%),
+    linear-gradient(180deg,rgba(2,32,38,.15) 0%,rgba(2,32,38,.06) 60%,rgba(3,42,45,.73) 100%),
+    url('assets/wat-arun-background.webp');
+  background-size:100% 100%,100% 100%,cover;
+  background-position:center,center,center 35%;
+  background-repeat:no-repeat;
+}
+.main{position:relative;}
 .service-01{position:relative;}
 .svc-panel{
-  position:absolute;top:100%;left:0;right:0;z-index:20;
-  margin-top:12px;
+  position:absolute;z-index:30;
+  /* fit in open space ABOVE service 01, below title/intro, beside Wat Arun */
+  bottom:100%;top:auto;margin-bottom:14px;
+  left:0;right:auto;width:min(620px,100%);
+  max-height:min(52vh,460px);overflow:auto;
   background:rgba(3,55,59,.88);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid rgba(234,193,138,.45);
   border-radius:16px;
   padding:28px 30px;
-  opacity:0;visibility:hidden;pointer-events:none;
-  transition:opacity 250ms ease, visibility 250ms ease;
   box-shadow:0 18px 44px rgba(0,20,22,.35);
+  /* smooth fade only - no visibility snap */
+  opacity:0;pointer-events:none;
+  transform:translateY(8px);
+  transition:opacity 250ms ease, transform 250ms ease;
 }
-.service-01.is-open .svc-panel{opacity:1;visibility:visible;pointer-events:auto;}
+.service-01.is-open .svc-panel{opacity:1;pointer-events:auto;transform:translateY(0);}
 .svc-panel p{
   margin:0 0 14px;
   font-family:'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;
@@ -33,12 +48,19 @@
 .svc-panel strong{font-weight:700;color:#EAC18A;}
 .service-01:focus-visible{outline:3px solid #f4bf79;outline-offset:4px;border-radius:8px;}
 @media(max-width:740px){
-  .svc-panel{padding:22px 20px;}
+  .page:before{
+    background-image:
+      linear-gradient(180deg,rgba(4,40,43,.13) 0%,rgba(4,40,43,0) 27%,rgba(3,49,52,.03) 36%,rgba(3,50,51,.55) 44%,#083f43 57%,#083f43 100%),
+      url('assets/wat-arun-background.webp');
+    background-size:100% 100%,auto 1040px;
+    background-position:center,70% top;
+    background-repeat:no-repeat;
+  }
+  /* on mobile show below the row so it never clips off top */
+  .svc-panel{bottom:auto;top:100%;margin-bottom:0;margin-top:12px;width:100%;max-height:none;padding:22px 20px;}
   .svc-panel p{font-size:15px;}
 }
-@media(prefers-reduced-motion:reduce){
-  .svc-panel{transition:none;}
-}
+@media(prefers-reduced-motion:reduce){.svc-panel{transition:none;transform:none;}}
 </style>
 </head>
 <body>
@@ -85,29 +107,24 @@
   function open(){ svc.classList.add('is-open'); svc.setAttribute('aria-expanded','true'); }
   function close(){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); }
   function isOpen(){ return svc.classList.contains('is-open'); }
-  // Desktop hover: keep open while over section OR panel (panel is inside section)
   svc.addEventListener('mouseenter', open);
   svc.addEventListener('mouseleave', close);
-  // Keyboard focus
   svc.addEventListener('focusin', open);
   svc.addEventListener('focusout', function(e){
     if(!svc.contains(e.relatedTarget)) close();
   });
-  // Mobile tap to toggle
   svc.addEventListener('click', function(e){
     if(window.matchMedia('(hover: hover)').matches) return;
     if(isOpen() && panel.contains(e.target)) return;
     if(isOpen()) close(); else open();
     e.stopPropagation();
   });
-  // Tap outside to dismiss
   document.addEventListener('click', function(e){
     if(isOpen() && !svc.contains(e.target)) close();
   });
   document.addEventListener('touchstart', function(e){
     if(isOpen() && !svc.contains(e.target)) close();
   }, {passive:true});
-  // Escape to dismiss
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape' && isOpen()){ close(); svc.focus(); }
   });
