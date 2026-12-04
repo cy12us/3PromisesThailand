@@ -8,31 +8,19 @@
 <title>Three Services | 3PromisesThailand</title>
 <link rel="stylesheet" href="css/three-services.css">
 <style>
-/* Restore Wat Arun background even if css path is stale - root-relative from HTML */
-.page:before{
-  background-image:
-    linear-gradient(90deg,rgba(1,47,51,.42) 0%,rgba(2,48,53,.17) 40%,rgba(3,48,52,0) 72%),
-    linear-gradient(180deg,rgba(2,32,38,.15) 0%,rgba(2,32,38,.06) 60%,rgba(3,42,45,.73) 100%),
-    url('assets/wat-arun-background.webp');
-  background-size:100% 100%,100% 100%,cover;
-  background-position:center,center,center 35%;
-  background-repeat:no-repeat;
-}
+/* Service 01 panel refinement only */
 .main{position:relative;}
-.service-01{position:relative;}
+.service-01{position:static;}
 .svc-panel{
   position:absolute;z-index:30;
-  /* fit in open space ABOVE service 01, below title/intro, beside Wat Arun */
-  bottom:100%;top:auto;margin-bottom:14px;
-  left:0;right:auto;width:min(620px,100%);
-  max-height:min(52vh,460px);overflow:auto;
-  background:rgba(3,55,59,.88);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  border:1px solid rgba(234,193,138,.45);
+  top:118px;right:0;left:auto;
+  width:min(430px,42%);
+  background:rgba(3,55,59,.30);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  border:1px solid rgba(234,193,138,.55);
   border-radius:16px;
-  padding:28px 30px;
-  box-shadow:0 18px 44px rgba(0,20,22,.35);
-  /* smooth fade only - no visibility snap */
+  padding:26px 28px;
+  box-shadow:0 18px 44px rgba(0,20,22,.25);
   opacity:0;pointer-events:none;
   transform:translateY(8px);
   transition:opacity 250ms ease, transform 250ms ease;
@@ -41,23 +29,19 @@
 .svc-panel p{
   margin:0 0 14px;
   font-family:'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;
-  font-weight:400;font-size:16px;line-height:1.65;
+  font-weight:400;font-size:15px;line-height:1.6;
   color:#F7F5EE;
 }
 .svc-panel p:last-child{margin-bottom:0;}
 .svc-panel strong{font-weight:700;color:#EAC18A;}
 .service-01:focus-visible{outline:3px solid #f4bf79;outline-offset:4px;border-radius:8px;}
+@media(max-width:1090px){
+  .svc-panel{width:min(400px,48%);top:110px;}
+}
 @media(max-width:740px){
-  .page:before{
-    background-image:
-      linear-gradient(180deg,rgba(4,40,43,.13) 0%,rgba(4,40,43,0) 27%,rgba(3,49,52,.03) 36%,rgba(3,50,51,.55) 44%,#083f43 57%,#083f43 100%),
-      url('assets/wat-arun-background.webp');
-    background-size:100% 100%,auto 1040px;
-    background-position:center,70% top;
-    background-repeat:no-repeat;
-  }
-  /* on mobile show below the row so it never clips off top */
-  .svc-panel{bottom:auto;top:100%;margin-bottom:0;margin-top:12px;width:100%;max-height:none;padding:22px 20px;}
+  .svc-panel{position:absolute;top:auto;bottom:auto;left:0;right:0;width:100%;margin-top:12px;
+    position:relative;top:auto;right:auto;
+    padding:22px 20px;}
   .svc-panel p{font-size:15px;}
 }
 @media(prefers-reduced-motion:reduce){.svc-panel{transition:none;transform:none;}}
@@ -82,8 +66,8 @@
       <p>If something happens to you in Thailand, the person who finds you will call the police. Will anyone at the scene know your emergency contacts?</p>
       <p>The police will pick you up, file a report, transfer you to a hospital or morgue, and may notify your embassy. Will the police know your emergency contacts?</p>
       <p>The hospital, the morgue, your embassy, they receive the report. They all face the same problem. Will they know your emergency contacts?</p>
-      <p>Meanwhile, your family overseas has no idea that anything has happened to you.</p>
-      <p><strong>This is the communication gap that 3PromisesThailand is designed to bridge.</strong></p>
+      <p><strong>Meanwhile, your family overseas has no idea that anything has happened to you.</strong></p>
+      <p>This is the communication gap that 3PromisesThailand is designed to bridge.</p>
     </div>
   </article>
   <article class="service" aria-labelledby="service2">
@@ -104,30 +88,25 @@
   var svc = document.querySelector('.service-01');
   if(!svc) return;
   var panel = svc.querySelector('.svc-panel');
-  function open(){ svc.classList.add('is-open'); svc.setAttribute('aria-expanded','true'); }
-  function close(){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); }
+  var closeTimer = null;
+  function open(){ if(closeTimer){clearTimeout(closeTimer);closeTimer=null;} svc.classList.add('is-open'); svc.setAttribute('aria-expanded','true'); }
+  function scheduleClose(){ if(closeTimer) clearTimeout(closeTimer); closeTimer=setTimeout(function(){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); },120); }
   function isOpen(){ return svc.classList.contains('is-open'); }
   svc.addEventListener('mouseenter', open);
-  svc.addEventListener('mouseleave', close);
+  svc.addEventListener('mouseleave', scheduleClose);
+  panel.addEventListener('mouseenter', open);
+  panel.addEventListener('mouseleave', scheduleClose);
   svc.addEventListener('focusin', open);
-  svc.addEventListener('focusout', function(e){
-    if(!svc.contains(e.relatedTarget)) close();
-  });
+  svc.addEventListener('focusout', function(e){ if(!svc.contains(e.relatedTarget)) scheduleClose(); });
   svc.addEventListener('click', function(e){
     if(window.matchMedia('(hover: hover)').matches) return;
     if(isOpen() && panel.contains(e.target)) return;
-    if(isOpen()) close(); else open();
+    if(isOpen()){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); } else open();
     e.stopPropagation();
   });
-  document.addEventListener('click', function(e){
-    if(isOpen() && !svc.contains(e.target)) close();
-  });
-  document.addEventListener('touchstart', function(e){
-    if(isOpen() && !svc.contains(e.target)) close();
-  }, {passive:true});
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape' && isOpen()){ close(); svc.focus(); }
-  });
+  document.addEventListener('click', function(e){ if(isOpen() && !svc.contains(e.target) && !panel.contains(e.target)){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); } });
+  document.addEventListener('touchstart', function(e){ if(isOpen() && !svc.contains(e.target) && !panel.contains(e.target)){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); } }, {passive:true});
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && isOpen()){ svc.classList.remove('is-open'); svc.setAttribute('aria-expanded','false'); svc.focus(); } });
 })();
 </script>
 </body>
