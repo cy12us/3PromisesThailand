@@ -14,14 +14,99 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#073b43;color:#f7f5ee;font-family:"Helvetica Neue",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,35,41,.67),rgba(2,35,41,.42) 39%,transparent 65%),url(assets/wat-arun-home.webp) center center/cover no-repeat} .shell{max-width:1450px;margin:auto;padding:clamp(24px,5vw,84px) clamp(24px,7vw,115px)}header{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{width:280px;max-width:60%;display:block;line-height:0}.brand img{width:100%;height:auto;display:block}.eyebrow,h2{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e9c88b;font-weight:500}a{color:inherit;text-decoration:none}.back{font-size:12px;border:1px solid #dfc89777;border-radius:40px;padding:12px 20px}a:focus-visible{outline:2px solid #e9c88b;outline-offset:4px}main{width:min(54%,660px)}h1{font-size:clamp(58px,7vw,108px);font-weight:200;letter-spacing:-.065em;line-height:1;margin:35px 0 43px}section{border-top:1px solid #e9c88b55;padding:25px 0 29px}h2{margin:0 0 15px}p{font-size:clamp(15px,1.13vw,19px);line-height:1.65;margin:0 0 13px;color:#f2f4ef}p:last-child{margin-bottom:0}.mission p,.vision p{font-size:clamp(20px,1.8vw,29px);font-weight:300;line-height:1.37;letter-spacing:-.025em}.purpose .statement{font-size:clamp(36px,4.1vw,64px);line-height:1.07;font-weight:200;letter-spacing:-.045em;color:#f0d49c;margin:18px 0 27px}.purpose p:not(.statement){max-width:550px}.purpose p:last-child{color:#e9d4ae}.commitment{padding-bottom:35px}footer{border-top:1px solid #e9c88b55;margin-top:20px;padding-top:18px;font-size:12px;color:#d0dedb;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer nav{display:flex;gap:20px;flex-wrap:wrap}@media(max-width:800px){body:before{background:linear-gradient(90deg,#06383fbd,#06383f69),url(assets/wat-arun-home.webp) 75% center/cover no-repeat}.shell{padding:28px 24px}main{width:100%;max-width:620px}h1{margin:32px 0}section{padding:24px 0}.purpose .statement{max-width:440px}}@media(min-width:801px) and (max-height:650px){body:before{background-position:center center}}
+*{box-sizing:border-box}body{margin:0;background:#073b43;color:#f7f5ee;font-family:"Helvetica Neue",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}body:before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(2,35,41,.67),rgba(2,35,41,.42) 39%,transparent 65%),url(assets/wat-arun-home.webp) center center/cover no-repeat} .shell{max-width:1450px;margin:auto;padding:clamp(24px,5vw,84px) clamp(24px,7vw,115px)}header{display:flex;justify-content:space-between;align-items:center;gap:20px}.brand{width:280px;max-width:60%;display:block;line-height:0}.brand img{width:100%;height:auto;display:block}.eyebrow,h2{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#e9c88b;font-weight:500}a{color:inherit;text-decoration:none}.back{font-size:12px;border:1px solid #dfc89777;border-radius:40px;padding:12px 20px}a:focus-visible,button:focus-visible{outline:2px solid #e9c88b;outline-offset:4px}main{width:min(54%,660px)}h1{font-size:clamp(58px,7vw,108px);font-weight:200;letter-spacing:-.065em;line-height:1;margin:35px 0 43px}section{border-top:1px solid #e9c88b55;padding:25px 0 29px}h2{margin:0 0 15px}p{font-size:clamp(15px,1.13vw,19px);line-height:1.65;margin:0 0 13px;color:#f2f4ef}p:last-child{margin-bottom:0}.mission p,.vision p{font-size:clamp(20px,1.8vw,29px);font-weight:300;line-height:1.37;letter-spacing:-.025em}.purpose .statement{font-size:clamp(36px,4.1vw,64px);line-height:1.07;font-weight:200;letter-spacing:-.045em;color:#f0d49c;margin:18px 0 27px}.purpose p:not(.statement){max-width:550px}.purpose p:last-child{color:#e9d4ae}.commitment{padding-bottom:35px}footer{border-top:1px solid #e9c88b55;margin-top:20px;padding-top:18px;font-size:12px;color:#d0dedb;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.nav-trigger{font-family:inherit;background:rgba(0,0,0,.15);color:#f7f5ee;cursor:pointer;display:inline-flex;align-items:center;gap:10px}
+.nav-hamburger{display:inline-flex;flex-direction:column;gap:3px}
+.nav-hamburger i{display:block;width:16px;height:1.5px;background:currentColor}
+.universal-nav{position:fixed;inset:0;z-index:200;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.universal-nav.is-open{opacity:1;visibility:visible}
+.universal-nav-bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url(assets/wat-arun-home.webp) center center/cover no-repeat;filter:blur(2px);transform:scale(1.02)}
+.universal-nav-inner{position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:28px clamp(24px,5vw,60px) 32px;color:#F7F3EA;font-family:"Helvetica Neue",Inter,Arial,sans-serif}
+.universal-nav-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.universal-nav-brand img{width:280px;max-width:60vw;height:auto}
+.universal-nav-close{background:none;border:0;color:#F7F3EA;font-size:15px;cursor:pointer}
+.universal-nav-title{font-weight:200;font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;margin:48px 0 22px}
+.universal-nav-rule{height:1px;background:rgba(233,210,170,.35)}
+.universal-nav-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:30px 0}
+.universal-nav-label{color:#EAC18A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
+.universal-nav-col a{position:relative;display:block;width:fit-content;color:#F7F3EA;text-decoration:none;font-weight:200;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin:0 0 16px;padding-bottom:4px}
+.universal-nav-col a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#C9A86A;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.universal-nav-col a:hover::after,.universal-nav-col a:focus-visible::after{transform:scaleX(1)}
+.universal-nav-col a.is-current::after{transform:scaleX(1)}
+.universal-nav-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE}
+@media(max-width:800px){body:before{background:linear-gradient(90deg,#06383fbd,#06383f69),url(assets/wat-arun-home.webp) 75% center/cover no-repeat}.shell{padding:28px 24px}main{width:100%;max-width:620px}h1{margin:32px 0}section{padding:24px 0}.purpose .statement{max-width:440px}.universal-nav-cols{grid-template-columns:1fr;gap:28px}}@media(min-width:801px) and (max-height:650px){body:before{background-position:center center}}
+@media(prefers-reduced-motion:reduce){.universal-nav,.universal-nav-col a::after{transition:none}}
 </style>
 </head>
 <body>
 <div class="shell">
-<header><a class="brand" href="index.html" aria-label="3PromisesThailand homepage"><img src="logo-v26.svg" alt="3PromisesThailand" width="450" height="110"></a><a class="back" href="index.html">← Back to Home</a></header>
+<header><a class="brand" href="index.html" aria-label="3PromisesThailand homepage"><img src="logo-v26.svg" alt="3PromisesThailand" width="450" height="110"></a><button class="back nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button></header>
 <main><h1>About Us</h1><section><h2>Who We Are</h2><p>3PromisesThailand is a U.S.-owned company developed specifically for foreigners living in Thailand.</p><p>We understand the rewards of living abroad, but we also recognize the unique vulnerabilities that come with living thousands of miles away from family and loved ones.</p></section><section class="mission"><h2>Our Mission</h2><p>To bridge the communication gap created by living abroad, protect our clients' important information and ensure it reaches the people they designate.</p></section><section class="vision"><h2>Our Vision</h2><p>To become the world's most trusted personal information stewardship company serving foreigners living abroad.</p></section><section class="purpose"><h2>Why We Exist</h2><p class="statement">For that one person<br>who needs us.</p><p>For the person living thousands of miles from home whose loved ones wouldn't know where to turn if something happened.</p><p>For the family searching for information they never knew they would need.</p><p>For the important documents, personal wishes and messages that might otherwise disappear with someone.</p><p>If we can make a difference when someone needs us most, then we have fulfilled our purpose.</p></section><section class="commitment"><h2>Our Commitment</h2><p>We recognize the trust our clients place in us.</p><p>Our commitment is to respect their privacy, protect their information and fulfill our responsibilities with professionalism, integrity and care.</p><p>We believe that trust must be earned through transparency, accountability and the fulfillment of our promises.</p></section></main>
-<footer><span>3PromisesThailand</span><nav><a href="https://www.3promisesthailand.com/three-services.html">The Three Services</a><a href="https://www.3promisesthailand.com/contact.html">Contact Us</a></nav></footer>
+<footer><span>3PromisesThailand</span></footer>
 </div>
+<div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3PromisesThailand" hidden>
+<div class="universal-nav-bg" aria-hidden="true"></div>
+<div class="universal-nav-inner">
+<header class="universal-nav-top">
+<a class="universal-nav-brand" href="index.html" aria-label="3PromisesThailand home"><img src="logo-v26.svg" alt="3PromisesThailand"></a>
+<button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button>
+</header>
+<h2 class="universal-nav-title">Explore 3PromisesThailand.</h2>
+<div class="universal-nav-rule" aria-hidden="true"></div>
+<nav class="universal-nav-cols" aria-label="Universal navigation">
+<div class="universal-nav-col"><p class="universal-nav-label">01 · Discover</p>
+<a href="index.html" data-nav>Home</a>
+<a href="about-us.html" data-nav>About Us</a>
+<a href="three-services.html" data-nav>Three Services</a>
+<a href="three-promises.html" data-nav>Three Promises</a>
+</div>
+<div class="universal-nav-col"><p class="universal-nav-label">02 · Understand</p>
+<a href="how-it-works.html" data-nav>How It Works</a>
+<a href="information-security.html" data-nav>Information Security</a>
+<a href="our-local-network.html" data-nav>Local Support</a>
+<a href="how-will-we-know.html" data-nav>How Will We Know?</a>
+</div>
+<div class="universal-nav-col"><p class="universal-nav-label">03 · Get Started</p>
+<a href="pricing.html" data-nav>Pricing</a>
+<a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a>
+<a href="try-demo-free.html" data-nav>Try the Demo</a>
+<a href="contact.html" data-nav>Contact Us</a>
+<a href="signup.html" data-nav>Sign Up</a>
+</div>
+</nav>
+<div class="universal-nav-rule" aria-hidden="true"></div>
+<footer class="universal-nav-foot"><span>Three promises. One mission: Peace of mind.</span><a href="#" data-ask>Ask 3PromisesThailand</a></footer>
+</div>
+</div>
+<script>
+(function(){
+var overlay=document.getElementById('universalNav');
+var trigger=document.getElementById('navTrigger');
+var closeBtn=document.getElementById('navClose');
+if(!overlay||!trigger)return;
+var lastFocus=null,lastScroll=0;
+function markCurrent(){
+var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+overlay.querySelectorAll('[data-nav]').forEach(function(a){
+if(a.getAttribute('href').toLowerCase()===page)a.classList.add('is-current');
+});
+}
+function open(){
+lastFocus=document.activeElement;lastScroll=window.scrollY;
+overlay.hidden=false;requestAnimationFrame(function(){overlay.classList.add('is-open');});
+document.body.style.overflow='hidden';closeBtn.focus();
+}
+function shut(){
+overlay.classList.remove('is-open');document.body.style.overflow='';
+setTimeout(function(){overlay.hidden=true;window.scrollTo(0,lastScroll);},300);
+if(lastFocus)lastFocus.focus();
+}
+trigger.addEventListener('click',open);
+closeBtn.addEventListener('click',shut);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)shut();});
+overlay.addEventListener('click',function(e){if(e.target.closest('[data-nav]'))shut();});
+markCurrent();
+})();
+</script>
 </body>
 </html>
