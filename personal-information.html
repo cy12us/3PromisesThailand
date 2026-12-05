@@ -44,7 +44,10 @@ dialog .row > div:nth-child(3){grid-column:1 / -1}
 dialog .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog .row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog .row3 > div:first-child{grid-column:1 / -1}
-@media(max-width:520px){dialog .row,dialog .row2,dialog .row3{grid-template-columns:1fr}dialog .row > div:nth-child(3),dialog .row3 > div:first-child{grid-column:auto}}
+dialog .row4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .row5{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .row5 > div:nth-child(3){grid-column:1 / -1}
+@media(max-width:520px){dialog .row,dialog .row2,dialog .row3,dialog .row4,dialog .row5{grid-template-columns:1fr}dialog .row > div:nth-child(3),dialog .row3 > div:first-child,dialog .row5 > div:nth-child(3){grid-column:auto}}
 .check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:8px 0}
 .check input{width:auto;accent-color:#264a3e}
 .addr-note{font-size:12px;color:#717B75;margin:6px 0 0}
@@ -107,6 +110,17 @@ dialog .row3 > div:first-child{grid-column:1 / -1}
 <div><label class="fld" for="yi-nat">Nationality</label><input type="text" id="yi-nat"></div>
 <div><label class="fld" for="yi-pass">Passport number</label><input type="text" id="yi-pass"></div>
 </div>
+<div class="row4">
+<div><label class="fld" for="yi-dl-state">Driver license state</label><input type="text" id="yi-dl-state"></div>
+<div><label class="fld" for="yi-dl-country">Driver license country</label><input type="text" id="yi-dl-country"></div>
+<div><label class="fld" for="yi-dl-type">Driver license type</label><input type="text" id="yi-dl-type"></div>
+<div><label class="fld" for="yi-dl-number">Driver license number</label><input type="text" id="yi-dl-number"></div>
+</div>
+<div class="row5">
+<div><label class="fld" for="yi-email">Email address</label><input type="email" id="yi-email"></div>
+<div><label class="fld" for="yi-phone">Phone number</label><input type="text" id="yi-phone"></div>
+<div><label class="fld" for="yi-line">Line ID</label><input type="text" id="yi-line"></div>
+</div>
 <div class="row3">
 <div><label class="fld" for="yi-province">Province</label><select id="yi-province"><option value="">Select province</option></select></div>
 <div><label class="fld" for="yi-district">District</label><select id="yi-district" disabled><option value="">Select province first</option></select></div>
@@ -157,7 +171,7 @@ dialog .row3 > div:first-child{grid-column:1 / -1}
 </div>
 </dialog>
 <script>
-let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",province:"",district:"",subdistrict:"",cur:"",prev:"",home:"",s1:false,s2:false,s3:false};
+let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",dl_state:"",dl_country:"",dl_type:"",dl_number:"",email:"",phone:"",line:"",province:"",district:"",subdistrict:"",cur:"",prev:"",home:"",s1:false,s2:false,s3:false};
 const yiDlg=document.getElementById('yi-dialog');
 const yiProvince=document.getElementById('yi-province');
 const yiDistrict=document.getElementById('yi-district');
@@ -186,7 +200,7 @@ yiDistrict.addEventListener('change',()=>{
 });
 function yiRender(){
   const name=[yiData.first,yiData.middle,yiData.last].filter(Boolean).join(" ");
-  if(!name && !yiData.cur && !yiData.province){
+  if(!name && !yiData.cur && !yiData.province && !yiData.email && !yiData.phone){
     yiSummary.className="empty";
     yiSummary.textContent="No personal information saved yet.";
     return;
@@ -196,12 +210,21 @@ function yiRender(){
   if(name) parts.push("<strong>"+name+"</strong>"+(yiData.nick ? " ("+yiData.nick+")" : ""));
   if(yiData.dob) parts.push("DOB: "+yiData.dob);
   if(yiData.nat) parts.push(yiData.nat);
+  if(yiData.email) parts.push(yiData.email);
+  if(yiData.phone) parts.push(yiData.phone);
   if(yiData.province) parts.push(yiData.province);
   if(yiData.cur) parts.push(yiData.cur);
   yiSummary.innerHTML=parts.join("<br>");
 }
 function yiOpen(){
 ['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>document.getElementById('yi-'+k).value=yiData[k]||"");
+document.getElementById('yi-dl-state').value=yiData.dl_state||"";
+document.getElementById('yi-dl-country').value=yiData.dl_country||"";
+document.getElementById('yi-dl-type').value=yiData.dl_type||"";
+document.getElementById('yi-dl-number').value=yiData.dl_number||"";
+document.getElementById('yi-email').value=yiData.email||"";
+document.getElementById('yi-phone').value=yiData.phone||"";
+document.getElementById('yi-line').value=yiData.line||"";
 document.getElementById('yi-s1').checked=!!yiData.s1;
 document.getElementById('yi-s2').checked=!!yiData.s2;
 document.getElementById('yi-s3').checked=!!yiData.s3;
@@ -215,6 +238,13 @@ document.getElementById('yi-new').onclick=yiOpen;
 document.getElementById('yi-close').onclick=()=>yiDlg.close();
 document.getElementById('yi-save').onclick=()=>{
 ['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>yiData[k]=document.getElementById('yi-'+k).value);
+yiData.dl_state=document.getElementById('yi-dl-state').value;
+yiData.dl_country=document.getElementById('yi-dl-country').value;
+yiData.dl_type=document.getElementById('yi-dl-type').value;
+yiData.dl_number=document.getElementById('yi-dl-number').value;
+yiData.email=document.getElementById('yi-email').value;
+yiData.phone=document.getElementById('yi-phone').value;
+yiData.line=document.getElementById('yi-line').value;
 yiData.province=yiProvince.value;yiData.district=yiDistrict.value;yiData.subdistrict=yiSub.value;
 yiData.s1=document.getElementById('yi-s1').checked;
 yiData.s2=document.getElementById('yi-s2').checked;
