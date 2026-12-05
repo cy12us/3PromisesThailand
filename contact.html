@@ -48,12 +48,15 @@ header{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .quiet-link:hover{background:#fff;transform:translateY(-2px);border-color:rgba(32,63,53,.35);box-shadow:0 8px 26px rgba(32,63,53,.07)}
 .quiet-link svg{width:15px;height:15px;stroke:currentColor;transition:transform .25s}
 .quiet-link:hover svg{transform:translateX(-3px)}
+button.quiet-link.nav-trigger{cursor:pointer;color:inherit;font-family:var(--font)}
+.nav-hamburger{display:inline-flex;flex-direction:column;gap:3px;margin-left:2px}
+.nav-hamburger i{display:block;width:15px;height:1.5px;background:currentColor}
 .intro{padding:66px 0 32px}
 .eyebrow{font:450 11px/1.5 var(--font);letter-spacing:.20em;color:#416454;text-transform:uppercase;margin:0 0 18px}
 h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-height:1.16;margin:0}
 .subtitle{font-size:clamp(17px,1.5vw,20px);font-weight:300;color:#4d685b;margin:17px 0 0;line-height:1.52;max-width:810px}
 .rule{height:1px;background:var(--line);margin:29px 0 31px}
- .grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,.87fr);gap:17px}
 .contact-card{border-radius:28px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .email-card{background:rgba(252,251,248,.96);border:1px solid rgba(45,82,63,.075);box-shadow:0 14px 45px rgba(31,66,48,.035);padding:35px 39px 36px;min-height:310px}
 .facebook-card{background:var(--forest-strong);color:#f7f5ec;border:1px solid rgba(28,69,45,.16);padding:35px 36px 36px;min-height:310px}
@@ -107,6 +110,23 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
 .dialog-actions{margin:24px 0 0;display:flex;gap:12px;flex-wrap:wrap}
 .dialog-close{border:1px solid rgba(32,63,53,.22);border-radius:999px;padding:12px 20px;cursor:pointer;
   background:white;color:var(--ink);font:400 13px/1.2 var(--font)}
+.universal-nav{position:fixed;inset:0;z-index:200;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.universal-nav.is-open{opacity:1;visibility:visible}
+.universal-nav-bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url(assets/wat-arun-home.webp) center center/cover no-repeat;filter:blur(2px);transform:scale(1.02)}
+.universal-nav-inner{position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:28px clamp(24px,5vw,60px) 32px;color:#F7F3EA;font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+.universal-nav-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.universal-nav-brand{font-size:27px;font-weight:200;letter-spacing:-.055em;color:#F7F3EA;text-decoration:none}
+.universal-nav-close{background:none;border:0;color:#F7F3EA;font:400 15px 'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;cursor:pointer}
+.universal-nav-title{font-weight:200;font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;margin:48px 0 22px;color:#F7F3EA}
+.universal-nav-rule{height:1px;background:rgba(233,210,170,.35)}
+.universal-nav-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:30px 0}
+.universal-nav-label{color:#EAC18A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
+.universal-nav-col a{position:relative;display:block;width:fit-content;color:#F7F3EA;text-decoration:none;font-weight:200;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin:0 0 16px;padding-bottom:4px}
+.universal-nav-col a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#C9A86A;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.universal-nav-col a:hover::after,.universal-nav-col a:focus-visible::after{transform:scaleX(1)}
+.universal-nav-col a.is-current::after{transform:scaleX(1)}
+.universal-nav-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE}
+.universal-nav-foot a{color:inherit;text-decoration:none}
 @media (max-width:830px){
   .wrap{width:min(calc(100% - 44px),720px);padding-top:24px}
   .intro{padding-top:47px}
@@ -114,6 +134,9 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
   .email-card,.facebook-card{min-height:265px;padding:31px}
   .line-card{grid-template-columns:1fr;padding:31px}
   .line-side{justify-content:flex-start;flex-wrap:wrap}
+}
+@media (max-width:760px){
+  .universal-nav-cols{grid-template-columns:1fr;gap:28px}
 }
 @media (max-width:540px){
   .wrap{width:calc(100% - 34px);padding:18px 0 42px}
@@ -135,6 +158,7 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+  .universal-nav,.universal-nav-col a::after{transition:none!important}
 }
 </style>
   <!-- 3PromisesThailand oak emblem favicon and Apple/Android icons -->
@@ -151,10 +175,9 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
     <a class="brand" href="index.html" aria-label="3PromisesThailand home">
       <img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark" width="440" height="110">
     </a>
-    <a class="quiet-link" href="index.html" aria-label="Back to Home">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 6.5-6 5.5 6 5.5"/><path d="M9 12h11"/></svg>
-      Back to Home
-    </a>
+    <button class="quiet-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
+      Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </header>
 
   <section class="intro" aria-labelledby="page-title">
@@ -214,7 +237,7 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
         <h2>Chat with us.</h2>
         <p>We're preparing live chat. Until it opens, please contact us by email.</p>
       </div>
-      <button class="inline-action chat-action" type="button" id="chat-link" aria-haspopup="dialog" aria-controls="chat-dialog">Live chat details <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
+      <button class="inline-action chat-action" type="button" id="chat-link" aria-haspopup="dialog" aria-controls="chat-dialog">Live chat details <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
     </article>
 
     <article class="small-card phone-card">
@@ -223,7 +246,6 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
         <h2>Prefer to speak with someone?</h2>
         <p>Our telephone contact number will be added when available.</p>
       </div>
-     
     </article>
   </section>
 
@@ -247,6 +269,47 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
   </div>
 </dialog>
 
+<div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3 Promises Thailand" hidden>
+  <div class="universal-nav-bg" aria-hidden="true"></div>
+  <div class="universal-nav-inner">
+    <header class="universal-nav-top">
+      <a class="universal-nav-brand" href="index.html" aria-label="3 Promises Thailand home">3 Promises Thailand</a>
+      <button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button>
+    </header>
+    <h2 class="universal-nav-title">Explore 3 Promises Thailand.</h2>
+    <div class="universal-nav-rule" aria-hidden="true"></div>
+    <nav class="universal-nav-cols" aria-label="Universal navigation">
+      <div class="universal-nav-col">
+        <p class="universal-nav-label">01 · Discover</p>
+        <a href="index.html" data-nav>Home</a>
+        <a href="about-us.html" data-nav>About Us</a>
+        <a href="three-services.html" data-nav>Three Services</a>
+        <a href="three-promises.html" data-nav>Three Promises</a>
+      </div>
+      <div class="universal-nav-col">
+        <p class="universal-nav-label">02 · Understand</p>
+        <a href="how-it-works.html" data-nav>How It Works</a>
+        <a href="information-security.html" data-nav>Information Security</a>
+        <a href="our-local-network.html" data-nav>Local Support</a>
+        <a href="how-will-we-know.html" data-nav>How Will We Know?</a>
+      </div>
+      <div class="universal-nav-col">
+        <p class="universal-nav-label">03 · Get Started</p>
+        <a href="pricing.html" data-nav>Pricing</a>
+        <a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a>
+        <a href="try-demo-free.html" data-nav>Try the Demo</a>
+        <a href="contact.html" data-nav>Contact Us</a>
+        <a href="signup.html" data-nav>Sign Up</a>
+      </div>
+    </nav>
+    <div class="universal-nav-rule" aria-hidden="true"></div>
+    <footer class="universal-nav-foot">
+      <span>Three promises. One mission: Peace of mind.</span>
+      <a href="#" data-ask>Ask 3 Promises Thailand</a>
+    </footer>
+  </div>
+</div>
+
 <script>
 (() => {
   const chat = document.getElementById('chat-dialog');
@@ -258,6 +321,65 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
   chat.addEventListener('click', (event) => {
     if (event.target === chat) chat.close();
   });
+})();
+</script>
+
+<script>
+(() => {
+  const overlay = document.getElementById('universalNav');
+  const trigger = document.getElementById('navTrigger');
+  const closeButton = document.getElementById('navClose');
+  if (!overlay || !trigger || !closeButton) return;
+
+  let lastFocus = null;
+  let lastScroll = 0;
+  let closeTimer;
+
+  const markCurrentPage = () => {
+    const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    overlay.querySelectorAll('[data-nav]').forEach((link) => {
+      if (link.getAttribute('href').toLowerCase() === page) {
+        link.classList.add('is-current');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  };
+
+  const openOverlay = () => {
+    window.clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    lastScroll = window.scrollY;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(() => {
+      overlay.classList.add('is-open');
+      closeButton.focus();
+    });
+  };
+
+  const closeOverlay = () => {
+    if (overlay.hidden) return;
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    closeTimer = window.setTimeout(() => {
+      overlay.hidden = true;
+      window.scrollTo(0, lastScroll);
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }, 300);
+  };
+
+  trigger.addEventListener('click', openOverlay);
+  closeButton.addEventListener('click', closeOverlay);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !overlay.hidden) closeOverlay();
+  });
+
+  overlay.addEventListener('click', (event) => {
+    if (event.target.closest('[data-nav]')) closeOverlay();
+  });
+
+  markCurrentPage();
 })();
 </script>
 </body>
