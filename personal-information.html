@@ -48,10 +48,15 @@ dialog .row4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog .row5{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 @media(max-width:520px){dialog .row,dialog .row2,dialog .row3,dialog .row4,dialog .row5{grid-template-columns:1fr}dialog .row > div:nth-child(3),dialog .row3 > div:first-child,dialog .row5 > div:nth-child(3){grid-column:auto}}
-.check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:8px 0}
-.check input{width:auto;accent-color:#264a3e}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin:10px 0}
+.check input{width:auto;accent-color:#264a3e;margin-top:3px;flex-shrink:0}
+.check span{display:block;line-height:1.45}
+.check span small{display:block;color:#717B75;font-size:12px;margin-top:2px}
 .addr-note{font-size:12px;color:#717B75;margin:6px 0 0}
 .yi-notice{font-size:14px;color:#223E35;line-height:1.5;margin:8px 0 0}
+.auth-title{font-size:14px;font-weight:700;color:#223E35;margin:20px 0 6px}
+.auth-sub{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 4px}
+.auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
 #yi-summary{font-size:14px;color:#223E35;margin:10px 0 0;line-height:1.5}
 #yi-summary.empty{color:#717B75}
 </style>
@@ -134,10 +139,13 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </div>
 <p class="addr-note">Official Thai provinces listed. Districts and sub-districts load after you choose — full DOPA list requires the district dataset to be added.</p>
 <label class="fld" for="yi-home">Home address in home country</label><textarea id="yi-home" rows="2"></textarea>
-<label class="fld">Share personal info if requested (check all that apply)</label>
-<label class="check"><input type="checkbox" id="yi-s1"> Embassy</label>
-<label class="check"><input type="checkbox" id="yi-s2"> Local authorities</label>
-<label class="check"><input type="checkbox" id="yi-s3"> Emergency contacts</label>
+<p class="auth-title">Authorization to Share Personal Information</p>
+<p class="auth-sub">We recommend authorizing 3 Promises Thailand to share relevant personal information with the following parties when appropriate.</p>
+<p class="auth-sub">Select all that apply. You may update or withdraw your authorization at any time.</p>
+<label class="check"><input type="checkbox" id="yi-s1"><span>My embassy or consulate<small>When assistance or notification is appropriate.</small></span></label>
+<label class="check"><input type="checkbox" id="yi-s2"><span>My designated emergency contacts<small>When an incident affecting me occurs.</small></span></label>
+<label class="check"><input type="checkbox" id="yi-s3"><span>Local authorities<small>In response to legitimate, verified requests.</small></span></label>
+<p class="auth-note">Withholding authorization may limit their ability to assist you.</p>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="yi-save">Save</button>
 <button type="button" class="btn-add" id="yi-close">Close</button>
@@ -345,7 +353,7 @@ if(scEditing<0){scExtra.push(m);}else if(scEditing<2){scSamples[scEditing]=m;}el
 scRender();scDlg.close();
 };
 document.getElementById('sc-delete').onclick=()=>{
-if(scEditing>=2){scExtra.splice(scEditing-2,1);}else if(scEditing>=0){scSamples.splice(scEditing,1);}
+if(scEditing>=2){scExtra.splice(scEditing-2,1);}else if(scEditing>=0){scSamples.splice(ecEditing,1);}
 scRender();scDlg.close();
 };
 scRender();
