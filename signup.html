@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Start your journey with 3PromisesThailand. Join the waitlist to be notified when secure online enrollment opens.">
+  <title>Sign Up | 3PromisesThailand</title>
+  <style>
+    :root {
+      --ink:#203f35; --quiet:#526c60; --forest:#315448; --forest-strong:#24483b;
+      --pale:#F2ECF7; --sage:#dfe9e0; --paper:#fbfaf7; --sand:#f7eddf;
+      --line:rgba(44,82,63,.16); --font:'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;
+    }
+    * {box-sizing:border-box}
+    html {min-height:100%; background:var(--pale)}
+    body {margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-weight:300;
+      -webkit-font-smoothing:antialiased;
+      background:
+        radial-gradient(ellipse 35% 24% at 93% 22%, rgba(216, 155, 75, 0.30), transparent 77%),
+        radial-gradient(ellipse 39% 40% at 98% 8%, rgba(50, 179, 166, .53), transparent 78%),
+        radial-gradient(ellipse 24% 20% at 77% 19%, rgba(162, 222, 211, .25), transparent 88%),
+        radial-gradient(ellipse 67% 58% at 30% 78%, rgba(247, 243, 242, .82), transparent 89%),
+        var(--pale);}
+    a {color:inherit}
+    a:focus-visible {outline:2px solid #b27c47;outline-offset:4px}
+    .wrap {max-width:1190px;width:min(calc(100% - 72px),1190px);margin:auto;padding:36px 0 61px}
+    header {display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .brand {display:block;width:min(440px,65vw);flex:0 1 440px;margin-left:-8px}
+    .brand img {width:100%;height:auto;display:block}
+    .quiet-link {display:inline-flex;align-items:center;gap:9px;justify-content:center;flex:0 0 auto;
+      border-radius:999px;padding:12px 18px;border:1px solid rgba(32,63,53,.22);
+      background:rgba(255,255,255,.57);text-decoration:none;font:400 13px/1.2 var(--font);
+      box-shadow:0 3px 16px rgba(32,63,53,.04);backdrop-filter:blur(8px);
+      transition:background .25s,transform .25s,border-color .25s,box-shadow .25s}
+    .quiet-link:hover {background:#fff;transform:translateY(-2px);border-color:rgba(32,63,53,.35);box-shadow:0 8px 26px rgba(32,63,53,.07)}
+    .quiet-link svg {width:15px;height:15px;stroke:currentColor;transition:transform .25s}
+    .quiet-link:hover svg {transform:translateX(-3px)}
+    .intro {padding:63px 0 29px}
+    .eyebrow {font:450 11px/1.5 var(--font);letter-spacing:.20em;color:#416454;text-transform:uppercase;margin:0 0 18px}
+    h1 {font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-height:1.16;margin:0}
+    .subtitle {font-size:clamp(17px,1.5vw,20px);font-weight:300;color:#4d685b;margin:18px 0 0;line-height:1.52;max-width:810px}
+    .rule {height:1px;background:var(--line);margin:27px 0 30px}
+    .grid {display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:17px;align-items:stretch}
+    .journey, .entry {border-radius:28px;min-width:0;min-height:405px;}
+    .journey {background:rgba(253,252,249,.94);border:1px solid rgba(45,82,63,.08);
+      box-shadow:0 14px 45px rgba(31,66,48,.035);padding:36px 39px 34px}
+    .kicker {font:500 10.5px/1.5 var(--font);letter-spacing:.17em;text-transform:uppercase;margin:0 0 18px;color:#648071}
+    .journey h2,.entry h2 {font:250 clamp(25px,2.1vw,30px)/1.22 var(--font);letter-spacing:-.034em;margin:0 0 22px}
+    .steps {padding:0;margin:0;list-style:none}
+    .step {display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;padding:15px 0 17px;border-top:1px solid var(--line)}
+    .step:first-child {border-top:0;padding-top:4px}
+    .number {font:300 17px/1.4 var(--font);color:#a7794e;letter-spacing:-.03em}
+    .step strong {display:block;font:400 16px/1.35 var(--font);color:#234838;margin-bottom:5px}
+    .step p {font:300 14px/1.57 var(--font);color:#5b7367;margin:0;max-width:480px}
+    .entry {background:var(--forest-strong);color:#f7f8f2;padding:37px 39px 33px;display:flex;flex-direction:column;
+      justify-content:space-between;gap:27px;border:1px solid rgba(25,63,44,.16)}
+    .entry .kicker {color:#bcd3c4}
+    .entry h2 {font-size:clamp(27px,2.75vw,38px);max-width:390px;margin-bottom:17px}
+    .entry p {font:300 15px/1.68 var(--font);color:#e0e9df;margin:0;max-width:420px}
+    .entry .promise {margin-top:23px;border-top:1px solid rgba(245,248,242,.20);padding-top:19px;
+      color:#e9f1e9;font-size:14px}
+    .cta {display:inline-flex;align-items:center;justify-content:space-between;gap:25px;align-self:flex-start;min-height:56px;
+      border:1px solid rgba(255,255,255,.16);border-radius:999px;background:#fbfaf7;color:#26493e;
+      padding:14px 23px 14px 27px;text-decoration:none;font:400 15px/1.2 var(--font);
+      box-shadow:0 8px 19px rgba(3,28,14,.11);transition:transform .25s,box-shadow .25s,background .25s}
+    .cta:hover {background:#fff;transform:translateY(-3px);box-shadow:0 13px 28px rgba(3,28,14,.18)}
+    .cta svg {width:18px;height:18px;stroke:currentColor;transition:transform .25s}
+    .cta:hover svg {transform:translateX(4px)}
+    .entry .note {font:300 12px/1.5 var(--font);color:#bdd1c3;margin:12px 0 0}
+    .lower {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:17px;margin:18px 0 0}
+    .lower article {border-radius:23px;padding:27px 30px 26px;min-height:151px;border:1px solid rgba(46,84,62,.06)}
+    .terms {background:rgba(224,235,225,.78)}
+    .installments {background:rgba(247,237,223,.77)}
+    .lower h3 {font:400 16px/1.3 var(--font);letter-spacing:-.01em;color:#234737;margin:0 0 9px}
+    .lower p {font:300 14px/1.60 var(--font);color:#53695d;margin:0}
+    .lower strong {color:#294b3e;font-weight:450}
+    .foot {display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:27px 3px 0;color:#5c7569}
+    .foot p {font:300 14px/1.5 var(--font);margin:0}
+    .foot nav {display:flex;flex-wrap:wrap;gap:10px}
+    .secondary {display:inline-flex;align-items:center;justify-content:center;text-decoration:none;min-height:43px;
+      font:400 13px/1.2 var(--font);color:#284d40;background:rgba(255,255,255,.56);
+      border:1px solid rgba(32,63,53,.19);padding:11px 18px;border-radius:999px;
+      transition:background .25s,transform .25s,border-color .25s}
+    .secondary:hover {background:#fff;border-color:rgba(32,63,53,.4);transform:translateY(-2px)}
+    .disclaimer {font:300 11px/1.6 var(--font);color:#7b8c80;margin:16px 4px 0;max-width:950px}
+    @media(max-width:900px){.grid {grid-template-columns:1fr}.journey,.entry {min-height:0}.entry {gap:28px}}
+    @media(max-width:600px){.wrap {width:calc(100% - 32px);padding:20px 0 34px}header {flex-wrap:wrap;gap:6px}
+      .brand {width:min(365px,90vw);flex:0 1 auto}.quiet-link {margin-left:auto;padding:10px 13px;font-size:12px}
+      .intro {padding:35px 2px 23px}h1 {font-size:clamp(26px,7.1vw,36px)}.subtitle {font-size:16px}
+      .rule {margin:22px 0}.journey,.entry {border-radius:22px;padding:27px 25px}
+      .entry h2 {font-size:clamp(26px,7.1vw,35px)}.lower {grid-template-columns:1fr}
+      .lower article {min-height:0;padding:22px 24px}.foot {margin-top:20px}.cta {width:100%;justify-content:space-between}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after {transition:none!important}}
+  </style>
+  <!-- 3PromisesThailand oak emblem favicon and Apple/Android icons -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+  <link rel="shortcut icon" href="favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <a class="brand" href="index.html" aria-label="3PromisesThailand homepage">
+      <img src=logo-v26-dark.svg
+        </a>
+    <a class="quiet-link" href="index.html" aria-label="Back to Home">
+      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
+      Back to Home
+    </a>
+  </header>
+  <section class="intro" aria-labelledby="page-title">
+    <p class="eyebrow">3PromisesThailand · Enrollment</p>
+    <h1 id="page-title">Your peace of mind starts here.</h1>
+    <p class="subtitle">A secure place for the information, people, and wishes that matter. Set up your account, then make it your own—at your own pace.</p>
+  </section>
+  <div class="rule" aria-hidden="true"></div>
+  <div class="grid">
+    <section class="journey" aria-labelledby="steps-title">
+      <p class="kicker">Getting started</p>
+      <h2 id="steps-title">Three simple steps.</h2>
+      <ol class="steps">
+        <li class="step"><span class="number">01</span><div><strong>Create your secure account.</strong><p>Provide the basic information, verify your passport, phone and email, and accept the terms.</p></div></li>
+        <li class="step"><span class="number">02</span><div><strong>Activate your Three Promises.</strong><p>Make your initial $49.99 payment. Your Three Promises begin immediately after all required enrollment steps are successfully completed.</p></div></li>
+        <li class="step"><span class="number">03</span><div><strong>Make it yours, anytime.</strong><p>Add contacts, documents, arrangements, and special requests gradually. You can update your information whenever you wish.</p></div></li>
+      </ol>
+    </section>
+    <section class="entry" aria-labelledby="enrollment-title">
+      <div>
+        <p class="kicker">Enrollment opening soon</p>
+        <h2 id="enrollment-title">A little preparation. A lot of peace of mind.</h2>
+        <p>We're preparing secure online enrollment. Join our waitlist and we'll let you know when you can start your 3PromisesThailand membership.</p>
+        <p class="promise">If you pass away before completing all 36 monthly payments, we'll still honor all three promises, subject to the service terms.</p>
+      </div>
+      <div>
+        <a class="cta" href="https:waitlist.html" aria-label="Join the waitlist on the current 3PromisesThailand website">
+          Join the waitlist
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+        </a>
+        <p class="note">No payment required to join the waitlist.</p>
+      </div>
+    </section>
+  </div>
+  <section class="lower" aria-label="Membership and pricing details">
+    <article class="terms">
+      <h3>One straightforward payment plan.</h3>
+      <p><strong>$49.99</strong> to sign up and start. Then <strong>$19.99 per month</strong> for 36 monthly payments.</p>
+       <p>Once your payment plan is complete, your service continues for life.</p> 
+    </article>
+    <article class="installments">
+      <h3>You're in control from Day One.</h3>
+      <p>Complete your essential enrollment first. Your personal details and preferences can be added, changed, or removed later.</p> 
+     
+    </article>
+  </section>
+  <footer class="foot">
+    <p>Three promises. One mission: Peace of mind.</p>
+    <nav aria-label="More options">
+      <a class="secondary" href="pricing.html">View pricing</a>
+      <a class="secondary" href="try-demo-free.html">Try the demo free</a>
+      <a class="secondary" href="contact.html">Contact us</a>
+    </nav>
+  </footer>
+  <p class="disclaimer">This is a design preview, not a live enrollment form. Actual activation requires successful registration, verification, acceptance of the terms, and payment. The waitlist uses the existing public website; no data is submitted by this preview page.</p>
+</main>
+</body>
+</html>
