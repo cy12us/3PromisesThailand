@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta name="description" content="3PromisesThailand pricing: $49.99 to begin, followed by $19.99 per month for 36 months. Your Three Promises begin on Day One after successful enrollment and payment.">
-<title>Pricing | 3PromisesThailand</title>
+<meta name="description" content="3 Promises Thailand pricing: $49.99 to begin, followed by $19.99 per month for 36 months. Your Three Promises begin on Day One after successful enrollment and payment.">
+<title>Pricing | 3 Promises Thailand</title>
 <style>
 :root {
   --ink:#203f35; --quiet:#526c60; --sage:#e3ece4; --forest:#315448; --forest-strong:#24483b;
@@ -80,6 +80,26 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
 .footer{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:26px 3px 0;color:#5c7569}
 .footer p{margin:0;font:300 14px/1.5 var(--font)}
 .footer nav{display:flex;gap:10px;flex-wrap:wrap}
+button.quiet-link.nav-trigger{cursor:pointer;color:var(--ink)}
+.nav-hamburger{display:inline-flex;flex-direction:column;gap:3px;margin-left:2px}
+.nav-hamburger i{display:block;width:15px;height:1.5px;background:currentColor}
+.universal-nav{position:fixed;inset:0;z-index:200;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.universal-nav.is-open{opacity:1;visibility:visible}
+.universal-nav-bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url(assets/wat-arun-home.webp) center center/cover no-repeat;filter:blur(2px);transform:scale(1.02)}
+.universal-nav-inner{position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:28px clamp(24px,5vw,60px) 32px;color:#F7F3EA;font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+.universal-nav-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.universal-nav-brand{font-size:27px;font-weight:200;letter-spacing:-.055em;color:#F7F3EA;text-decoration:none}
+.universal-nav-close{background:none;border:0;color:#F7F3EA;font:400 15px 'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;cursor:pointer}
+.universal-nav-title{font-weight:200;font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;margin:48px 0 22px;color:#F7F3EA}
+.universal-nav-rule{height:1px;background:rgba(233,210,170,.35)}
+.universal-nav-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:30px 0}
+.universal-nav-label{color:#EAC18A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
+.universal-nav-col a{position:relative;display:block;width:fit-content;color:#F7F3EA;text-decoration:none;font-weight:200;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin:0 0 16px;padding-bottom:4px}
+.universal-nav-col a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#C9A86A;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.universal-nav-col a:hover::after,.universal-nav-col a:focus-visible::after{transform:scaleX(1)}
+.universal-nav-col a.is-current::after{transform:scaleX(1)}
+.universal-nav-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE}
+.universal-nav-foot a{color:inherit;text-decoration:none}
 @media(max-width:900px){.pricing-layout{grid-template-columns:1fr}.commitment{min-height:300px}.intro{padding-top:44px}}
 @media(max-width:600px){.wrap{width:calc(100% - 32px);padding:20px 0 35px}header{flex-wrap:wrap;align-items:flex-start;gap:6px}
   .brand{width:min(365px,90vw);flex:0 1 auto}.quiet-link{margin-left:auto;padding:10px 13px;font-size:12px}
@@ -87,10 +107,11 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
   .rule{margin:22px 0}.plan,.commitment{padding:28px 25px;border-radius:22px}
   .amount{font-size:clamp(32px,7.3vw,38px)}.commitment h2{font-size:clamp(26px,7.1vw,36px)}
   .details{grid-template-columns:1fr}.detail{min-height:0}.footer{margin-top:20px}
+  .universal-nav-cols{grid-template-columns:1fr;gap:28px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}.universal-nav,.universal-nav-col a::after{transition:none!important}}
 </style>
-  <!-- 3PromisesThailand oak emblem favicon and Apple/Android icons -->
+  <!-- 3 Promises Thailand oak emblem favicon and Apple/Android icons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
@@ -101,8 +122,8 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
 <body>
 <main class="wrap">
   <header>
-    <a class="brand" href="index.html" aria-label="3PromisesThailand homepage"><img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark" width="440" height="110"></a>
-    <a class="quiet-link" href="index.html" aria-label="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>Back to Home</a>
+    <a class="brand" href="index.html" aria-label="3 Promises Thailand homepage"><img src="logo-v26-dark.svg" alt="3 Promises Thailand oak emblem and wordmark" width="440" height="110"></a>
+    <button class="quiet-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </header>
   <section class="intro" aria-labelledby="page-title">
     <p class="eyebrow">One straightforward payment plan</p>
@@ -138,7 +159,7 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
     <a class="cta" href="signup.html">Sign up now <svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
     <a class="secondary" href="try-demo-free.html">Try the demo free</a>
   </div>
-  <p class="fineprint">The initial payment activates the 3PromisesThailand service after successful enrollment—not before required checks are completed.</p>
+  <p class="fineprint">The initial payment activates the 3 Promises Thailand service after successful enrollment—not before required checks are completed.</p>
   <section class="details" aria-label="Included service">
     <div class="detail included">
       <h3>What your plan includes</h3>
@@ -147,8 +168,30 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
   </section>
   <footer class="footer">
     <p>Three promises. One mission: Peace of mind.</p>
-    <nav aria-label="Additional navigation"><a class="secondary" href="contact.html">Contact us</a></nav>
   </footer>
 </main>
+<div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3 Promises Thailand" hidden><div class="universal-nav-bg" aria-hidden="true"></div><div class="universal-nav-inner"><header class="universal-nav-top"><a class="universal-nav-brand" href="index.html" aria-label="3 Promises Thailand home">3 Promises Thailand</a><button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button></header><h2 class="universal-nav-title">Explore 3 Promises Thailand.</h2><div class="universal-nav-rule" aria-hidden="true"></div><nav class="universal-nav-cols" aria-label="Universal navigation"><div class="universal-nav-col"><p class="universal-nav-label">01 · Discover</p><a href="index.html" data-nav>Home</a><a href="about-us.html" data-nav>About Us</a><a href="three-services.html" data-nav>Three Services</a><a href="three-promises.html" data-nav>Three Promises</a></div><div class="universal-nav-col"><p class="universal-nav-label">02 · Understand</p><a href="how-it-works.html" data-nav>How It Works</a><a href="information-security.html" data-nav>Information Security</a><a href="our-local-network.html" data-nav>Local Support</a><a href="how-will-we-know.html" data-nav>How Will We Know?</a></div><div class="universal-nav-col"><p class="universal-nav-label">03 · Get Started</p><a href="pricing.html" data-nav>Pricing</a><a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a><a href="try-demo-free.html" data-nav>Try the Demo</a><a href="contact.html" data-nav>Contact Us</a><a href="signup.html" data-nav>Sign Up</a></div></nav><div class="universal-nav-rule" aria-hidden="true"></div><footer class="universal-nav-foot"><span>Three promises. One mission: Peace of mind.</span><a href="#" data-ask>Ask 3 Promises Thailand</a></footer></div></div>
+<script>
+(function(){
+var overlay=document.getElementById('universalNav');
+var trigger=document.getElementById('navTrigger');
+var closeBtn=document.getElementById('navClose');
+if(!overlay||!trigger||!closeBtn)return;
+var lastFocus=null,lastScroll=0,closeTimer;
+function markCurrent(){
+var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+overlay.querySelectorAll('[data-nav]').forEach(function(a){
+if(a.getAttribute('href').toLowerCase()===page){a.classList.add('is-current');a.setAttribute('aria-current','page');}
+});
+}
+function open(){clearTimeout(closeTimer);lastFocus=document.activeElement;lastScroll=window.scrollY;overlay.hidden=false;requestAnimationFrame(function(){overlay.classList.add('is-open');});document.body.style.overflow='hidden';closeBtn.focus();}
+function shut(){if(overlay.hidden)return;overlay.classList.remove('is-open');document.body.style.overflow='';closeTimer=setTimeout(function(){overlay.hidden=true;window.scrollTo(0,lastScroll);},300);if(lastFocus)lastFocus.focus();}
+trigger.addEventListener('click',open);
+closeBtn.addEventListener('click',shut);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!hiddenCheck())shut();function hiddenCheck(){return !overlay.hidden;}});
+overlay.addEventListener('click',function(e){if(e.target.closest('[data-nav]'))shut();});
+markCurrent();
+})();
+</script>
 </body>
 </html>
