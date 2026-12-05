@@ -17,7 +17,10 @@ body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-wei
 .header{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .brand{display:block;width:min(440px,65vw);margin-left:-8px}
 .brand img{width:100%;height:auto;display:block}
-.home-button{display:inline-flex;gap:9px;align-items:center;text-decoration:none;background:rgba(255,255,255,.63);border:1px solid rgba(32,63,53,.20);padding:12px 18px;border-radius:99px;font:400 13px/1.2 var(--font)}
+.home-button{display:inline-flex;gap:9px;align-items:center;text-decoration:none;background:rgba(255,255,255,.63);border:1px solid rgba(32,63,53,.20);padding:12px 18px;border-radius:99px;font:400 13px/1.2 var(--font);color:var(--ink)}
+.home-button.nav-trigger{cursor:pointer;font-family:var(--font)}
+.nav-hamburger{display:inline-flex;flex-direction:column;gap:3px}
+.nav-hamburger i{display:block;width:16px;height:1.5px;background:currentColor}
 .intro{padding:60px 0 0}.eyebrow{color:#567569;font:500 11px/1.4 var(--font);letter-spacing:.21em;margin:0 0 16px}
 h1{font:250 clamp(27px,2.75vw,38px)/1.18 var(--font);letter-spacing:-.045em;margin:0}
 .subtitle{font:300 clamp(16px,1.5vw,19px)/1.58 var(--font);color:#45645C;max-width:795px;margin:17px 0 0}
@@ -59,16 +62,32 @@ h1{font:250 clamp(27px,2.75vw,38px)/1.18 var(--font);letter-spacing:-.045em;marg
 .know-sub{font:300 13px/1.5 var(--font);color:#45645C}
 .know-arrow{font:200 22px/1 var(--font);flex:0 0 auto}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:25px 2px 0;flex-wrap:wrap}
-.footer-links{display:flex;gap:9px;flex-wrap:wrap}
-.footer-links a{display:inline-flex;border:1px solid rgba(36,78,60,.19);padding:10px 16px;border-radius:99px;background:rgba(255,255,255,.42);text-decoration:none;font:400 12px var(--font)}
-@media(max-width:680px){.step-1,.step-2,.step-3,.step-4,.step-5{grid-column:1/-1}.wrap{width:calc(100% - 32px)}.info-links{grid-template-columns:1fr}.know-card{min-height:100px}}
+.universal-nav{position:fixed;inset:0;z-index:200;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+.universal-nav.is-open{opacity:1;visibility:visible}
+.universal-nav-bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url(assets/wat-arun-home.webp) center center/cover no-repeat;filter:blur(2px);transform:scale(1.02)}
+.universal-nav-inner{position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:28px clamp(24px,5vw,60px) 32px;color:#F7F3EA;font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+.universal-nav-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.universal-nav-brand img{width:280px;max-width:60vw;height:auto}
+.universal-nav-close{background:none;border:0;color:#F7F3EA;font:400 15px var(--font);cursor:pointer}
+.universal-nav-title{font-weight:200;font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;margin:48px 0 22px;color:#F7F3EA}
+.universal-nav-rule{height:1px;background:rgba(233,210,170,.35)}
+.universal-nav-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:30px 0}
+.universal-nav-label{color:#EAC18A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
+.universal-nav-col a{position:relative;display:block;width:fit-content;color:#F7F3EA;text-decoration:none;font-weight:200;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin:0 0 16px;padding-bottom:4px}
+.universal-nav-col a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#C9A86A;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.universal-nav-col a:hover::after,.universal-nav-col a:focus-visible::after{transform:scaleX(1)}
+.universal-nav-col a.is-current::after{transform:scaleX(1)}
+.universal-nav-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE}
+.universal-nav-foot a{color:inherit;text-decoration:none}
+@media(max-width:680px){.step-1,.step-2,.step-3,.step-4,.step-5{grid-column:1/-1}.wrap{width:calc(100% - 32px)}.info-links{grid-template-columns:1fr}.know-card{min-height:100px}.universal-nav-cols{grid-template-columns:1fr;gap:28px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
 <main class="wrap">
 <header class="header">
-<a class="brand" href="/" aria-label="3PromisesThailand homepage"><img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark"></a>
-<a class="home-button" href="/">Back to Home</a>
+<a class="brand" href="index.html" aria-label="3PromisesThailand homepage"><img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark"></a>
+<button class="home-button nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </header>
 <section class="intro"><p class="eyebrow">HOW IT WORKS</p>
 <h1>Start simply. Add what matters.</h1>
@@ -94,9 +113,42 @@ h1{font:250 clamp(27px,2.75vw,38px)/1.18 var(--font);letter-spacing:-.045em;marg
 <span class="know-text"><span class="know-title">Information Security</span><span class="know-sub">Learn how your information is protected and securely delivered to your designated recipients.</span></span><span class="know-arrow" aria-hidden="true">↗</span>
 </a>
 </section>
-<footer class="footer"><p>We protect what matters today and preserve it for tomorrow.</p>
-<nav class="footer-links"><a href="/try-demo-free.html">Try the demo free</a><a href="/pricing.html">Pricing</a><a href="/contact.html">Contact us</a></nav></footer>
+<footer class="footer"><p>We protect what matters today and preserve it for tomorrow.</p></footer>
 </main>
+<div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3 Promises Thailand" hidden>
+<div class="universal-nav-bg" aria-hidden="true"></div>
+<div class="universal-nav-inner">
+<header class="universal-nav-top">
+<a class="universal-nav-brand" href="index.html" aria-label="3 Promises Thailand home"><img src="logo-v26.svg" alt="3 Promises Thailand"></a>
+<button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button>
+</header>
+<h2 class="universal-nav-title">Explore 3 Promises Thailand.</h2>
+<div class="universal-nav-rule" aria-hidden="true"></div>
+<nav class="universal-nav-cols" aria-label="Universal navigation">
+<div class="universal-nav-col"><p class="universal-nav-label">01 · Discover</p>
+<a href="index.html" data-nav>Home</a>
+<a href="about-us.html" data-nav>About Us</a>
+<a href="three-services.html" data-nav>Three Services</a>
+<a href="three-promises.html" data-nav>Three Promises</a>
+</div>
+<div class="universal-nav-col"><p class="universal-nav-label">02 · Understand</p>
+<a href="how-it-works.html" data-nav>How It Works</a>
+<a href="information-security.html" data-nav>Information Security</a>
+<a href="our-local-network.html" data-nav>Local Support</a>
+<a href="how-will-we-know.html" data-nav>How Will We Know?</a>
+</div>
+<div class="universal-nav-col"><p class="universal-nav-label">03 · Get Started</p>
+<a href="pricing.html" data-nav>Pricing</a>
+<a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a>
+<a href="try-demo-free.html" data-nav>Try the Demo</a>
+<a href="contact.html" data-nav>Contact Us</a>
+<a href="signup.html" data-nav>Sign Up</a>
+</div>
+</nav>
+<div class="universal-nav-rule" aria-hidden="true"></div>
+<footer class="universal-nav-foot"><span>Three promises. One mission: Peace of mind.</span><a href="#" data-ask>Ask 3 Promises Thailand</a></footer>
+</div>
+</div>
 <dialog class="sample-popup" id="sample-popup" aria-labelledby="sample-title"><button class="close-sample" aria-label="Close sample">×</button><div class="sample-kicker">FICTIONAL SAMPLE · FINANCIAL INSTITUTION</div><h2 id="sample-title">Wells Fargo Bank</h2><table><tr><td>Type of account</td><td>Checking account</td></tr><tr><td>Branch</td><td>San Francisco Main</td></tr><tr><td>Beneficiary designated?</td><td>Yes</td></tr><tr><td>Beneficiary name(s)</td><td>Sarah Williams</td></tr></table><h3>Who do I want to share this information with?</h3><p><strong>Name</strong><br>Sarah Williams</p><p><strong>Email address</strong><br>sarah@example.com</p><p><strong>Personal note or message</strong><br>This is my primary checking account.</p></dialog>
 <dialog class="sample-popup" id="message-popup" aria-labelledby="message-title"><button class="close-sample" aria-label="Close sample">×</button><div class="sample-kicker">FICTIONAL SAMPLE · PERSONAL MESSAGE</div><h2 id="message-title">A few things I want you to know</h2><table><tr><td>Recipient</td><td>Sarah Williams</td></tr><tr><td>Relationship</td><td>Daughter</td></tr><tr><td>Email</td><td>sarah@example.com</td></tr></table><h3>Personal message</h3><p>My dearest Sarah,</p><p>If you're reading this, I'm no longer there to tell you these things in person.</p><p>Of all the things I've accomplished in my life, nothing has made me prouder than being your father. Watching you grow into the person you are today has been one of my greatest joys.</p><p>I know I wasn't always the easiest person to understand, and there were times when I should have listened more and spoken less. I'm sorry for those moments.</p><p>I'd like you to have the old photo albums in my study. They contain photographs of your grandparents, our family holidays and your childhood. I hope you'll share them with your children someday.</p><p>Please look after your brother. Stay close to each other, even when life takes you in different directions.</p><p>Don't spend too much time grieving for me. Travel, laugh, make memories and enjoy the little things. Life goes by much faster than you think.</p><p>Thank you for being such a wonderful part of mine.</p><p>All my love, always.</p><p>Dad</p><h3>Attachments</h3><p>Our favorite family photograph.jpg</p><p>Grandpa's handwritten letter.pdf</p></dialog>
 <dialog class="sample-popup" id="document-popup" aria-labelledby="document-title"><button class="close-sample" aria-label="Close sample">×</button><div class="sample-kicker">FICTIONAL SAMPLE · DOCUMENT UPLOAD</div><h2 id="document-title">Land Ownership — Mexico</h2><table><tr><td>Document type</td><td>Property Title / Deed</td></tr><tr><td>Property location</td><td>Near Mérida, Yucatán, Mexico</td></tr></table><h3>Uploaded documents</h3><p>Mexico_Property_Title.pdf</p><p>Property_Survey.pdf</p><p>Property_Tax_Receipts.pdf</p><p>Land_Photographs.jpg</p><h3>Designated recipients</h3><p>Sarah Williams — Daughter<br>sarah@example.com</p><p>Michael Williams — Son<br>michael@example.com</p><h3>Personal note or message</h3><p>Dear Sarah and Michael,</p><p>Back in 2008, I purchased a small piece of land outside Mérida, Mexico. I had always dreamed of building a little retirement home there, but life took me in a different direction.</p><p>I never got around to telling either of you about it. As far as I know, the property is still registered in my name.</p><p>I've attached the original property ownership documents, land survey, photographs and the property tax receipts I have on file.</p><p>The attorney who assisted me with the purchase is listed in the documents. I suggest contacting a qualified local attorney to verify the current ownership status and determine what needs to be done.</p><p>I didn't want this property to be forgotten simply because nobody knew it existed.</p><p>Love you both,</p><p>Dad</p><button type="button" class="sample-button" id="funeral-open">See second sample: Funeral receipt</button></dialog>
@@ -112,6 +164,28 @@ fo.addEventListener('click',()=>{fp.showModal();});
 fp.addEventListener('cancel',e=>e.preventDefault());
 fp.querySelector('.close-sample').addEventListener('click',()=>{fp.close();});
 cards.forEach(card=>{card.querySelector('.step-trigger').addEventListener('click',()=>{if(pinned===card){pinned=null;activate(null);}else{pinned=card;activate(card);}});});})();
+</script>
+<script>
+(function(){
+var overlay=document.getElementById('universalNav');
+var trigger=document.getElementById('navTrigger');
+var closeBtn=document.getElementById('navClose');
+if(!overlay||!trigger||!closeBtn)return;
+var lastFocus=null,lastScroll=0,closeTimer;
+function markCurrent(){
+var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+overlay.querySelectorAll('[data-nav]').forEach(function(a){
+if(a.getAttribute('href').toLowerCase()===page){a.classList.add('is-current');a.setAttribute('aria-current','page');}
+});
+}
+function open(){clearTimeout(closeTimer);lastFocus=document.activeElement;lastScroll=window.scrollY;overlay.hidden=false;requestAnimationFrame(function(){overlay.classList.add('is-open');});document.body.style.overflow='hidden';closeBtn.focus();}
+function shut(){if(overlay.hidden)return;overlay.classList.remove('is-open');document.body.style.overflow='';closeTimer=setTimeout(function(){overlay.hidden=true;window.scrollTo(0,lastScroll);},300);if(lastFocus)lastFocus.focus();}
+trigger.addEventListener('click',open);
+closeBtn.addEventListener('click',shut);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)shut();});
+overlay.addEventListener('click',function(e){if(e.target.closest('[data-nav]'))shut();});
+markCurrent();
+})();
 </script>
 </body>
 </html>
