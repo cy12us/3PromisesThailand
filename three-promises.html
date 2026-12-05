@@ -3,9 +3,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>The Three Promises | 3PromisesThailand</title>
+  <title>The Three Promises | 3 Promises Thailand</title>
   <meta name="description" content="Explore the three promises: online access, sharing with designated people, and professional stewardship.">
   <style>
     :root {
@@ -31,13 +31,12 @@
         radial-gradient(ellipse 39% 40% at 98% 8%, rgba(50, 179, 166, .53), transparent 78%),
         radial-gradient(ellipse 24% 20% at 77% 19%, rgba(162, 222, 211, .25), transparent 88%),
         radial-gradient(ellipse 67% 58% at 30% 78%, rgba(247, 243, 242, .82), transparent 89%),
-        var(--background);}
+        var(--background);
+    }
     .wrap {width:min(calc(100% - 80px),1190px);margin:0 auto;padding:40px 0 85px;}
     .brand {display:inline-block;width:min(440px,70vw);max-width:100%;margin-left:-8px;border-radius:5px;}
     .brand img {display:block;width:100%;height:auto;}
     .brand:focus-visible {outline:2px solid #a97541;outline-offset:6px;}
-    /* Refined 2026-style quiet navigation pill: frosted ivory, fine border,
-       restrained elevation and an intentional arrow microinteraction. */
     .page-top {
       display:flex;
       align-items:center;
@@ -64,22 +63,17 @@
       backdrop-filter:blur(9px);
       transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
     }
-    .home-link svg {
-      display:block;
-      width:16px;
-      height:16px;
-      stroke:currentColor;
-      transition:transform .25s ease;
-    }
     .home-link:hover {
       transform:translateY(-2px);
       background:rgba(255,255,255,.83);
       border-color:rgba(32,63,53,.4);
       box-shadow:0 7px 22px rgba(32,63,53,.07);
     }
-    .home-link:hover svg {transform:translateX(-3px);}
     .home-link:active {transform:translateY(0);}
     .home-link:focus-visible {outline:2px solid #a97541;outline-offset:4px;}
+    .nav-trigger {cursor:pointer;}
+    .nav-hamburger {display:inline-flex;flex-direction:column;gap:3px;}
+    .nav-hamburger i {display:block;width:16px;height:1.5px;background:currentColor;}
     .hero {padding:58px 0 34px;}
     h1 {margin:0;font-size:clamp(38px,5vw,63px);font-weight:200;line-height:1.13;letter-spacing:-.055em;}
     .rule {height:1px;background:rgba(38,78,59,.19);margin-top:28px;}
@@ -147,11 +141,75 @@
     }
     .bottom-mark {display:flex;justify-content:center;margin-top:52px;}
     .bottom-mark::before {content:'';display:block;width:76px;height:1px;background:rgba(32,63,53,.25);}
-    @media(max-width:800px){
+
+    /* Universal navigation */
+    .universal-nav {
+      position:fixed;
+      inset:0;
+      z-index:200;
+      overflow-y:auto;
+      opacity:0;
+      visibility:hidden;
+      transition:opacity .3s ease,visibility .3s;
+    }
+    .universal-nav.is-open {opacity:1;visibility:visible;}
+    .universal-nav-bg {
+      position:fixed;
+      inset:0;
+      background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url(assets/wat-arun-home.webp) center center/cover no-repeat;
+      filter:blur(2px);
+      transform:scale(1.02);
+    }
+    .universal-nav-inner {
+      position:relative;
+      min-height:100%;
+      max-width:1240px;
+      margin:0 auto;
+      padding:28px clamp(24px,5vw,60px) 32px;
+      color:#F7F3EA;
+      font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif;
+    }
+    .universal-nav-top {display:flex;justify-content:space-between;align-items:center;gap:16px;}
+    .universal-nav-brand img {width:280px;max-width:60vw;height:auto;}
+    .universal-nav-close {background:none;border:0;color:#F7F3EA;font:400 15px var(--font);cursor:pointer;}
+    .universal-nav-title {font-weight:200;font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;margin:48px 0 22px;color:#F7F3EA;}
+    .universal-nav-rule {height:1px;background:rgba(233,210,170,.35);}
+    .universal-nav-cols {display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:30px 0;}
+    .universal-nav-label {color:#EAC18A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px;}
+    .universal-nav-col a {
+      position:relative;
+      display:block;
+      width:fit-content;
+      color:#F7F3EA;
+      text-decoration:none;
+      font-weight:200;
+      font-size:clamp(20px,2vw,26px);
+      letter-spacing:-.02em;
+      margin:0 0 16px;
+      padding-bottom:4px;
+    }
+    .universal-nav-col a::after {
+      content:"";
+      position:absolute;
+      left:0;
+      bottom:0;
+      height:1px;
+      width:100%;
+      background:#C9A86A;
+      transform:scaleX(0);
+      transform-origin:left;
+      transition:transform .25s ease;
+    }
+    .universal-nav-col a:hover::after,
+    .universal-nav-col a:focus-visible::after,
+    .universal-nav-col a.is-current::after {transform:scaleX(1);}
+    .universal-nav-col a:focus-visible {outline:2px solid #EAC18A;outline-offset:4px;}
+    .universal-nav-foot {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE;}
+    .universal-nav-foot a {color:inherit;text-decoration:none;}
+    @media(max-width:800px) {
       .wrap {width:calc(100% - 36px);padding:24px 0 50px;}
       .page-top {gap:10px;}
       .home-link {padding:11px 13px;font-size:12px;}
-      .home-link svg {width:15px;height:15px;}
       .brand {width:min(370px,58vw);}
       .hero {padding:36px 2px 28px;}
       h1 {font-size:clamp(36px,7.7vw,52px);}
@@ -162,14 +220,15 @@
       .promise-title {grid-row:2;grid-column:1;font-size:clamp(20px,4.4vw,29px);}
       .expander {grid-row:2;grid-column:2;}
       .promise-description {margin:0 24px 28px;padding-top:17px;font-size:15px;}
+      .universal-nav-cols {grid-template-columns:1fr;gap:28px;}
     }
-    @media(max-width:520px){
+    @media(max-width:520px) {
       .page-top {flex-wrap:wrap;align-items:flex-start;}
       .brand {width:min(370px,85vw);}
       .home-link {margin-left:auto;margin-top:-3px;}
       .hero {padding-top:30px;}
     }
-    @media(prefers-reduced-motion:reduce){
+    @media(prefers-reduced-motion:reduce) {
       *,*::before,*::after{animation:none!important;transition:none!important;}
     }
   </style>
@@ -184,13 +243,13 @@
 <body>
   <main class="wrap">
     <div class="page-top">
-    <a class="brand" href="index.html" aria-label="Return to 3PromisesThailand homepage">
-      <img src=logo-v26-dark.svg
-        </a>
-    <a class="home-link" href="index.html" aria-label="Back to Home">
-      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
-      <span>Back to Home</span>
-    </a>
+      <a class="brand" href="index.html" aria-label="3 Promises Thailand homepage">
+        <img src="logo-v26-dark.svg" alt="3 Promises Thailand">
+      </a>
+      <button class="home-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
+        <span>Explore the Service</span>
+        <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
     </div>
     <header class="hero">
       <h1>The Three Promises</h1>
@@ -204,9 +263,9 @@
           <span class="expander" aria-hidden="true">+</span>
         </button>
         <div class="reveal" id="promise-1-copy" aria-hidden="true"><div>
-          <p class="promise-description">Sign up, verify your identity, and manage your 3PromisesThailand account online, anytime and anywhere. No office visits or appointments required.
+          <p class="promise-description">Sign up, verify your identity, and manage your 3 Promises Thailand account online, anytime and anywhere. No office visits or appointments required.
 
-Easily add, update, or remove your information, designate recipients, and securely encrypt and store your documents, receipts, and other files—all in one place.<br><br>Your information is yours. Our encryption architecture is designed so that only you and your authorized recipients can decrypt and read the private information intended for them. Neither 3PromisesThailand employees nor system administrators hold the keys to your private records.</p>
+Easily add, update, or remove your information, designate recipients, and securely encrypt and store your documents, receipts, and other files—all in one place.<br><br>Your information is yours. Our encryption architecture is designed so that only you and your authorized recipients can decrypt and read the private information intended for them. Neither 3 Promises Thailand employees nor system administrators hold the keys to your private records.</p>
         </div></div>
       </article>
       <article class="promise">
@@ -236,6 +295,50 @@ In either situation, we make relevant information available to your embassy, con
     </section>
     <div class="bottom-mark" aria-hidden="true"></div>
   </main>
+
+  <div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3 Promises Thailand" hidden>
+    <div class="universal-nav-bg" aria-hidden="true"></div>
+    <div class="universal-nav-inner">
+      <header class="universal-nav-top">
+        <a class="universal-nav-brand" href="index.html" aria-label="3 Promises Thailand home">
+          <img src="logo-v26.svg" alt="3 Promises Thailand">
+        </a>
+        <button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button>
+      </header>
+      <h2 class="universal-nav-title">Explore 3 Promises Thailand.</h2>
+      <div class="universal-nav-rule" aria-hidden="true"></div>
+      <nav class="universal-nav-cols" aria-label="Universal navigation">
+        <div class="universal-nav-col">
+          <p class="universal-nav-label">01 · Discover</p>
+          <a href="index.html" data-nav>Home</a>
+          <a href="about-us.html" data-nav>About Us</a>
+          <a href="three-services.html" data-nav>Three Services</a>
+          <a href="three-promises.html" data-nav>Three Promises</a>
+        </div>
+        <div class="universal-nav-col">
+          <p class="universal-nav-label">02 · Understand</p>
+          <a href="how-it-works.html" data-nav>How It Works</a>
+          <a href="information-security.html" data-nav>Information Security</a>
+          <a href="our-local-network.html" data-nav>Local Support</a>
+          <a href="how-will-we-know.html" data-nav>How Will We Know?</a>
+        </div>
+        <div class="universal-nav-col">
+          <p class="universal-nav-label">03 · Get Started</p>
+          <a href="pricing.html" data-nav>Pricing</a>
+          <a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a>
+          <a href="try-demo-free.html" data-nav>Try the Demo</a>
+          <a href="contact.html" data-nav>Contact Us</a>
+          <a href="signup.html" data-nav>Sign Up</a>
+        </div>
+      </nav>
+      <div class="universal-nav-rule" aria-hidden="true"></div>
+      <footer class="universal-nav-foot">
+        <span>Three promises. One mission: Peace of mind.</span>
+        <a href="#" data-ask>Ask 3 Promises Thailand</a>
+      </footer>
+    </div>
+  </div>
+
   <script>
     (() => {
       const cards = [...document.querySelectorAll('.promise')];
@@ -264,6 +367,51 @@ In either situation, we make relevant information available to your embassy, con
       document.addEventListener('pointerdown',e => {
         if (pinned && !e.target.closest('.promise')) {pinned=null;setActive(null);}
       });
+    })();
+
+    (function(){
+      var overlay=document.getElementById('universalNav');
+      var trigger=document.getElementById('navTrigger');
+      var closeBtn=document.getElementById('navClose');
+      if(!overlay||!trigger||!closeBtn)return;
+      var lastFocus=null,lastScroll=0,closeTimer;
+      function markCurrent(){
+        var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+        overlay.querySelectorAll('[data-nav]').forEach(function(link){
+          if(link.getAttribute('href').toLowerCase()===page){
+            link.classList.add('is-current');
+            link.setAttribute('aria-current','page');
+          }
+        });
+      }
+      function open(){
+        clearTimeout(closeTimer);
+        lastFocus=document.activeElement;
+        lastScroll=window.scrollY;
+        overlay.hidden=false;
+        requestAnimationFrame(function(){overlay.classList.add('is-open');});
+        document.body.style.overflow='hidden';
+        closeBtn.focus();
+      }
+      function shut(){
+        if(overlay.hidden)return;
+        overlay.classList.remove('is-open');
+        document.body.style.overflow='';
+        closeTimer=setTimeout(function(){
+          overlay.hidden=true;
+          window.scrollTo(0,lastScroll);
+        },300);
+        if(lastFocus)lastFocus.focus();
+      }
+      trigger.addEventListener('click',open);
+      closeBtn.addEventListener('click',shut);
+      document.addEventListener('keydown',function(event){
+        if(event.key==='Escape'&&!overlay.hidden)shut();
+      });
+      overlay.addEventListener('click',function(event){
+        if(event.target.closest('[data-nav]'))shut();
+      });
+      markCurrent();
     })();
   </script>
 </body>
