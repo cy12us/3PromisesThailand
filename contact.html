@@ -57,6 +57,12 @@ h1{font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-
 .contact-card{border-radius:28px;min-width:0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
 .email-card{background:rgba(252,251,248,.96);border:1px solid rgba(45,82,63,.075);box-shadow:0 14px 45px rgba(31,66,48,.035);padding:35px 39px 36px;min-height:310px}
 .facebook-card{background:var(--forest-strong);color:#f7f5ec;border:1px solid rgba(28,69,45,.16);padding:35px 36px 36px;min-height:310px}
+.line-card{grid-column:1/-1;background:#dde6da;border:1px solid rgba(45,82,63,.075);box-shadow:0 14px 45px rgba(31,66,48,.035);padding:35px 39px 36px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.line-side{display:flex;align-items:center;gap:22px}
+.line-logo{width:72px;height:72px;border-radius:18px;background:#06C755;color:#fff;display:flex;align-items:center;justify-content:center;font:700 20px/1 var(--font)}
+.line-qr{width:110px;height:110px;border:1.5px dashed rgba(37,70,56,.35);border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;font:400 11px/1.4 var(--font);color:#5b7165;background:rgba(255,255,255,.45);padding:8px}
+.line-add-wrap{display:flex;flex-direction:column;gap:12px;align-items:center}
+.line-add{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 20px;border:1px solid rgba(42,82,59,.22);background:rgba(255,255,255,.47);color:#254638;font:400 12px/1.3 var(--font);white-space:nowrap}
 .contact-label{font:500 10.5px/1.5 var(--font);letter-spacing:.17em;text-transform:uppercase;margin:0 0 22px;color:#708474}
 .facebook-card .contact-label{color:#d2e1d4}
 .contact-card h2{font:250 clamp(24px,2.4vw,32px)/1.19 var(--font);letter-spacing:-.036em;margin:0 0 13px}
@@ -106,6 +112,8 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
   .intro{padding-top:47px}
   .grid{grid-template-columns:1fr}
   .email-card,.facebook-card{min-height:265px;padding:31px}
+  .line-card{grid-template-columns:1fr;padding:31px}
+  .line-side{justify-content:flex-start;flex-wrap:wrap}
 }
 @media (max-width:540px){
   .wrap{width:calc(100% - 34px);padding:18px 0 42px}
@@ -118,6 +126,7 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
   .rule{margin:21px 0 23px}
   .grid{gap:12px}
   .email-card,.facebook-card{min-height:262px;padding:26px 23px;border-radius:22px}
+  .line-card{padding:26px 23px;border-radius:22px}
   .contact-card h2{font-size:25px}
   .email-address{font-size:21px}
   .small-card{padding:25px 23px;border-radius:22px;min-height:175px}
@@ -156,9 +165,23 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
   <div class="rule" aria-hidden="true"></div>
 
   <section class="grid" aria-label="Contact methods">
+    <article class="contact-card line-card">
+      <div>
+        <p class="contact-label">01 &nbsp;·&nbsp; LINE contact</p>
+        <h2>Connect with us on LINE.</h2>
+        <p>A convenient way to reach us in Thailand. Thai and English language support.</p>
+        <p style="margin-top:10px">Our official LINE account will be available soon.</p>
+      </div>
+      <div class="line-side" aria-hidden="true">
+        <div class="line-logo">LINE</div>
+        <div class="line-qr">QR code space</div>
+        <div class="line-add-wrap"><span class="line-add">Add us on LINE</span></div>
+      </div>
+    </article>
+
     <article class="contact-card email-card">
       <div>
-        <p class="contact-label">01 &nbsp;·&nbsp; Email</p>
+        <p class="contact-label">02 &nbsp;·&nbsp; Email</p>
         <h2>Write to us.</h2>
         <p>For questions about our service, your membership, or getting started with 3PromisesThailand.</p>
         <a class="email-address" href="mailto:info@3promisesthailand.com">info@3promisesthailand.com</a>
@@ -173,7 +196,7 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
 
     <article class="contact-card facebook-card">
       <div>
-        <p class="contact-label">02 &nbsp;·&nbsp; Facebook</p>
+        <p class="contact-label">03 &nbsp;·&nbsp; Facebook</p>
         <h2>Find us on<br>Facebook.</h2>
         <p>Visit our official 3PromisesThailand Facebook page for updates, information, and a way to reach out.</p>
       </div>
@@ -187,7 +210,7 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
 
     <article class="small-card chat-card">
       <div>
-        <p class="contact-label">03 &nbsp;·&nbsp; Live chat</p>
+        <p class="contact-label">04 &nbsp;·&nbsp; Live chat</p>
         <h2>Chat with us.</h2>
         <p>We're preparing live chat. Until it opens, please contact us by email.</p>
       </div>
@@ -196,7 +219,7 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
 
     <article class="small-card phone-card">
       <div>
-        <p class="contact-label">04 &nbsp;·&nbsp; Telephone</p>
+        <p class="contact-label">05 &nbsp;·&nbsp; Telephone</p>
         <h2>Prefer to speak with someone?</h2>
         <p>Our telephone contact number will be added when available.</p>
       </div>
