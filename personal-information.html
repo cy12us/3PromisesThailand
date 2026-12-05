@@ -51,6 +51,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 .check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:8px 0}
 .check input{width:auto;accent-color:#264a3e}
 .addr-note{font-size:12px;color:#717B75;margin:6px 0 0}
+.yi-notice{font-size:14px;color:#223E35;line-height:1.5;margin:8px 0 0}
 #yi-summary{font-size:14px;color:#223E35;margin:10px 0 0;line-height:1.5}
 #yi-summary.empty{color:#717B75}
 </style>
@@ -99,6 +100,10 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <dialog id="yi-dialog">
 <div class="dlg-body">
 <h3>Your Information</h3>
+<p class="yi-notice"><strong>Your Information. Your Choice.</strong></p>
+<p class="yi-notice">We respect your privacy and freedom of choice.</p>
+<p class="yi-notice">Apart from the identity and account information required to enroll and maintain your membership, you decide what information to provide, withhold or remove at any time.</p>
+<p class="yi-notice">If a field does not apply to you, or you prefer not to provide certain information, simply leave it blank. You can add, update or remove optional information at any time.</p>
 <div class="row">
 <div><label class="fld" for="yi-first">Legal first name</label><input type="text" id="yi-first"></div>
 <div><label class="fld" for="yi-middle">Legal middle name if any</label><input type="text" id="yi-middle"></div>
@@ -121,14 +126,13 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <div><label class="fld" for="yi-phone">Phone number</label><input type="text" id="yi-phone"></div>
 <div><label class="fld" for="yi-line">Line ID</label><input type="text" id="yi-line"></div>
 </div>
+<label class="fld" for="yi-cur">Current address in Thailand</label><textarea id="yi-cur" rows="2"></textarea>
 <div class="row3">
 <div><label class="fld" for="yi-province">Province</label><select id="yi-province"><option value="">Select province</option></select></div>
 <div><label class="fld" for="yi-district">District</label><select id="yi-district" disabled><option value="">Select province first</option></select></div>
 <div><label class="fld" for="yi-subdistrict">Sub-District</label><select id="yi-subdistrict" disabled><option value="">Select district first</option></select></div>
 </div>
 <p class="addr-note">Official Thai provinces listed. Districts and sub-districts load after you choose — full DOPA list requires the district dataset to be added.</p>
-<label class="fld" for="yi-cur">Current address in Thailand</label><textarea id="yi-cur" rows="2"></textarea>
-<label class="fld" for="yi-prev">Previous address in Thailand (add dates if known)</label><textarea id="yi-prev" rows="2"></textarea>
 <label class="fld" for="yi-home">Home address in home country</label><textarea id="yi-home" rows="2"></textarea>
 <label class="fld">Share personal info if requested (check all that apply)</label>
 <label class="check"><input type="checkbox" id="yi-s1"> Embassy</label>
@@ -171,7 +175,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </div>
 </dialog>
 <script>
-let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",dl_state:"",dl_country:"",dl_type:"",dl_number:"",email:"",phone:"",line:"",province:"",district:"",subdistrict:"",cur:"",prev:"",home:"",s1:false,s2:false,s3:false};
+let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",dl_state:"",dl_country:"",dl_type:"",dl_number:"",email:"",phone:"",line:"",province:"",district:"",subdistrict:"",cur:"",home:"",s1:false,s2:false,s3:false};
 const yiDlg=document.getElementById('yi-dialog');
 const yiProvince=document.getElementById('yi-province');
 const yiDistrict=document.getElementById('yi-district');
@@ -217,7 +221,7 @@ function yiRender(){
   yiSummary.innerHTML=parts.join("<br>");
 }
 function yiOpen(){
-['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>document.getElementById('yi-'+k).value=yiData[k]||"");
+['first','middle','nick','last','dob','nat','pass','cur','home'].forEach(k=>document.getElementById('yi-'+k).value=yiData[k]||"");
 document.getElementById('yi-dl-state').value=yiData.dl_state||"";
 document.getElementById('yi-dl-country').value=yiData.dl_country||"";
 document.getElementById('yi-dl-type').value=yiData.dl_type||"";
@@ -237,7 +241,7 @@ yiDlg.showModal();
 document.getElementById('yi-new').onclick=yiOpen;
 document.getElementById('yi-close').onclick=()=>yiDlg.close();
 document.getElementById('yi-save').onclick=()=>{
-['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>yiData[k]=document.getElementById('yi-'+k).value);
+['first','middle','nick','last','dob','nat','pass','cur','home'].forEach(k=>yiData[k]=document.getElementById('yi-'+k).value);
 yiData.dl_state=document.getElementById('yi-dl-state').value;
 yiData.dl_country=document.getElementById('yi-dl-country').value;
 yiData.dl_type=document.getElementById('yi-dl-type').value;
