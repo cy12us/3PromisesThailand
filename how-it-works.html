@@ -24,7 +24,8 @@ h1{font:250 clamp(27px,2.75vw,38px)/1.18 var(--font);letter-spacing:-.045em;marg
 .rule{height:1px;background:var(--line);margin:30px 0 22px}
 .instruction{font:400 11px/1.4 var(--font);color:#5C766E;margin:0 0 14px}
 .steps{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:17px;align-items:start}
-.step-card{overflow:hidden;border-radius:23px;border:1px solid rgba(41,79,65,.06);background:#F9FBFA}
+.step-card{overflow:hidden;border-radius:23px;border:1px solid rgba(41,79,65,.06);background:#F9FBFA;transition:transform .2s,box-shadow .2s}
+.step-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(32,63,53,.08)}
 .step-1,.step-2{grid-column:span 6}.step-3,.step-4,.step-5{grid-column:span 4}
 .step-2{background:#E4EEE7}.step-3{background:#F9EEDF}.step-4{background:#EDF5F7}.step-5{background:#F2ECF7}
 .step-trigger{width:100%;min-height:180px;border:0;background:transparent;display:flex;flex-direction:column;justify-content:space-between;gap:34px;padding:27px 30px 29px;text-align:left;cursor:pointer;font-family:var(--font);color:inherit}
