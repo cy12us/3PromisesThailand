@@ -1,3 +1,4 @@
+<!-- signup.html -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -23,7 +24,7 @@
         radial-gradient(ellipse 67% 58% at 30% 78%, rgba(247, 243, 242, .82), transparent 89%),
         var(--pale);}
     a {color:inherit}
-    a:focus-visible {outline:2px solid #b27c47;outline-offset:4px}
+    a:focus-visible, button:focus-visible {outline:2px solid #b27c47;outline-offset:4px}
     .wrap {max-width:1190px;width:min(calc(100% - 72px),1190px);margin:auto;padding:36px 0 61px}
     header {display:flex;align-items:center;justify-content:space-between;gap:22px}
     .brand {display:block;width:min(440px,65vw);flex:0 1 440px;margin-left:-8px}
@@ -36,6 +37,9 @@
     .quiet-link:hover {background:#fff;transform:translateY(-2px);border-color:rgba(32,63,53,.35);box-shadow:0 8px 26px rgba(32,63,53,.07)}
     .quiet-link svg {width:15px;height:15px;stroke:currentColor;transition:transform .25s}
     .quiet-link:hover svg {transform:translateX(-3px)}
+    button.quiet-link.nav-trigger {cursor:pointer;color:inherit;font-family:var(--font)}
+    .nav-hamburger {display:inline-flex;flex-direction:column;gap:3px;margin-left:2px}
+    .nav-hamburger i {display:block;width:15px;height:1.5px;background:currentColor}
     .intro {padding:63px 0 29px}
     .eyebrow {font:450 11px/1.5 var(--font);letter-spacing:.20em;color:#416454;text-transform:uppercase;margin:0 0 18px}
     h1 {font-weight:250;letter-spacing:-.04em;font-size:clamp(26px,2.75vw,38px);line-height:1.16;margin:0}
@@ -84,14 +88,32 @@
       transition:background .25s,transform .25s,border-color .25s}
     .secondary:hover {background:#fff;border-color:rgba(32,63,53,.4);transform:translateY(-2px)}
     .disclaimer {font:300 11px/1.6 var(--font);color:#7b8c80;margin:16px 4px 0;max-width:950px}
+    .universal-nav {position:fixed;inset:0;z-index:200;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
+    .universal-nav.is-open {opacity:1;visibility:visible}
+    .universal-nav-bg {position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url(assets/wat-arun-home.webp) center center/cover no-repeat;filter:blur(2px);transform:scale(1.02)}
+    .universal-nav-inner {position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:28px clamp(24px,5vw,60px) 32px;color:#F7F3EA;font-family:"Helvetica Neue",Helvetica,Inter,Arial,sans-serif}
+    .universal-nav-top {display:flex;justify-content:space-between;align-items:center;gap:16px}
+    .universal-nav-brand {font-size:27px;font-weight:200;letter-spacing:-.055em;color:#F7F3EA;text-decoration:none}
+    .universal-nav-close {background:none;border:0;color:#F7F3EA;font:400 15px 'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;cursor:pointer}
+    .universal-nav-title {font-weight:200;font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;margin:48px 0 22px;color:#F7F3EA}
+    .universal-nav-rule {height:1px;background:rgba(233,210,170,.35)}
+    .universal-nav-cols {display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:30px 0}
+    .universal-nav-label {color:#EAC18A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px}
+    .universal-nav-col a {position:relative;display:block;width:fit-content;color:#F7F3EA;text-decoration:none;font-weight:200;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin:0 0 16px;padding-bottom:4px}
+    .universal-nav-col a::after {content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#C9A86A;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+    .universal-nav-col a:hover::after, .universal-nav-col a:focus-visible::after {transform:scaleX(1)}
+    .universal-nav-col a.is-current::after {transform:scaleX(1)}
+    .universal-nav-foot {display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE}
+    .universal-nav-foot a {color:inherit;text-decoration:none}
     @media(max-width:900px){.grid {grid-template-columns:1fr}.journey,.entry {min-height:0}.entry {gap:28px}}
+    @media(max-width:760px){.universal-nav-cols{grid-template-columns:1fr;gap:28px}}
     @media(max-width:600px){.wrap {width:calc(100% - 32px);padding:20px 0 34px}header {flex-wrap:wrap;gap:6px}
       .brand {width:min(365px,90vw);flex:0 1 auto}.quiet-link {margin-left:auto;padding:10px 13px;font-size:12px}
       .intro {padding:35px 2px 23px}h1 {font-size:clamp(26px,7.1vw,36px)}.subtitle {font-size:16px}
       .rule {margin:22px 0}.journey,.entry {border-radius:22px;padding:27px 25px}
       .entry h2 {font-size:clamp(26px,7.1vw,35px)}.lower {grid-template-columns:1fr}
       .lower article {min-height:0;padding:22px 24px}.foot {margin-top:20px}.cta {width:100%;justify-content:space-between}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after {transition:none!important}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after {transition:none!important}.universal-nav,.universal-nav-col a::after{transition:none!important}}
   </style>
   <!-- 3PromisesThailand oak emblem favicon and Apple/Android icons -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
@@ -105,12 +127,11 @@
 <main class="wrap">
   <header>
     <a class="brand" href="index.html" aria-label="3PromisesThailand homepage">
-      <img src=logo-v26-dark.svg
-        </a>
-    <a class="quiet-link" href="index.html" aria-label="Back to Home">
-      <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m7 7-7-7 7-7"/></svg>
-      Back to Home
+      <img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark" width="440" height="110">
     </a>
+    <button class="quiet-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
+      Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
   </header>
   <section class="intro" aria-labelledby="page-title">
     <p class="eyebrow">3PromisesThailand · Enrollment</p>
@@ -136,7 +157,7 @@
         <p class="promise">We're preparing secure online enrollment. Join our waitlist and we'll let you know when you can start your 3PromisesThailand membership.</p>
       </div>
       <div>
-        <a class="cta" href="https:waitlist.html" aria-label="Join the waitlist on the current 3PromisesThailand website">
+        <a class="cta" href="waitlist.html" aria-label="Join the waitlist on the current 3PromisesThailand website">
           Join the waitlist
           <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
         </a>
@@ -153,7 +174,6 @@
     <article class="installments">
       <h3>Your information. Your privacy</h3>
       <p>Our security design encrypts your confidential information on your device. 3PromisesThailand will not hold the keys needed to read it.</p> 
-     
     </article>
   </section>
   <footer class="foot">
@@ -166,5 +186,95 @@
   </footer>
   <p class="disclaimer">This is a design preview, not a live enrollment form. Actual activation requires successful registration, verification, acceptance of the terms, and payment. The waitlist uses the existing public website; no data is submitted by this preview page.</p>
 </main>
+<div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3PromisesThailand" hidden>
+  <div class="universal-nav-bg" aria-hidden="true"></div>
+  <div class="universal-nav-inner">
+    <header class="universal-nav-top">
+      <a class="universal-nav-brand" href="index.html" aria-label="3PromisesThailand home">3PromisesThailand</a>
+      <button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button>
+    </header>
+    <h2 class="universal-nav-title">Explore 3PromisesThailand.</h2>
+    <div class="universal-nav-rule" aria-hidden="true"></div>
+    <nav class="universal-nav-cols" aria-label="Universal navigation">
+      <div class="universal-nav-col">
+        <p class="universal-nav-label">01 · Discover</p>
+        <a href="index.html" data-nav>Home</a>
+        <a href="about-us.html" data-nav>About Us</a>
+        <a href="three-services.html" data-nav>Three Services</a>
+        <a href="three-promises.html" data-nav>Three Promises</a>
+      </div>
+      <div class="universal-nav-col">
+        <p class="universal-nav-label">02 · Understand</p>
+        <a href="how-it-works.html" data-nav>How It Works</a>
+        <a href="information-security.html" data-nav>Information Security</a>
+        <a href="our-local-network.html" data-nav>Local Support</a>
+        <a href="how-will-we-know.html" data-nav>How Will We Know?</a>
+      </div>
+      <div class="universal-nav-col">
+        <p class="universal-nav-label">03 · Get Started</p>
+        <a href="pricing.html" data-nav>Pricing</a>
+        <a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a>
+        <a href="try-demo-free.html" data-nav>Try the Demo</a>
+        <a href="contact.html" data-nav>Contact Us</a>
+        <a href="signup.html" data-nav>Sign Up</a>
+      </div>
+    </nav>
+    <div class="universal-nav-rule" aria-hidden="true"></div>
+    <footer class="universal-nav-foot">
+      <span>Three promises. One mission: Peace of mind.</span>
+      <a href="#" data-ask>Ask 3PromisesThailand</a>
+    </footer>
+  </div>
+</div>
+<script>
+(() => {
+  const overlay = document.getElementById('universalNav');
+  const trigger = document.getElementById('navTrigger');
+  const closeButton = document.getElementById('navClose');
+  if (!overlay || !trigger || !closeButton) return;
+  let lastFocus = null;
+  let lastScroll = 0;
+  let closeTimer;
+  const markCurrentPage = () => {
+    const page = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    overlay.querySelectorAll('[data-nav]').forEach((link) => {
+      if (link.getAttribute('href').toLowerCase() === page) {
+        link.classList.add('is-current');
+        link.setAttribute('aria-current', 'page');
+      }
+    });
+  };
+  const openOverlay = () => {
+    window.clearTimeout(closeTimer);
+    lastFocus = document.activeElement;
+    lastScroll = window.scrollY;
+    overlay.hidden = false;
+    document.body.style.overflow = 'hidden';
+    window.requestAnimationFrame(() => {
+      overlay.classList.add('is-open');
+      closeButton.focus();
+    });
+  };
+  const closeOverlay = () => {
+    if (overlay.hidden) return;
+    overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+    closeTimer = window.setTimeout(() => {
+      overlay.hidden = true;
+      window.scrollTo(0, lastScroll);
+      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    }, 300);
+  };
+  trigger.addEventListener('click', openOverlay);
+  closeButton.addEventListener('click', closeOverlay);
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !overlay.hidden) closeOverlay();
+  });
+  overlay.addEventListener('click', (event) => {
+    if (event.target.closest('[data-nav]')) closeOverlay();
+  });
+  markCurrentPage();
+})();
+</script>
 </body>
 </html>
