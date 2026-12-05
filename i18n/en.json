@@ -1,0 +1,55 @@
+{
+  "nav": { "explore": "Explore the Service" },
+  "hero": {
+    "kicker": "A SAFETY NET FOR LIFE ABROAD",
+    "title1": "You're thousands of miles from home.",
+    "title2": "If something happens to you in Thailand, what happens next?",
+    "sub": "Keep your important information, documents, and personal messages secure and up to date. When the time comes, we deliver.",
+    "join": "Join the Waitlist",
+    "demo": "Try the Free Demo"
+  },
+  "why": {
+    "kicker": "WHY 3 PROMISES THAILAND EXISTS",
+    "quote": "3 Promises provides a communication and coordination safety net for foreigners living in Thailand."
+  },
+  "bento": {
+    "heading": "A little preparation.<br>A lasting difference.",
+    "sub": "One secure place for the things that matter, supported by professional stewardship.",
+    "c1t": "For Expats in Thailand.",
+    "c1d": "U.S.-owned service with English-language support and local assistance.",
+    "c2t": "The Three Promises",
+    "c2d1": "Promise one: Everything Online. Private by design.",
+    "c2d2": "Promise two: Communication and Delivery.",
+    "c2d3": "Promise three: Professional Stewardship.",
+    "c3t": "Service Begins on Day One.",
+    "c3d": "Your Three Promises begin when enrollment and your initial payment are complete.",
+    "c4t": "How Will We Know When It's Time To Help?",
+    "c4d": "Two simple steps help us know when our services are needed.",
+    "c5t": "Local Support Wherever You Live",
+    "c5d": "Bangkok coordination with local representatives where you live.",
+    "c6t": "Information Security",
+    "c6d": "Encrypted storage and verified delivery to your chosen people."
+  },
+  "overlay": {
+    "title": "Explore 3 Promises Thailand.",
+    "discover": "01 · DISCOVER",
+    "understand": "02 · UNDERSTAND",
+    "getstarted": "03 · GET STARTED",
+    "home": "Home",
+    "about": "About Us",
+    "services": "Three Services",
+    "promises": "Three Promises",
+    "how": "How It Works",
+    "security": "Information Security",
+    "local": "Local Support",
+    "know": "How Will We Know?",
+    "pricing": "Pricing",
+    "payment": "Payment and Cancellation",
+    "try": "Try the Demo",
+    "contact": "Contact Us",
+    "signup": "Sign Up",
+    "footleft": "Three promises. One mission: Peace of mind.",
+    "ask": "Ask 3 Promises Thailand"
+  },
+  "misc": { "englishOnly": "(English only for now)" }
+}
