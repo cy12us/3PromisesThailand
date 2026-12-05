@@ -4,9 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#063b40">
-<meta name="description" content="Explore the three services of 3PromisesThailand: communication and coordination safety net, secure information management and delivery, and professional stewardship.">
-<title>Three Services | 3PromisesThailand</title>
+<meta name="description" content="Explore the three services of 3 Promises Thailand: communication and coordination safety net, secure information management and delivery, and professional stewardship.">
+<title>Three Services | 3 Promises Thailand</title>
 <link rel="stylesheet" href="css/three-services.css">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <style>
 .service-head{display:block;}
 .service-number{display:block;margin:0 0 10px;}
@@ -23,19 +25,39 @@
 .svc-panel ul{margin:0 0 14px 20px;padding:0;color:#F7F5EE;font-family:'Helvetica Neue',Helvetica,Inter,Arial,sans-serif;font-size:15px;line-height:1.6;}
 .svc-panel li{margin:0 0 6px;}
 .svc-panel li:last-child{margin-bottom:0;}
-@media(prefers-reduced-motion:reduce){.svc-inline{transition:none;}}
+.nav-trigger{font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:10px;}
+.nav-hamburger{display:inline-flex;flex-direction:column;gap:3px;}
+.nav-hamburger i{display:block;width:16px;height:1.5px;background:currentColor;}
+.universal-nav{position:fixed;inset:0;z-index:200;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s;}
+.universal-nav.is-open{opacity:1;visibility:visible;}
+.universal-nav-bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url('../assets/wat-arun-background.webp') center center/cover no-repeat;filter:blur(2px);transform:scale(1.02);}
+.universal-nav-inner{position:relative;min-height:100%;max-width:1240px;margin:0 auto;padding:28px clamp(24px,5vw,60px) 32px;color:#F7F3EA;font-family:"Helvetica Neue",Inter,Arial,sans-serif;}
+.universal-nav-top{display:flex;justify-content:space-between;align-items:center;gap:16px;}
+.universal-nav-brand img{width:280px;max-width:60vw;height:auto;}
+.universal-nav-close{background:none;border:0;color:#F7F3EA;font-size:15px;cursor:pointer;}
+.universal-nav-title{font-weight:200;font-size:clamp(38px,5vw,64px);letter-spacing:-.05em;margin:48px 0 22px;color:#F7F3EA;}
+.universal-nav-rule{height:1px;background:rgba(233,210,170,.35);}
+.universal-nav-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding:30px 0;}
+.universal-nav-label{color:#EAC18A;font-size:11px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 18px;}
+.universal-nav-col a{position:relative;display:block;width:fit-content;color:#F7F3EA;text-decoration:none;font-weight:200;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;margin:0 0 16px;padding-bottom:4px;}
+.universal-nav-col a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:#C9A86A;transform:scaleX(0);transform-origin:left;transition:transform .25s ease;}
+.universal-nav-col a:hover::after,.universal-nav-col a:focus-visible::after{transform:scaleX(1);}
+.universal-nav-col a.is-current::after{transform:scaleX(1);}
+.universal-nav-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE;}
+@media(max-width:740px){.universal-nav-cols{grid-template-columns:1fr;gap:28px;}}
+@media(prefers-reduced-motion:reduce){.svc-inline,.universal-nav,.universal-nav-col a::after{transition:none;}}
 </style>
 </head>
 <body>
 <div class="page"><div class="shell">
 <header class="header">
- <a class="brand" href="https://www.3promisesthailand.com/" aria-label="3PromisesThailand homepage"><img src="logo-v26.svg" alt="3PromisesThailand" width="450" height="110"></a>
- <a class="back" href="https://www.3promisesthailand.com/" aria-label="Back to homepage"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/><path d="M9 12h11"/></svg>Back to Home</a>
+ <a class="brand" href="index.html" aria-label="3 Promises Thailand home"><img src="logo-v26.svg" alt="3 Promises Thailand" width="450" height="110"></a>
+ <button class="back nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
 </header>
 <main class="main">
  <div class="eyebrow">What we do</div>
  <h1>The Three Services</h1>
- <p class="intro">These are the three services 3PromisesThailand provides:</p>
+ <p class="intro">These are the three services 3 Promises Thailand provides:</p>
  <div class="scenic-space" aria-hidden="true"></div>
  <section class="services" aria-label="Our three services">
   <article class="service service-01" aria-labelledby="service1" tabindex="0" aria-expanded="false">
@@ -47,7 +69,7 @@
         <p>The police will come, file a report, transfer you to a hospital or morgue, and may notify your embassy. Will the police know your emergency contacts?</p>
         <p>The hospital, the morgue, your embassy, they receive the report. They all face the same problem. Will they know your emergency contacts?</p>
         <p><strong>Meanwhile, your family overseas has no idea that anything has happened to you.</strong></p>
-        <p>This is the communication gap that 3PromisesThailand is designed to bridge.</p>
+        <p>This is the communication gap that 3 Promises Thailand is designed to bridge.</p>
       </div>
     </div></div>
   </article>
@@ -88,8 +110,42 @@
  </section>
 </main>
 <div class="footer-border"></div>
-<footer class="footer"><p>We protect what matters today and preserve it for tomorrow.</p><nav aria-label="Footer navigation"><a href="https://www.3promisesthailand.com/how-it-works.html">How It Works</a><a href="https://www.3promisesthailand.com/three-promises.html">Three Promises</a><a href="https://www.3promisesthailand.com/contact.html">Contact Us</a></nav></footer>
+<footer class="footer"><p>We protect what matters today and preserve it for tomorrow.</p></footer>
 </div></div>
+<div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3 Promises Thailand" hidden>
+<div class="universal-nav-bg" aria-hidden="true"></div>
+<div class="universal-nav-inner">
+<header class="universal-nav-top">
+<a class="universal-nav-brand" href="index.html" aria-label="3 Promises Thailand home"><img src="logo-v26.svg" alt="3 Promises Thailand"></a>
+<button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button>
+</header>
+<h2 class="universal-nav-title">Explore 3 Promises Thailand.</h2>
+<div class="universal-nav-rule" aria-hidden="true"></div>
+<nav class="universal-nav-cols" aria-label="Universal navigation">
+<div class="universal-nav-col"><p class="universal-nav-label">01 · Discover</p>
+<a href="index.html" data-nav>Home</a>
+<a href="about-us.html" data-nav>About Us</a>
+<a href="three-services.html" data-nav>Three Services</a>
+<a href="three-promises.html" data-nav>Three Promises</a>
+</div>
+<div class="universal-nav-col"><p class="universal-nav-label">02 · Understand</p>
+<a href="how-it-works.html" data-nav>How It Works</a>
+<a href="information-security.html" data-nav>Information Security</a>
+<a href="our-local-network.html" data-nav>Local Support</a>
+<a href="how-will-we-know.html" data-nav>How Will We Know?</a>
+</div>
+<div class="universal-nav-col"><p class="universal-nav-label">03 · Get Started</p>
+<a href="pricing.html" data-nav>Pricing</a>
+<a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a>
+<a href="try-demo-free.html" data-nav>Try the Demo</a>
+<a href="contact.html" data-nav>Contact Us</a>
+<a href="signup.html" data-nav>Sign Up</a>
+</div>
+</nav>
+<div class="universal-nav-rule" aria-hidden="true"></div>
+<footer class="universal-nav-foot"><span>Three promises. One mission: Peace of mind.</span><a href="#" data-ask>Ask 3 Promises Thailand</a></footer>
+</div>
+</div>
 <script>
 (function(){
   var svcs = Array.prototype.slice.call(document.querySelectorAll('.service-01, .service-02, .service-03'));
@@ -117,6 +173,36 @@
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){ svcs.forEach(function(svc){ if(isOpen(svc)){ close(svc); svc.focus(); } }); }
   });
+})();
+</script>
+<script>
+(function(){
+var overlay=document.getElementById('universalNav');
+var trigger=document.getElementById('navTrigger');
+var closeBtn=document.getElementById('navClose');
+if(!overlay||!trigger)return;
+var lastFocus=null,lastScroll=0;
+function markCurrent(){
+var page=(location.pathname.split('/').pop()||'index.html').toLowerCase();
+overlay.querySelectorAll('[data-nav]').forEach(function(a){
+if(a.getAttribute('href').toLowerCase()===page)a.classList.add('is-current');
+});
+}
+function open(){
+lastFocus=document.activeElement;lastScroll=window.scrollY;
+overlay.hidden=false;requestAnimationFrame(function(){overlay.classList.add('is-open');});
+document.body.style.overflow='hidden';closeBtn.focus();
+}
+function shut(){
+overlay.classList.remove('is-open');document.body.style.overflow='';
+setTimeout(function(){overlay.hidden=true;window.scrollTo(0,lastScroll);},300);
+if(lastFocus)lastFocus.focus();
+}
+trigger.addEventListener('click',open);
+closeBtn.addEventListener('click',shut);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!overlay.hidden)shut();});
+overlay.addEventListener('click',function(e){if(e.target.closest('[data-nav]'))shut();});
+markCurrent();
 })();
 </script>
 </body>
