@@ -15,9 +15,11 @@
 body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-weight:300;background:radial-gradient(ellipse 35% 24% at 93% 22%,rgba(216,155,75,.30),transparent 77%),radial-gradient(ellipse 39% 40% at 98% 8%,rgba(50,179,166,.37),transparent 78%),#D9E8F0;background-attachment:fixed}
 .wrap{max-width:1190px;width:min(calc(100% - 72px),1190px);margin:auto;padding:36px 0 58px}
 .header{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .brand{display:block;width:min(440px,65vw);margin-left:-8px}
 .brand img{width:100%;height:auto;display:block}
 .home-button{display:inline-flex;gap:9px;align-items:center;text-decoration:none;background:rgba(255,255,255,.63);border:1px solid rgba(32,63,53,.20);padding:12px 18px;border-radius:99px;font:400 13px/1.2 var(--font);color:var(--ink)}
+button.home-button{font-family:var(--font);cursor:pointer;color:var(--ink)}
 .home-button.nav-trigger{cursor:pointer;font-family:var(--font)}
 .nav-hamburger{display:inline-flex;flex-direction:column;gap:3px}
 .nav-hamburger i{display:block;width:16px;height:1.5px;background:currentColor}
@@ -62,7 +64,7 @@ details.pol[open] summary .chev{transform:rotate(180deg)}
 .universal-nav-col a.is-current::after{transform:scaleX(1)}
 .universal-nav-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE}
 .universal-nav-foot a{color:inherit;text-decoration:none}
-@media(max-width:680px){.wrap{width:calc(100% - 32px)}.top4{grid-template-columns:1fr 1fr;gap:12px}.bento{padding:20px}.bento h2{font-size:20px}.pol-body{padding-left:20px}.universal-nav-cols{grid-template-columns:1fr;gap:28px}}
+@media(max-width:680px){.wrap{width:calc(100% - 32px)}.header{flex-wrap:wrap}.header-actions{margin-left:auto;gap:8px}.header-actions .home-button{padding:10px 13px;font-size:12px}.top4{grid-template-columns:1fr 1fr;gap:12px}.bento{padding:20px}.bento h2{font-size:20px}.pol-body{padding-left:20px}.universal-nav-cols{grid-template-columns:1fr;gap:28px}}
 @media(max-width:420px){.top4{grid-template-columns:1fr 1fr}.bento h2{font-size:18px}.bento p{font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 @media print{details.pol{break-inside:avoid}details.pol:not([open])>*{display:block} .universal-nav{display:none!important}}
@@ -72,7 +74,10 @@ details.pol[open] summary .chev{transform:rotate(180deg)}
 <main class="wrap">
 <header class="header">
 <a class="brand" href="index.html" aria-label="3PromisesThailand homepage"><img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark"></a>
+<div class="header-actions">
+<button class="home-button" id="backBtn" type="button">← Back</button>
 <button class="home-button nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
 </header>
 <section class="intro"><p class="eyebrow">Your Information. Your Privacy.</p>
 <h1>Privacy Policy</h1>
@@ -95,7 +100,7 @@ details.pol[open] summary .chev{transform:rotate(180deg)}
 <details class="pol"><summary><span class="num">05</span><span class="sep"></span>Information security<span class="chev">﹀</span></summary><div class="pol-body"><p>Our intended safeguards include encryption in transit and at rest, device-side encryption of confidential information, independent key custody, role-based access restrictions, account authentication, identity verification and auditable employee access and disclosures. No system guarantees absolute security. Protect your account credentials, devices and recovery information. Loss of encryption credentials may prevent access to or editing of previously encrypted information.</p></div></details>
 <details class="pol"><summary><span class="num">06</span><span class="sep"></span>Information sharing and authorization<span class="chev">﹀</span></summary><div class="pol-body"><p>You may authorize relevant operational information to be shared with your embassy or consulate, local authorities, designated emergency contacts or other expressly authorized parties. Permissions may be specific to each record and recipient. We limit disclosures to information relevant to the circumstances and consistent with your authorization, subject to applicable law. Requests from local authorities must be legitimate and verified. You may update or withdraw authorization at any time; withdrawal does not reverse prior disclosures. Information may also be disclosed when required or otherwise lawfully permitted. If you provide another person's information, ensure you are entitled to do so and inform them where appropriate.</p></div></details>
 <details class="pol"><summary><span class="num">07</span><span class="sep"></span>Delivery of confidential information<span class="chev">﹀</span></summary><div class="pol-body"><p>Confidential information designated for post-death delivery is released according to your instructions following official verification of death and satisfaction of the applicable release conditions. Recipients must verify identity and email and sign a digital consent form before receiving decryption codes. The ISP releases the corresponding keys under established authorization procedures. You may change recipients, remove optional information and update instructions during your lifetime. We cannot control recipients' subsequent use or disclosure of information lawfully received.</p></div></details>
-<details class="pol"><summary><span class="num">08</span><span class="sep"></span>Professional stewardship<span class="chev">﹀</span></summary><div class="pol-body"><p>Professional stewardship applies exclusively to services you independently arranged and paid for during your lifetime to be carried out after death, including funeral, cremation, repatriation, memorial and transportation services. You may expressly designate 3 Promises Thailand as a recipient of relevant contracts, receipts and supporting documents. Access is permitted only after official death verification and satisfaction of release conditions. We follow up with providers, document progress, completion or non-completion based on available information, and keep designated contacts informed. Without authorization and relevant documents, we cannot fulfill this responsibility. Stewardship does not extend to unrelated documents. We do not arrange, purchase, perform, pay for, modify or cancel services; enforce agreements; resolve disputes; guarantee provider availability, performance or information accuracy; assume expenses; administer estates or distribute assets.</p></div></details>
+<details class="pol"><summary><span class="num">08</span><span class="sep"></span>Professional stewardship<span class="chev">﹀</span></summary><div class="pol-body"><p>Professional stewardship applies exclusively to services you independently arranged and paid for during your lifetime, to be carried out after death, including funeral, cremation, repatriation, memorial and transportation services. You may expressly designate 3 Promises Thailand as a recipient of relevant contracts, receipts and supporting documents. Access is permitted only after official death verification and satisfaction of release conditions. We follow up with providers, document progress, completion or non-completion based on available information, and keep designated contacts informed. Without authorization and relevant documents, we cannot fulfill this responsibility. Stewardship does not extend to unrelated documents. We do not arrange, purchase, perform, pay for, modify or cancel services; enforce agreements; resolve disputes; guarantee provider availability, performance or information accuracy; assume expenses; administer estates or distribute assets.</p></div></details>
 <details class="pol"><summary><span class="num">09</span><span class="sep"></span>Third-party service providers<span class="chev">﹀</span></summary><div class="pol-body"><p>Providers may support hosting, databases, storage, identity verification, payments, communications, AI support and independent key custody. They process information necessary for their designated functions, subject to applicable privacy requirements and contractual safeguards. Our public website assistant is intended to answer questions about the company, not access private dashboards. Do not submit confidential documents, passwords, financial credentials or sensitive personal information to it.</p></div></details>
 <details class="pol"><summary><span class="num">10</span><span class="sep"></span>International information processing<span class="chev">﹀</span></summary><div class="pol-body"><p>As a U.S.-owned company serving expatriates in Thailand, we may use providers and infrastructure in Thailand, the United States and other jurisdictions. Our ISP is based in the United States. International processing and transfers must use appropriate legal grounds and safeguards required by applicable data protection laws.</p></div></details>
 <details class="pol"><summary><span class="num">11</span><span class="sep"></span>Information retention and deletion<span class="chev">﹀</span></summary><div class="pol-body"><p>We retain information as necessary for collection purposes, service delivery, membership records and applicable legal obligations. Optional information may be removed through the dashboard, subject to applicable requirements. Account closure, backups, completed delivery records and post-death retention will be governed by finalized retention procedures. Certain records may require retention for legal, accounting, security or dispute resolution purposes. Specific retention periods and deletion procedures must be disclosed before enrollment.</p></div></details>
@@ -130,6 +135,12 @@ details.pol[open] summary .chev{transform:rotate(180deg)}
 <footer class="universal-nav-foot"><span>Three promises. One mission: Peace of mind.</span><a href="#" data-ask>Ask 3 Promises Thailand</a></footer>
 </div>
 </div>
+<script>
+document.getElementById('backBtn').addEventListener('click',function(){
+  if(window.history.length>1){window.history.back();}
+  else{window.location.href='index.html';}
+});
+</script>
 <script>
 (function(){
 var overlay=document.getElementById('universalNav');
