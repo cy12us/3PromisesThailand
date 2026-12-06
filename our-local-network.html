@@ -12,6 +12,7 @@ body::after{content:"";position:fixed;pointer-events:none;z-index:-1;left:0;righ
 a{color:inherit}
 .wrap{width:min(990px,calc(100% - 44px));margin:0 auto}
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:25px}
+.header-actions{display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;max-width:355px;min-width:0}
 .brand img{width:340px;max-width:100%;height:auto;display:block}
 .back{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:10px 16px;border-radius:100px;border:1px solid rgba(33,70,61,.16);background:rgba(255,255,255,.62);text-decoration:none;font-size:12px;font-weight:500;transition:background .2s,transform .2s;box-shadow:0 2px 8px rgba(53,85,83,.025)}
@@ -59,8 +60,8 @@ footer p{margin:0}
 .next h2{font-size:24px;line-height:1.23;font-weight:350;color:#21483f;margin:0 0 4px}
 .next p{font-size:12.6px;color:#5d766c;margin:0}
 .next svg{width:23px;height:23px;flex:none}
-@media(max-width:760px){.site-header{padding-top:18px}.brand{max-width:235px}.brand img{width:235px}.back{padding:8px 11px;font-size:10px;gap:5px}.hero{padding:36px 0 25px}.network-top{grid-template-columns:1fr}.network-card{min-height:0;padding:25px}.mini-note{margin-top:25px}.response{padding:27px 24px}.response-head{display:block}.response-deck{max-width:100%;margin-top:13px}.response-steps{grid-template-columns:1fr}.response-step{min-height:0}.network-strip{align-items:flex-start;flex-direction:column}.network-strip span{text-align:left}.wrap{width:min(100% - 30px,990px)}footer{align-items:flex-start;flex-direction:column}}
-@media(max-width:440px){.brand{max-width:200px}.brand img{width:200px}.back{font-size:0;padding:9px}.back svg{width:18px;height:18px}h1{font-size:37px}.intro{font-size:15px}.network-card{padding:23px}.network-card h2{font-size:28px}.response{padding:22px 18px}.response h2{font-size:32px}.response-step{padding:22px 19px}.next{padding:21px}.next h2{font-size:21px}}
+@media(max-width:760px){.site-header{padding-top:18px}.brand{max-width:235px}.brand img{width:235px}.back{padding:8px 11px;font-size:10px;gap:5px}.hero{padding:36px 0 25px}.network-top{grid-template-columns:1fr}.network-card{min-height:0;padding:25px}.mini-note{margin-top:25px}.response{padding:27px 24px}.response-head{display:block}.response-deck{max-width:100%;margin-top:13px}.response-steps{grid-template-columns:1fr}.response-step{min-height:0}.network-strip{align-items:flex-start;flex-direction:column}.network-strip span{text-align:left}.wrap{width:min(100% - 30px,990px)}footer{align-items:flex-start;flex-direction:column}.header-actions{gap:8px}}
+@media(max-width:440px){.brand{max-width:200px}.brand img{width:200px}.back{font-size:0;padding:9px}.back svg{width:18px;height:18px}.back-button{font-size:10px;padding:8px 10px}h1{font-size:37px}.intro{font-size:15px}.network-card{padding:23px}.network-card h2{font-size:28px}.response{padding:22px 18px}.response h2{font-size:32px}.response-step{padding:22px 19px}.next{padding:21px}.next h2{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:smooth}*{transition:none!important}}
 .back.nav-trigger{cursor:pointer;font-family:var(--font);color:var(--ink)}
 .nav-hamburger{display:inline-flex;flex-direction:column;gap:3px;margin-left:2px}
@@ -86,7 +87,10 @@ footer p{margin:0}
 @media(prefers-reduced-motion:reduce){.universal-nav,.universal-nav-col a::after{transition:none!important}}
 </style></head><body><main class="wrap">
 <header class="site-header"><a class="brand" href="index.html" aria-label="3PromisesThailand home"><img loading="eager" alt="3PromisesThailand" height="110" src="logo-v26-dark.svg" width="450"/></a>
-<button class="back nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button></header>
+<div class="header-actions">
+<button class="back back-button" id="backBtn" type="button">← Back</button>
+<button class="back nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div></header>
 <section class="hero" aria-labelledby="page-title"><p class="eyebrow">OUR LOCAL SUPPORT NETWORK</p>
 <h1 id="page-title">Local support, wherever you live.</h1>
 <p class="intro">Whether you're in Bangkok or the only client in your town, we prepare locally for you. Our Bangkok office builds and maintains a network of Thai representatives in the areas where our clients live.</p></section>
@@ -108,6 +112,14 @@ footer p{margin:0}
 <footer><p>We protect what matters today and preserve it for tomorrow.</p></footer>
 </main>
 <div class="universal-nav" id="universalNav" role="dialog" aria-modal="true" aria-label="Explore 3 Promises Thailand" hidden><div class="universal-nav-bg" aria-hidden="true"></div><div class="universal-nav-inner"><header class="universal-nav-top"><a class="universal-nav-brand" href="index.html" aria-label="3 Promises Thailand home">3 Promises Thailand</a><button class="universal-nav-close" id="navClose" type="button">Close <span aria-hidden="true">×</span></button></header><h2 class="universal-nav-title">Explore 3 Promises Thailand.</h2><div class="universal-nav-rule" aria-hidden="true"></div><nav class="universal-nav-cols" aria-label="Universal navigation"><div class="universal-nav-col"><p class="universal-nav-label">01 · Discover</p><a href="index.html" data-nav>Home</a><a href="about-us.html" data-nav>About Us</a><a href="three-services.html" data-nav>Three Services</a><a href="three-promises.html" data-nav>Three Promises</a></div><div class="universal-nav-col"><p class="universal-nav-label">02 · Understand</p><a href="how-it-works.html" data-nav>How It Works</a><a href="information-security.html" data-nav>Information Security</a><a href="our-local-network.html" data-nav>Local Support</a><a href="how-will-we-know.html" data-nav>How Will We Know?</a></div><div class="universal-nav-col"><p class="universal-nav-label">03 · Get Started</p><a href="pricing.html" data-nav>Pricing</a><a href="payment-and-cancellation.html" data-nav>Payment and Cancellation</a><a href="try-demo-free.html" data-nav>Try the Demo</a><a href="contact.html" data-nav>Contact Us</a><a href="signup.html" data-nav>Sign Up</a></div></nav><div class="universal-nav-rule" aria-hidden="true"></div><footer class="universal-nav-foot"><span>Three promises. One mission: Peace of mind.</span><a href="#" data-ask>Ask 3 Promises Thailand</a></footer></div></div><script>
+document.getElementById('backBtn').addEventListener('click',function(){
+  if(window.history.length>1){
+    window.history.back();
+  }else{
+    window.location.href='how-it-works.html';
+  }
+});
+</script><script>
 (function(){
 var overlay=document.getElementById('universalNav');
 var trigger=document.getElementById('navTrigger');
