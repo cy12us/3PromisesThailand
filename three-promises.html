@@ -43,6 +43,7 @@
       justify-content:space-between;
       gap:22px;
     }
+    .header-actions {display:flex;align-items:center;gap:10px;flex:0 0 auto;}
     .home-link {
       display:inline-flex;
       align-items:center;
@@ -63,6 +64,7 @@
       backdrop-filter:blur(9px);
       transition:transform .25s ease,background .25s ease,border-color .25s ease,box-shadow .25s ease;
     }
+    button.home-link {cursor:pointer;font-family:var(--font);}
     .home-link:hover {
       transform:translateY(-2px);
       background:rgba(255,255,255,.83);
@@ -209,6 +211,7 @@
     @media(max-width:800px) {
       .wrap {width:calc(100% - 36px);padding:24px 0 50px;}
       .page-top {gap:10px;}
+      .header-actions {gap:8px;}
       .home-link {padding:11px 13px;font-size:12px;}
       .brand {width:min(370px,58vw);}
       .hero {padding:36px 2px 28px;}
@@ -225,7 +228,8 @@
     @media(max-width:520px) {
       .page-top {flex-wrap:wrap;align-items:flex-start;}
       .brand {width:min(370px,85vw);}
-      .home-link {margin-left:auto;margin-top:-3px;}
+      .header-actions {margin-left:auto;}
+      .home-link {margin-top:-3px;}
       .hero {padding-top:30px;}
     }
     @media(prefers-reduced-motion:reduce) {
@@ -246,10 +250,13 @@
       <a class="brand" href="index.html" aria-label="3 Promises Thailand homepage">
         <img src="logo-v26-dark.svg" alt="3 Promises Thailand">
       </a>
-      <button class="home-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
-        <span>Explore the Service</span>
-        <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
-      </button>
+      <div class="header-actions">
+        <button class="home-link" id="backBtn" type="button">← Back</button>
+        <button class="home-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
+          <span>Explore the Service</span>
+          <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
     </div>
     <header class="hero">
       <h1>The Three Promises</h1>
@@ -339,6 +346,15 @@ In either situation, we make relevant information available to your embassy, con
     </div>
   </div>
 
+  <script>
+    document.getElementById('backBtn').addEventListener('click',function(){
+      if(window.history.length>1){
+        window.history.back();
+      }else{
+        window.location.href='index.html';
+      }
+    });
+  </script>
   <script>
     (() => {
       const cards = [...document.querySelectorAll('.promise')];
