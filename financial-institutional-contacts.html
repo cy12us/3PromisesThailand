@@ -53,7 +53,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 .recipient-list{margin:14px 0 0;padding-left:0;list-style:none;font-size:13px;color:#526c60;line-height:1.6}
 .recipient-list li{margin:4px 0}
 .recip-row{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
-.recip-actions{display:flex;gap:10px;margin-top:10px}
+.recip-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
 .small-btn.primary{background:#23453d;color:#fff;border-color:#23453d}
 .resp-list{margin:8px 0 0;padding-left:20px;font-size:13px;color:#526c60;line-height:1.6}
@@ -70,19 +70,16 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     <a class="dashboard-return" href="dashboard.html" aria-label="Back to Dashboard">← Back to Dashboard</a>
   </div>
 </header>
-
 <p class="crumb">Customer Dashboard / Institutional Information</p>
 <h1>Institutional Information</h1>
 <p class="page-kicker">Banking · Investments · Retirement · Insurance · Government Benefits</p>
 <p class="page-intro">Maintain a record of your banks, investment institutions, retirement accounts, government benefits, insurance providers and other financial relationships.</p>
 <p class="page-intro-note">Choose who should receive this information after your death. You may add, update or remove records and change your designated recipients at any time.</p>
-
 <div class="panel">
   <h3>Add an institution</h3>
   <p class="panel-desc">Record contact information for a financial institution, insurer, pension, or benefits provider. Demo only — information is not saved.</p>
   <button type="button" class="btn-save" id="open-new">+ Add Institution</button>
 </div>
-
 <div class="panel">
   <h3>Saved Institutional Contacts</h3>
   <p class="saved-intro">You may add, edit, save or delete institutional information at any time. If an optional field does not apply, the information is unknown, or you prefer not to provide it, simply leave it blank.</p>
@@ -91,7 +88,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   <div class="thumb-grid" id="thumbs" aria-label="Saved institution contact samples"></div>
   <ul class="recipient-list" id="recipient-list" aria-label="Designated email recipients"></ul>
 </div>
-
 <div class="panel">
   <h3>Keep our responsibilities clearly defined</h3>
   <p class="panel-desc">3 Promises Thailand does not:</p>
@@ -104,16 +100,12 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   </ul>
   <p class="resp-closing">We provide designated recipients with the information they need to contact the appropriate institutions.</p>
 </div>
-
 </div></main>
-
 <dialog id="contact-dialog" aria-labelledby="dialog-title">
   <div class="dlg-body">
     <div class="dlg-head"><h3 id="dialog-title">Institution contact</h3><button type="button" class="dlg-close" id="close-dialog-top" aria-label="Close">×</button></div>
-
     <label class="fld" for="f-institution">Institution name<span class="req">Required</span></label>
     <input type="text" id="f-institution" autocomplete="off">
-
     <label class="fld" for="f-type">Institution type<span class="req">Required</span></label>
     <select id="f-type">
       <option value="">Select a category</option>
@@ -130,45 +122,38 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       <option>Professional Contacts — Accountant, tax preparer, financial advisor, insurance agent</option>
       <option>Other — Any institution or provider not listed above</option>
     </select>
-
     <label class="fld" for="f-country">Country<span class="req">Optional</span></label>
     <input type="text" id="f-country" autocomplete="off">
-
     <label class="fld" for="f-contact">Contact person's name<span class="req">Optional</span></label>
     <input type="text" id="f-contact" autocomplete="off">
-
     <label class="fld" for="f-phone">Telephone number<span class="req">Optional</span></label>
     <input type="text" id="f-phone" autocomplete="off">
-
     <label class="fld" for="f-email">Email address<span class="req">Optional</span></label>
     <input type="email" id="f-email" autocomplete="off">
-
     <label class="fld" for="f-website">Website<span class="req">Optional</span></label>
     <input type="url" id="f-website" placeholder="https://">
-
     <label class="fld" for="f-ref">Account or policy reference<span class="req">Optional</span></label>
     <input type="text" id="f-ref" autocomplete="off">
-
     <label class="fld" for="f-notes">Additional notes<span class="req">Optional</span></label>
     <textarea id="f-notes"></textarea>
     <p class="warn-note">Do not give us passwords, PINs, banking credentials, cryptocurrency recovery phrases, account balances or beneficiary instructions.</p>
-
-    <label class="fld" for="f-recipient">Designated recipient — name</label>
-    <input type="text" id="f-recipient" autocomplete="off">
-
-    <label class="fld" for="f-recipient-contact">Designated recipient — email address</label>
-    <input type="text" id="f-recipient-contact" autocomplete="off">
-
+    <div class="recip-row" id="primary-recip-row">
+      <label class="fld" for="f-recipient" style="margin-top:0">Designated recipient — name</label>
+      <input type="text" id="f-recipient" autocomplete="off">
+      <label class="fld" for="f-recipient-contact">Designated recipient — email address</label>
+      <input type="text" id="f-recipient-contact" autocomplete="off">
+      <div class="recip-actions">
+        <button type="button" class="small-btn" id="delete-primary-recipient">Delete recipient</button>
+      </div>
+    </div>
     <div id="extra-recipients" aria-live="polite"></div>
     <div class="recip-actions">
       <button type="button" class="small-btn primary" id="add-recipient">+ Add recipient</button>
     </div>
-
     <label class="fld" for="f-files">Attachments</label>
     <input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
     <p class="limit-note">Attachments count toward your 10 GB limit. Demo only — files are not uploaded.</p>
     <p class="file-list" id="file-list" aria-live="polite"></p>
-
     <div class="action-row">
       <div class="action-main">
         <button type="button" class="btn-save" id="save-contact">Save</button>
@@ -178,92 +163,23 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     </div>
   </div>
 </dialog>
-
 <script>
 (() => {
   const samples = [
-    {
-      institution: "Northstar Community Bank (fictional)",
-      type: "Banking — Checking, savings, fixed deposits, credit unions",
-      country: "",
-      contact: "Customer Service",
-      phone: "+1-415-555-0101",
-      email: "support@example.com",
-      website: "https://example.com",
-      ref: "",
-      recipient: "Jordan Williams",
-      recipientContact: "jordan@example.com",
-      recipients: [{name:"Jordan Williams", email:"jordan@example.com"}],
-      notes: "Sample contact details only. No account number or balance included."
-    },
-    {
-      institution: "Harborline Life Insurance (fictional)",
-      type: "Life Insurance — Life insurance, accidental death insurance",
-      country: "",
-      contact: "Policy Services",
-      phone: "+1-415-555-0102",
-      email: "policies@example.com",
-      website: "https://example.com",
-      ref: "",
-      recipient: "Taylor Williams",
-      recipientContact: "taylor@example.com",
-      recipients: [{name:"Taylor Williams", email:"taylor@example.com"}],
-      notes: "Contact the provider directly for policy information."
-    },
-    {
-      institution: "Cedar Ridge Retirement (fictional)",
-      type: "Retirement — Pensions, 401(k), IRA, annuities, provident funds",
-      country: "",
-      contact: "Member Support",
-      phone: "+1-415-555-0103",
-      email: "members@example.com",
-      website: "https://example.com",
-      ref: "",
-      recipient: "Jordan Williams",
-      recipientContact: "jordan@example.com",
-      recipients: [{name:"Jordan Williams", email:"jordan@example.com"}],
-      notes: "Fictional sample record."
-    },
-    {
-      institution: "Clearwater Health Plan (fictional)",
-      type: "Health Insurance — Medical, dental, vision, long-term care",
-      country: "",
-      contact: "Plan Member Services",
-      phone: "+1-415-555-0104",
-      email: "help@example.com",
-      website: "https://example.com",
-      ref: "",
-      recipient: "Morgan Williams",
-      recipientContact: "morgan@example.com",
-      recipients: [{name:"Morgan Williams", email:"morgan@example.com"}],
-      notes: "Fictional sample record."
-    }
+    { institution: "Northstar Community Bank (fictional)", type: "Banking — Checking, savings, fixed deposits, credit unions", country: "", contact: "Customer Service", phone: "+1-415-555-0101", email: "support@example.com", website: "https://example.com", ref: "", recipient: "Jordan Williams", recipientContact: "jordan@example.com", recipients: [{name:"Jordan Williams", email:"jordan@example.com"}], notes: "Sample contact details only. No account number or balance included." },
+    { institution: "Harborline Life Insurance (fictional)", type: "Life Insurance — Life insurance, accidental death insurance", country: "", contact: "Policy Services", phone: "+1-415-555-0102", email: "policies@example.com", website: "https://example.com", ref: "", recipient: "Taylor Williams", recipientContact: "taylor@example.com", recipients: [{name:"Taylor Williams", email:"taylor@example.com"}], notes: "Contact the provider directly for policy information." },
+    { institution: "Cedar Ridge Retirement (fictional)", type: "Retirement — Pensions, 401(k), IRA, annuities, provident funds", country: "", contact: "Member Support", phone: "+1-415-555-0103", email: "members@example.com", website: "https://example.com", ref: "", recipient: "Jordan Williams", recipientContact: "jordan@example.com", recipients: [{name:"Jordan Williams", email:"jordan@example.com"}], notes: "Fictional sample record." },
+    { institution: "Clearwater Health Plan (fictional)", type: "Health Insurance — Medical, dental, vision, long-term care", country: "", contact: "Plan Member Services", phone: "+1-415-555-0104", email: "help@example.com", website: "https://example.com", ref: "", recipient: "Morgan Williams", recipientContact: "morgan@example.com", recipients: [{name:"Morgan Williams", email:"morgan@example.com"}], notes: "Fictional sample record." }
   ];
-
   const extra = [];
   let editing = -1;
-
   const thumbs = document.getElementById("thumbs");
   const recipientList = document.getElementById("recipient-list");
   const dialog = document.getElementById("contact-dialog");
   const fileInput = document.getElementById("f-files");
   const fileList = document.getElementById("file-list");
   const extraRecipients = document.getElementById("extra-recipients");
-
-  const fields = {
-    institution: document.getElementById("f-institution"),
-    type: document.getElementById("f-type"),
-    country: document.getElementById("f-country"),
-    contact: document.getElementById("f-contact"),
-    phone: document.getElementById("f-phone"),
-    email: document.getElementById("f-email"),
-    website: document.getElementById("f-website"),
-    ref: document.getElementById("f-ref"),
-    recipient: document.getElementById("f-recipient"),
-    recipientContact: document.getElementById("f-recipient-contact"),
-    notes: document.getElementById("f-notes")
-  };
-
+  const fields = { institution: document.getElementById("f-institution"), type: document.getElementById("f-type"), country: document.getElementById("f-country"), contact: document.getElementById("f-contact"), phone: document.getElementById("f-phone"), email: document.getElementById("f-email"), website: document.getElementById("f-website"), ref: document.getElementById("f-ref"), recipient: document.getElementById("f-recipient"), recipientContact: document.getElementById("f-recipient-contact"), notes: document.getElementById("f-notes") };
   function getRecipients(contact){
     if(Array.isArray(contact.recipients) && contact.recipients.length) return contact.recipients;
     const n=(contact.recipient||"").trim();
@@ -271,19 +187,13 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     if(n||e) return [{name:n, email:e}];
     return [];
   }
-
-  function allContacts() {
-    return [...samples, ...extra];
-  }
-
+  function allContacts() { return [...samples, ...extra]; }
   function render() {
     thumbs.replaceChildren();
     const contacts = allContacts();
-
     for (let i = 0; i < 8; i++) {
       const button = document.createElement("button");
       button.type = "button";
-
       if (i < contacts.length) {
         button.className = "thumb filled";
         const name = document.createElement("strong");
@@ -310,7 +220,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       }
       thumbs.appendChild(button);
     }
-
     recipientList.replaceChildren();
     contacts.forEach((c) => {
       getRecipients(c).forEach((r)=>{
@@ -321,7 +230,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       });
     });
   }
-
   function addRecipientRow(name, email){
     const row = document.createElement("div");
     row.className = "recip-row";
@@ -338,18 +246,22 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     e.value = email || "";
     e.style.marginTop = "8px";
     e.setAttribute("aria-label","Additional recipient email address");
+    const wrap = document.createElement("div");
+    wrap.className = "recip-actions";
     const del = document.createElement("button");
     del.type = "button";
     del.className = "small-btn";
     del.textContent = "Delete recipient";
-    del.style.marginTop = "8px";
     del.addEventListener("click", ()=> row.remove());
-    row.append(n, e, del);
+    wrap.appendChild(del);
+    row.append(n, e, wrap);
     extraRecipients.appendChild(row);
   }
-
   document.getElementById("add-recipient").addEventListener("click", ()=> addRecipientRow("", ""));
-
+  document.getElementById("delete-primary-recipient").addEventListener("click", ()=>{
+    fields.recipient.value = "";
+    fields.recipientContact.value = "";
+  });
   function fillRecipients(contact){
     extraRecipients.replaceChildren();
     const list = getRecipients(contact);
@@ -357,7 +269,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     fields.recipientContact.value = list[0] ? (list[0].email||"") : (contact.recipientContact||"");
     list.slice(1).forEach(r=> addRecipientRow(r.name, r.email));
   }
-
   function collectRecipients(){
     const list = [];
     const n0 = fields.recipient.value.trim();
@@ -370,76 +281,47 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     });
     return list;
   }
-
   function openContact(index) {
     editing = index;
     const contact = allContacts()[index];
     document.getElementById("dialog-title").textContent = contact.institution || "Institution contact";
-
-    Object.keys(fields).forEach((key) => {
-      if(key==="recipient"||key==="recipientContact") return;
-      fields[key].value = contact[key] || "";
-    });
+    Object.keys(fields).forEach((key) => { if(key==="recipient"||key==="recipientContact") return; fields[key].value = contact[key] || ""; });
     fillRecipients(contact);
-
     fileInput.value = "";
     fileList.textContent = "";
     document.getElementById("delete-contact").hidden = false;
     dialog.showModal();
   }
-
   function openNewContact() {
     editing = -1;
     document.getElementById("dialog-title").textContent = "Add an institution";
-    Object.values(fields).forEach((field) => {
-      field.value = "";
-    });
+    Object.values(fields).forEach((field) => { field.value = ""; });
     extraRecipients.replaceChildren();
-
     fileInput.value = "";
     fileList.textContent = "";
     document.getElementById("delete-contact").hidden = true;
     dialog.showModal();
   }
-
   document.getElementById("open-new").addEventListener("click", openNewContact);
   document.getElementById("close-dialog").addEventListener("click", () => dialog.close());
   document.getElementById("close-dialog-top").addEventListener("click", () => dialog.close());
-
   document.getElementById("save-contact").addEventListener("click", () => {
     const contact = {};
-    Object.keys(fields).forEach((key) => {
-      contact[key] = fields[key].value.trim();
-    });
+    Object.keys(fields).forEach((key) => { contact[key] = fields[key].value.trim(); });
     contact.recipients = collectRecipients();
-
-    if (editing < 0) {
-      extra.push(contact);
-    } else if (editing < samples.length) {
-      samples[editing] = contact;
-    } else {
-      extra[editing - samples.length] = contact;
-    }
-
+    if (editing < 0) { extra.push(contact); }
+    else if (editing < samples.length) { samples[editing] = contact; }
+    else { extra[editing - samples.length] = contact; }
     render();
     dialog.close();
   });
-
   document.getElementById("delete-contact").addEventListener("click", () => {
-    if (editing >= samples.length) {
-      extra.splice(editing - samples.length, 1);
-    } else if (editing >= 0) {
-      samples.splice(editing, 1);
-    }
-
+    if (editing >= samples.length) { extra.splice(editing - samples.length, 1); }
+    else if (editing >= 0) { samples.splice(editing, 1); }
     render();
     dialog.close();
   });
-
-  fileInput.addEventListener("change", () => {
-    fileList.textContent = Array.from(fileInput.files, file => file.name).join(", ");
-  });
-
+  fileInput.addEventListener("change", () => { fileList.textContent = Array.from(fileInput.files, file => file.name).join(", "); });
   render();
 })();
 </script>
