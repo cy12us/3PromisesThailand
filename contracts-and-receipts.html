@@ -53,6 +53,8 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 .check input{width:auto;accent-color:#264a3e;margin-top:3px;flex-shrink:0}
 .check span small{display:block;color:#717B75;font-size:12px;margin-top:2px}
 .recip-row{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
+.recip-row strong{display:block;font-size:13px;color:#223E35}
+.recip-row span{display:block;font-size:12px;color:#526c60;margin-top:2px}
 .small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
 .small-btn.primary{background:#23453d;color:#fff;border-color:#23453d}
 .steward-box{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
@@ -166,12 +168,20 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     <p class="file-list" id="file-list" aria-live="polite"></p>
     <p class="sect-title">Who should receive this information?</p>
     <p class="sect-sub">Select the recipients you wish to receive these documents after your death has been officially verified.</p>
-    <div id="recip-list"></div>
-    <div class="steward-box">
+    <div class="steward-box" id="steward-row">
       <label class="check"><input type="checkbox" id="f-steward"><span>3 Promises Thailand — Professional Stewardship<small>Authorize us to receive these documents after your death to fulfill our professional stewardship responsibilities.</small><small>You may update or withdraw your authorization at any time.</small></span></label>
+      <div style="margin-top:8px"><button type="button" class="small-btn" id="delete-steward">Delete recipient</button></div>
     </div>
-    <div id="extra-recipients" aria-live="polite"></div>
-    <div style="margin-top:10px"><button type="button" class="small-btn primary" id="add-recipient">+ Add another recipient</button></div>
+    <div id="recip-list"></div>
+    <div class="recip-row">
+      <label class="fld" for="f-new-name" style="margin-top:0">Recipient's name</label>
+      <input type="text" id="f-new-name" autocomplete="off">
+      <label class="fld" for="f-new-email">Recipient's email address</label>
+      <input type="email" id="f-new-email" autocomplete="off">
+      <label class="fld" for="f-new-notes">Notes</label>
+      <textarea id="f-new-notes" rows="2"></textarea>
+      <div style="margin-top:10px"><button type="button" class="small-btn primary" id="add-recipient">+ Add recipient</button></div>
+    </div>
     <p class="sect-title">How it works</p>
     <ol class="how-list">
       <li>The client designates 3 Promises Thailand as a recipient.</li>
@@ -196,26 +206,23 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 </dialog>
 <script>
 (() => {
-  const baseRecipients = [
-    {name:"Sarah Williams", detail:"Sister"}
-    ,{name:"Michael Williams", detail:"Brother"}
-    ,{name:"David Lee", detail:"Friend"}
-    ,{name:"Anna Park", detail:"Neighbor"}
-  ];
   const STEWARD_LABEL = "3 Promises Thailand — Professional Stewardship";
   const samples = [
-    {title:"Sample cremation agreement (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Funeral Services",companyAddr:"",country:"Thailand",contact:"Service Coordinator",phone:"+66-2-555-0101",email:"care@example.com",website:"https://example.com",ref:"EX-0001",date:"2026-10-01",service:"Cremation service",details:"Sample service details.",notes:"Fictional sample record.",recipients:["Sarah Williams — Sister"]},
-    {title:"Sample repatriation receipt (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Repatriation Co.",companyAddr:"",country:"Thailand",contact:"Operations",phone:"+66-2-555-0102",email:"ops@example.com",website:"https://example.com",ref:"EX-0002",date:"2026-10-15",service:"Repatriation service",details:"Sample service details.",notes:"Fictional sample record.",recipients:["Michael Williams — Brother"]}
+    {title:"Sample cremation agreement (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Funeral Services",companyAddr:"",country:"Thailand",contact:"Service Coordinator",phone:"+66-2-555-0101",email:"care@example.com",website:"https://example.com",ref:"EX-0001",date:"2026-10-01",service:"Cremation service",details:"Sample service details.",notes:"Fictional sample record.",steward:true,recipients:[{name:"Sarah Williams",email:"sarah.w@example.com",notes:"Sister"}]},
+    {title:"Sample repatriation receipt (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Repatriation Co.",companyAddr:"",country:"Thailand",contact:"Operations",phone:"+66-2-555-0102",email:"ops@example.com",website:"https://example.com",ref:"EX-0002",date:"2026-10-15",service:"Repatriation service",details:"Sample service details.",notes:"Fictional sample record.",steward:true,recipients:[{name:"Michael Williams",email:"michael.w@example.com",notes:"Brother"}]}
   ];
   const extra = [];
   let editing = -1;
+  let draftRecipients = [];
+  let draftSteward = false;
+  let stewardDeleted = false;
   const thumbs = document.getElementById("thumbs");
   const dialog = document.getElementById("doc-dialog");
   const fileInput = document.getElementById("f-files");
   const fileList = document.getElementById("file-list");
   const recipList = document.getElementById("recip-list");
-  const extraRecipients = document.getElementById("extra-recipients");
   const stewardBox = document.getElementById("f-steward");
+  const stewardRow = document.getElementById("steward-row");
   const categorySel = document.getElementById("f-category");
   const categoryOtherWrap = document.getElementById("f-category-other-wrap");
   const categoryOther = document.getElementById("f-category-other");
@@ -248,42 +255,50 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       thumbs.appendChild(b);
     }
   }
-  function renderRecipients(selected){
+  function renderDraftRecipients(){
     recipList.replaceChildren();
-    baseRecipients.forEach(r=>{
-      const label=r.name+(r.detail?" — "+r.detail:"");
-      const lab=document.createElement("label");lab.className="check";
-      const cb=document.createElement("input");cb.type="checkbox";cb.className="recip-check";cb.value=label;
-      cb.checked=(selected||[]).includes(label);
-      const sp=document.createElement("span");sp.textContent=label;
-      lab.append(cb,sp);recipList.appendChild(lab);
+    draftRecipients.forEach((r,idx)=>{
+      const row=document.createElement("div");row.className="recip-row";
+      const s=document.createElement("strong");s.textContent=r.name||"Unnamed recipient";
+      const e=document.createElement("span");e.textContent=[r.email,r.notes].filter(Boolean).join(" · ");
+      const del=document.createElement("button");del.type="button";del.className="small-btn";del.textContent="Delete recipient";del.style.marginTop="8px";
+      del.addEventListener("click",()=>{draftRecipients.splice(idx,1);renderDraftRecipients();});
+      row.append(s,e,del);
+      recipList.appendChild(row);
     });
-    stewardBox.checked=(selected||[]).includes(STEWARD_LABEL);
+    stewardRow.style.display = stewardDeleted ? "none" : "";
+    stewardBox.checked = !!draftSteward;
   }
-  function addRecipientRow(name){
-    const row=document.createElement("div");row.className="recip-row";
-    const inp=document.createElement("input");inp.type="text";inp.placeholder="Recipient name";inp.className="extra-recip-name";inp.value=name||"";inp.setAttribute("aria-label","Additional recipient name");
-    const wrap=document.createElement("div");wrap.style.marginTop="8px";
-    const del=document.createElement("button");del.type="button";del.className="small-btn";del.textContent="Delete recipient";
-    del.addEventListener("click",()=>row.remove());
-    wrap.appendChild(del);row.append(inp,wrap);extraRecipients.appendChild(row);
-  }
-  document.getElementById("add-recipient").addEventListener("click",()=>addRecipientRow(""));
-  function collectRecipients(){
-    const list=Array.from(recipList.querySelectorAll(".recip-check:checked"),c=>c.value);
-    if(stewardBox.checked) list.push(STEWARD_LABEL);
-    extraRecipients.querySelectorAll(".extra-recip-name").forEach(n=>{const v=n.value.trim();if(v)list.push(v);});
-    return list;
-  }
+  document.getElementById("add-recipient").addEventListener("click",()=>{
+    const n=document.getElementById("f-new-name").value.trim();
+    const e=document.getElementById("f-new-email").value.trim();
+    const nt=document.getElementById("f-new-notes").value.trim();
+    if(!n && !e && !nt) return;
+    draftRecipients.push({name:n,email:e,notes:nt});
+    document.getElementById("f-new-name").value="";
+    document.getElementById("f-new-email").value="";
+    document.getElementById("f-new-notes").value="";
+    renderDraftRecipients();
+  });
+  document.getElementById("delete-steward").addEventListener("click",()=>{
+    draftSteward=false;
+    stewardDeleted=true;
+    renderDraftRecipients();
+  });
+  stewardBox.addEventListener("change",()=>{draftSteward=stewardBox.checked;});
   function openDoc(i){
     editing=i;const m=all()[i];
     document.getElementById("dialog-title").textContent=m.title||"Contract or Receipt";
     Object.keys(F).forEach(k=>F[k].value=m[k]||"");
     syncCategoryOther();
     fileInput.value="";fileList.textContent=m.files||"";
-    extraRecipients.replaceChildren();
-    renderRecipients(m.recipients||[]);
-    (m.recipients||[]).filter(r=>!baseRecipients.some(b=>(b.name+(b.detail?" — "+b.detail:""))===r) && r!==STEWARD_LABEL).forEach(c=>addRecipientRow(c));
+    draftRecipients=Array.isArray(m.recipients)?m.recipients.map(r=>({...r})): [];
+    draftSteward=!!m.steward;
+    stewardDeleted=false;
+    document.getElementById("f-new-name").value="";
+    document.getElementById("f-new-email").value="";
+    document.getElementById("f-new-notes").value="";
+    renderDraftRecipients();
     document.getElementById("delete-doc").hidden=false;
     dialog.showModal();
   }
@@ -294,7 +309,13 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     document.getElementById("f-category").value="Services arranged after death";
     syncCategoryOther();
     fileInput.value="";fileList.textContent="";
-    extraRecipients.replaceChildren();renderRecipients([]);
+    draftRecipients=[];
+    draftSteward=false;
+    stewardDeleted=false;
+    document.getElementById("f-new-name").value="";
+    document.getElementById("f-new-email").value="";
+    document.getElementById("f-new-notes").value="";
+    renderDraftRecipients();
     document.getElementById("delete-doc").hidden=true;
     dialog.showModal();
   }
@@ -303,7 +324,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   document.getElementById("close-dialog-top").addEventListener("click",()=>dialog.close());
   document.getElementById("save-doc").addEventListener("click",()=>{
     const m={};Object.keys(F).forEach(k=>m[k]=F[k].value.trim());
-    m.files=fileList.textContent||"";m.recipients=collectRecipients();
+    m.files=fileList.textContent||"";
+    m.steward = !stewardDeleted && stewardBox.checked;
+    m.stewardDeleted = stewardDeleted;
+    m.recipients=draftRecipients.map(r=>({...r}));
     if(editing<0)extra.push(m);
     else if(editing<samples.length)samples[editing]=m;
     else extra[editing-samples.length]=m;
