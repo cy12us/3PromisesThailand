@@ -1,4 +1,4 @@
-<!-- personal-information.html -->
+\- <!-- personal-information.html -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -159,9 +159,9 @@ dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 <label class="fld" for="sc-name">Name</label><input type="text" id="sc-name">
 <label class="fld" for="sc-rel">Relationship</label><input type="text" id="sc-rel">
 <label class="fld" for="sc-email">Email</label><input type="email" id="sc-email">
+<label class="fld" for="sc-phone">Phone</label><input type="text" id="sc-phone">
 <label class="fld" for="sc-line">Line ID</label><input type="text" id="sc-line">
 <label class="fld" for="sc-wa">WhatsApp</label><input type="text" id="sc-wa">
-<label class="fld" for="sc-phone">Phone</label><input type="text" id="sc-phone">
 <label class="fld" for="sc-note">Note</label><textarea id="sc-note"></textarea>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="sc-save">Save</button>
@@ -288,22 +288,22 @@ document.getElementById('sc-title').textContent="Contact - "+m.name;
 document.getElementById('sc-name').value=m.name||"";
 document.getElementById('sc-rel').value=m.rel||"";
 document.getElementById('sc-email').value=m.email||"";
+document.getElementById('sc-phone').value=m.phone||"";
 document.getElementById('sc-line').value=m.line||"";
 document.getElementById('sc-wa').value=m.wa||"";
-document.getElementById('sc-phone').value=m.phone||"";
 document.getElementById('sc-note').value=m.note||"";
 scDlg.showModal();
 }
 document.getElementById('sc-new').onclick=()=>{
 scEditing=-1;
 document.getElementById('sc-title').textContent="New secondary contact";
-['sc-name','sc-rel','sc-email','sc-line','sc-wa','sc-phone','sc-note'].forEach(id=>document.getElementById(id).value="");
+['sc-name','sc-rel','sc-email','sc-phone','sc-line','sc-wa','sc-note'].forEach(id=>document.getElementById(id).value="");
 scDlg.showModal();
 };
 document.getElementById('sc-close').onclick=()=>scDlg.close();
 document.getElementById('sc-close-top').onclick=()=>scDlg.close();
 document.getElementById('sc-save').onclick=()=>{
-const m={name:document.getElementById('sc-name').value,rel:document.getElementById('sc-rel').value,email:document.getElementById('sc-email').value,line:document.getElementById('sc-line').value,wa:document.getElementById('sc-wa').value,phone:document.getElementById('sc-phone').value,note:document.getElementById('sc-note').value};
+const m={name:document.getElementById('sc-name').value,rel:document.getElementById('sc-rel').value,email:document.getElementById('sc-email').value,phone:document.getElementById('sc-phone').value,line:document.getElementById('sc-line').value,wa:document.getElementById('sc-wa').value,note:document.getElementById('sc-note').value};
 if(scEditing<0){scExtra.push(m);}else if(scEditing<2){scSamples[scEditing]=m;}else{scExtra[scEditing-2]=m;}
 scRender();scDlg.close();
 };
