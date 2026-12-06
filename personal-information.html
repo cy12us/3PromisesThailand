@@ -21,6 +21,10 @@ header.app { background:transparent; }
 .brand-home{display:inline-flex;align-items:center;text-decoration:none}
 .page-logo{display:block;width:clamp(228px,30vw,355px);height:auto}
 .dashboard-return{display:inline-flex;gap:10px;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #c8d7cd;border-radius:999px;padding:13px 23px;min-height:46px;color:#264a3e;text-decoration:none;font-size:14px;font-weight:600;background:#fff}
+.crumb{font-size:12px;color:#7b8e89;margin:26px 0 4px}
+.wrap > h1{letter-spacing:-.056em;font-weight:200;font-size:clamp(35px,4.1vw,51px);line-height:1.16;margin:0 0 14px;color:#173f38}
+.page-intro{font-size:15px;color:#557068;max-width:760px;margin:0 0 12px;line-height:1.6}
+.page-intro + .page-intro{font-size:14px;margin:0 0 22px;line-height:1.65}
 .ec-row{display:flex;gap:18px;align-items:flex-start}
 .ec-label{flex:0 0 190px;min-width:0}
 .ec-label h3{margin:0 0 8px}
@@ -32,36 +36,61 @@ header.app { background:transparent; }
 #ec-thumbs .thumb strong,#sc-thumbs .thumb strong{display:block;color:#223E35;font-size:11px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ec-thumbs .thumb span,#sc-thumbs .thumb span{font-size:10px;line-height:1.3;color:#717B75}
 @media(max-width:700px){.ec-row{flex-direction:column}.ec-label{flex:none}#ec-thumbs,#sc-thumbs{grid-template-columns:repeat(4,minmax(0,1fr))}}
-dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 40px);max-height:calc(100dvh - 32px);overflow:auto}
-dialog::backdrop{background:rgba(25,48,39,.35)}
-dialog .dlg-body{padding:24px}
-dialog .dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:680px;width:calc(100% - 40px)}
+dialog .dlg-body{padding:24px;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto}
+dialog .dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
 dialog .dlg-head h3{margin:0}
 dialog .dlg-close{border:1px solid #E1E4DE;background:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px 12px;border-radius:999px;color:#223E35;flex-shrink:0}
-dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
+dialog .dlg-close:focus-visible{outline:3px solid #395950;outline-offset:2px}
+dialog .fld{display:block;margin:14px 0 6px;font-size:13px;font-weight:600;color:#223E35;padding-top:0}
 dialog .fld:first-of-type{margin-top:8px}
-dialog input[type=text],dialog input[type=email],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff;font-family:inherit}
+dialog input[type=text],dialog input[type=email],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff;font-family:inherit;box-sizing:border-box}
 dialog textarea{min-height:80px}
 dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
-dialog .row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-dialog .row2{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px}
-dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-.check{display:flex;gap:8px;align-items:center;font-weight:400;font-size:14px;margin:8px 0}
+dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .row > div:nth-child(3){grid-column:1 / -1}
+dialog .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .row3{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .row3 > div:first-child{grid-column:1 / -1}
+dialog .row4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .row5{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+dialog .row5 > div:nth-child(3){grid-column:1 / -1}
+@media(max-width:520px){dialog .row,dialog .row2,dialog .row3,dialog .row4,dialog .row5{grid-template-columns:1fr}dialog .row > div:nth-child(3),dialog .row3 > div:first-child,dialog .row5 > div:nth-child(3){grid-column:auto}}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin:10px 0}
+.check input{width:auto;accent-color:#264a3e;margin-top:3px;flex-shrink:0}
+.check span{display:block;line-height:1.45}
+.check span small{display:block;color:#717B75;font-size:12px;margin-top:2px}
 .addr-note{font-size:12px;color:#717B75;margin:6px 0 0}
-.form-intro{font-size:13px;color:#526c60;line-height:1.6;margin:0 0 10px}
+.yi-notice{font-size:14px;color:#223E35;line-height:1.5;margin:8px 0 0}
+.auth-title{font-size:14px;font-weight:700;color:#223E35;margin:20px 0 6px}
+.auth-sub{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 4px}
+.auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
+.ec-privacy{font-size:13px;color:#223E35;line-height:1.5;margin:8px 0 0}
+.ec-auth-title{font-size:14px;font-weight:700;color:#223E35;margin:20px 0 6px}
+.ec-auth-intro,.ec-auth-note{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 8px}
+.ec-auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
+.ec-auth-options{margin-top:8px}
+.sc-privacy{font-size:13px;color:#223E35;line-height:1.5;margin:8px 0 0}
+.sc-auth-title{font-size:14px;font-weight:700;color:#223E35;margin:20px 0 6px}
+.sc-auth-intro,.sc-auth-note{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 8px}
+.sc-auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
+.sc-auth-options{margin-top:8px}
+#yi-summary{font-size:14px;color:#223E35;margin:10px 0 0;line-height:1.5}
+#yi-summary.empty{color:#717B75}
 </style>
 </head>
 <body>
 <main class="page"><div class="wrap">
 <header class="app">
 <div class="page-topbar">
-<a class="brand-home" href="/"><img class="page-logo" alt="3PromisesThailand" src="../logo-v26-dark.svg"></a>
+<a class="brand-home" href="/"><img class="page-logo" alt="3PromisesUS" src="../logo-v26-dark.svg"></a>
 <a class="dashboard-return" href="dashboard.html">← Back to Dashboard</a>
 </div>
 </header>
 <p class="crumb">Customer Dashboard / Personal Information</p>
 <h1>Personal Information</h1>
-
+<p class="page-intro">Manage your personal information, emergency contacts and secondary contacts in one place. Keeping this information up to date helps 3 Promises Thailand communicate with the people looking out for you when assistance or notification is needed.</p>
+<p class="page-intro">You can add, update or remove optional information and manage your sharing preferences at any time.</p>
 <div class="panel">
 <div class="ec-row">
 <div class="ec-label">
@@ -69,10 +98,9 @@ dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 <p class="panel-desc">Your profile details. Click to view / edit. Demo only.</p>
 <button type="button" class="btn-save" id="yi-new">+ Edit Info</button>
 </div>
-<div class="ec-spacer"></div>
+<div class="ec-spacer"><p id="yi-summary" class="empty">No personal information saved yet.</p></div>
 </div>
 </div>
-
 <div class="panel">
 <div class="ec-row">
 <div class="ec-label">
@@ -83,23 +111,24 @@ dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 <div class="thumb-grid" id="ec-thumbs"></div>
 </div>
 </div>
-
 <div class="panel">
 <div class="ec-row">
 <div class="ec-label">
 <h3>Secondary Contacts</h3>
-<p class="panel-desc">Keep a record of friends, neighbors, colleagues and other trusted individuals who may be able to provide information or assist with communication if we are unable to contact you directly.</p>
+<p class="panel-desc">Additional contacts. Click to view / edit. Demo only.</p>
 <button type="button" class="btn-save" id="sc-new">+ New Contact</button>
 </div>
 <div class="thumb-grid" id="sc-thumbs"></div>
 </div>
 </div>
-
 </div></main>
-
 <dialog id="yi-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3>Your Information</h3><button type="button" class="dlg-close" id="yi-close-top" aria-label="Close">×</button></div>
+<p class="yi-notice"><strong>Your Information. Your Choice.</strong></p>
+<p class="yi-notice">We respect your privacy and freedom of choice.</p>
+<p class="yi-notice">Apart from the identity and account information required to enroll and maintain your membership, you decide what information to provide, withhold or remove at any time.</p>
+<p class="yi-notice">If a field does not apply to you, or you prefer not to provide certain information, simply leave it blank. You can add, update or remove optional information at any time.</p>
 <div class="row">
 <div><label class="fld" for="yi-first">Legal first name</label><input type="text" id="yi-first"></div>
 <div><label class="fld" for="yi-middle">Legal middle name if any</label><input type="text" id="yi-middle"></div>
@@ -111,36 +140,58 @@ dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 <div><label class="fld" for="yi-nat">Nationality</label><input type="text" id="yi-nat"></div>
 <div><label class="fld" for="yi-pass">Passport number</label><input type="text" id="yi-pass"></div>
 </div>
+<div class="row4">
+<div><label class="fld" for="yi-dl-state">Driver license state</label><input type="text" id="yi-dl-state"></div>
+<div><label class="fld" for="yi-dl-country">Driver license country</label><input type="text" id="yi-dl-country"></div>
+<div><label class="fld" for="yi-dl-type">Driver license type</label><input type="text" id="yi-dl-type"></div>
+<div><label class="fld" for="yi-dl-number">Driver license number</label><input type="text" id="yi-dl-number"></div>
+</div>
+<div class="row5">
+<div><label class="fld" for="yi-email">Email address</label><input type="email" id="yi-email"></div>
+<div><label class="fld" for="yi-phone">Phone number</label><input type="text" id="yi-phone"></div>
+<div><label class="fld" for="yi-line">Line ID</label><input type="text" id="yi-line"></div>
+</div>
+<label class="fld" for="yi-cur">Current address in Thailand</label><textarea id="yi-cur" rows="2"></textarea>
 <div class="row3">
 <div><label class="fld" for="yi-province">Province</label><select id="yi-province"><option value="">Select province</option></select></div>
 <div><label class="fld" for="yi-district">District</label><select id="yi-district" disabled><option value="">Select province first</option></select></div>
 <div><label class="fld" for="yi-subdistrict">Sub-District</label><select id="yi-subdistrict" disabled><option value="">Select district first</option></select></div>
 </div>
 <p class="addr-note">Official Thai provinces listed. Districts and sub-districts load after you choose — full DOPA list requires the district dataset to be added.</p>
-<label class="fld" for="yi-cur">Current address in Thailand</label><textarea id="yi-cur" rows="2"></textarea>
-<label class="fld" for="yi-prev">Previous address in Thailand (add dates if known)</label><textarea id="yi-prev" rows="2"></textarea>
 <label class="fld" for="yi-home">Home address in home country</label><textarea id="yi-home" rows="2"></textarea>
-<label class="fld">Share personal info if requested (check all that apply)</label>
-<label class="check"><input type="checkbox" id="yi-s1"> Embassy</label>
-<label class="check"><input type="checkbox" id="yi-s2"> Local authorities</label>
-<label class="check"><input type="checkbox" id="yi-s3"> Emergency contacts</label>
+<p class="auth-title">Authorization to Share Personal Information</p>
+<p class="auth-sub">We recommend authorizing 3 Promises Thailand to share relevant personal information with the following parties when appropriate.</p>
+<p class="auth-sub">Select all that apply. You may update or withdraw your authorization at any time.</p>
+<label class="check"><input type="checkbox" id="yi-s1"><span>My embassy or consulate<small>When assistance or notification is appropriate.</small></span></label>
+<label class="check"><input type="checkbox" id="yi-s2"><span>My designated emergency contacts<small>When an incident affecting me occurs.</small></span></label>
+<label class="check"><input type="checkbox" id="yi-s3"><span>Local authorities<small>In response to legitimate, verified requests.</small></span></label>
+<p class="auth-note">Withholding authorization may limit their ability to assist you.</p>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="yi-save">Save</button>
 <button type="button" class="btn-add" id="yi-close">Close</button>
 </div></div>
 </div>
 </dialog>
-
 <dialog id="ec-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3 id="ec-title">Emergency contact</h3><button type="button" class="dlg-close" id="ec-close-top" aria-label="Close">×</button></div>
+<p class="ec-privacy">We respect your privacy and freedom of choice.</p>
+<p class="ec-privacy">If a field does not apply to your emergency contact, you do not know the information, or you prefer not to provide it, simply leave it blank.</p>
+<p class="ec-privacy">We encourage you to provide at least one reliable means of contacting each person you designate.</p>
+<p class="ec-privacy">You may add, update or remove this information at any time.</p>
 <label class="fld" for="ec-name">Name</label><input type="text" id="ec-name">
 <label class="fld" for="ec-rel">Relationship</label><input type="text" id="ec-rel">
 <label class="fld" for="ec-email">Email</label><input type="email" id="ec-email">
 <label class="fld" for="ec-phone">Phone</label><input type="text" id="ec-phone">
 <label class="fld" for="ec-line">Line ID</label><input type="text" id="ec-line">
-<label class="fld" for="ec-wa">WhatsApp</label><input type="text" id="ec-wa">
+<label class="fld" for="ec-whatsapp">WhatsApp</label><input type="text" id="ec-whatsapp">
 <label class="fld" for="ec-note">Note</label><textarea id="ec-note"></textarea>
+<p class="ec-auth-title">Authorization to Share This Contact's Information</p>
+<p class="ec-auth-intro">Select the parties with whom you authorize 3 Promises Thailand to share this person's contact information when appropriate.</p>
+<label class="check"><input type="checkbox" id="ec-share-embassy"><span>My embassy or consulate</span></label>
+<label class="check"><input type="checkbox" id="ec-share-authorities"><span>Local authorities</span></label>
+<div id="ec-share-contacts" class="ec-auth-options"></div>
+<p class="ec-auth-note">Your authorization helps the people looking out for you communicate with one another when it matters most. You may update or withdraw your authorization at any time.</p>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="ec-save">Save</button>
 <button type="button" class="btn-add" id="ec-delete">Delete</button>
@@ -148,21 +199,24 @@ dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 </div></div>
 </div>
 </dialog>
-
 <dialog id="sc-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3 id="sc-title">Secondary contact</h3><button type="button" class="dlg-close" id="sc-close-top" aria-label="Close">×</button></div>
-<p class="form-intro">Secondary contacts may include local friends, neighbors, colleagues, building managers or other trusted individuals who are familiar with your daily life and may be able to provide information about your well-being.</p>
-<p class="form-intro">We respect your privacy and freedom of choice. If a field does not apply, you do not know the information, or you prefer not to provide it, simply leave it blank.</p>
-<p class="form-intro">We encourage you to provide at least one reliable means of contacting each person you designate.</p>
-<p class="form-intro">You may add, update or remove this information at any time.</p>
+<p class="sc-privacy">We respect your privacy and freedom of choice.</p>
+<p class="sc-privacy">If a field does not apply to your secondary contact, you do not know the information, or you prefer not to provide it, simply leave it blank.</p>
+<p class="sc-privacy">We encourage you to provide at least one reliable means of contacting each person you designate.</p>
+<p class="sc-privacy">You may add, update or remove this information at any time.</p>
 <label class="fld" for="sc-name">Name</label><input type="text" id="sc-name">
 <label class="fld" for="sc-rel">Relationship</label><input type="text" id="sc-rel">
-<label class="fld" for="sc-email">Email</label><input type="email" id="sc-email">
 <label class="fld" for="sc-phone">Phone</label><input type="text" id="sc-phone">
-<label class="fld" for="sc-line">Line ID</label><input type="text" id="sc-line">
-<label class="fld" for="sc-wa">WhatsApp</label><input type="text" id="sc-wa">
+<label class="fld" for="sc-email">Email</label><input type="email" id="sc-email">
 <label class="fld" for="sc-note">Note</label><textarea id="sc-note"></textarea>
+<p class="sc-auth-title">Authorization to Share This Contact's Information</p>
+<p class="sc-auth-intro">Select the parties with whom you authorize 3 Promises Thailand to share this person's contact information when appropriate.</p>
+<label class="check"><input type="checkbox" id="sc-share-embassy"><span>My embassy or consulate</span></label>
+<label class="check"><input type="checkbox" id="sc-share-authorities"><span>Local authorities</span></label>
+<div id="sc-share-contacts" class="sc-auth-options"></div>
+<p class="sc-auth-note">Your authorization helps the people looking out for you communicate with one another when it matters most. You may update or withdraw your authorization at any time.</p>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="sc-save">Save</button>
 <button type="button" class="btn-add" id="sc-delete">Delete</button>
@@ -170,13 +224,13 @@ dialog .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
 </div></div>
 </div>
 </dialog>
-
 <script>
-let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",province:"",district:"",subdistrict:"",cur:"",prev:"",home:""};
+let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",dl_state:"",dl_country:"",dl_type:"",dl_number:"",email:"",phone:"",line:"",province:"",district:"",subdistrict:"",cur:"",home:"",s1:false,s2:false,s3:false};
 const yiDlg=document.getElementById('yi-dialog');
 const yiProvince=document.getElementById('yi-province');
 const yiDistrict=document.getElementById('yi-district');
 const yiSub=document.getElementById('yi-subdistrict');
+const yiSummary=document.getElementById('yi-summary');
 const TH_PROVINCES=["Amnat Charoen","Ang Thong","Ayutthaya","Bangkok","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Phang Nga","Phatthalung","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surat Thani","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"];
 function fillProvinces(){
   yiProvince.innerHTML='<option value="">Select province</option>';
@@ -198,8 +252,36 @@ yiDistrict.addEventListener('change',()=>{
   if(!yiDistrict.value||yiDistrict.value===""){yiSub.disabled=true;return;}
   yiSub.disabled=false;
 });
+function yiRender(){
+  const name=[yiData.first,yiData.middle,yiData.last].filter(Boolean).join(" ");
+  if(!name && !yiData.cur && !yiData.province && !yiData.email && !yiData.phone){
+    yiSummary.className="empty";
+    yiSummary.textContent="No personal information saved yet.";
+    return;
+  }
+  yiSummary.classList.remove("empty");
+  const parts=[];
+  if(name) parts.push("<strong>"+name+"</strong>"+(yiData.nick ? " ("+yiData.nick+")" : ""));
+  if(yiData.dob) parts.push("DOB: "+yiData.dob);
+  if(yiData.nat) parts.push(yiData.nat);
+  if(yiData.email) parts.push(yiData.email);
+  if(yiData.phone) parts.push(yiData.phone);
+  if(yiData.province) parts.push(yiData.province);
+  if(yiData.cur) parts.push(yiData.cur);
+  yiSummary.innerHTML=parts.join("<br>");
+}
 function yiOpen(){
-['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>document.getElementById('yi-'+k).value=yiData[k]||"");
+['first','middle','nick','last','dob','nat','pass','cur','home'].forEach(k=>document.getElementById('yi-'+k).value=yiData[k]||"");
+document.getElementById('yi-dl-state').value=yiData.dl_state||"";
+document.getElementById('yi-dl-country').value=yiData.dl_country||"";
+document.getElementById('yi-dl-type').value=yiData.dl_type||"";
+document.getElementById('yi-dl-number').value=yiData.dl_number||"";
+document.getElementById('yi-email').value=yiData.email||"";
+document.getElementById('yi-phone').value=yiData.phone||"";
+document.getElementById('yi-line').value=yiData.line||"";
+document.getElementById('yi-s1').checked=!!yiData.s1;
+document.getElementById('yi-s2').checked=!!yiData.s2;
+document.getElementById('yi-s3').checked=!!yiData.s3;
 yiProvince.value=yiData.province||"";
 if(yiProvince.value){yiDistrict.disabled=false;}
 yiDistrict.value=yiData.district||"";
@@ -210,19 +292,62 @@ document.getElementById('yi-new').onclick=yiOpen;
 document.getElementById('yi-close').onclick=()=>yiDlg.close();
 document.getElementById('yi-close-top').onclick=()=>yiDlg.close();
 document.getElementById('yi-save').onclick=()=>{
-['first','middle','nick','last','dob','nat','pass','cur','prev','home'].forEach(k=>yiData[k]=document.getElementById('yi-'+k).value);
+['first','middle','nick','last','dob','nat','pass','cur','home'].forEach(k=>yiData[k]=document.getElementById('yi-'+k).value);
+yiData.dl_state=document.getElementById('yi-dl-state').value;
+yiData.dl_country=document.getElementById('yi-dl-country').value;
+yiData.dl_type=document.getElementById('yi-dl-type').value;
+yiData.dl_number=document.getElementById('yi-dl-number').value;
+yiData.email=document.getElementById('yi-email').value;
+yiData.phone=document.getElementById('yi-phone').value;
+yiData.line=document.getElementById('yi-line').value;
 yiData.province=yiProvince.value;yiData.district=yiDistrict.value;yiData.subdistrict=yiSub.value;
+yiData.s1=document.getElementById('yi-s1').checked;
+yiData.s2=document.getElementById('yi-s2').checked;
+yiData.s3=document.getElementById('yi-s3').checked;
+yiRender();
 yiDlg.close();
 };
+yiRender();
 const ecSamples = [
-{name:"Sarah Williams",rel:"Sister",email:"sarah.w@example.com",phone:"+1-415-555-0142",line:"",wa:"",note:"Notify first. Has house key and family contacts."},
-{name:"Michael Williams",rel:"Brother",email:"michael.w@example.com",phone:"+1-415-555-0198",line:"",wa:"",note:"Notify second if Sarah unavailable."}
+{id:"ec-sample-sarah",name:"Sarah Williams",rel:"Sister",email:"sarah.w@example.com",phone:"+1-415-555-0142",line:"",whatsapp:"",note:"Notify first. Has house key and family contacts.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
+{id:"ec-sample-michael",name:"Michael Williams",rel:"Brother",email:"michael.w@example.com",phone:"+1-415-555-0198",line:"",whatsapp:"",note:"Notify second if Sarah unavailable.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
 ];
 let ecExtra = [];
 let ecEditing = -1;
+let ecIdCounter = 0;
 const ecThumbs = document.getElementById('ec-thumbs');
 const ecDlg = document.getElementById('ec-dialog');
+const ecShareContacts = document.getElementById('ec-share-contacts');
 function ecAll(){ return [...ecSamples, ...ecExtra]; }
+function ecAuthorization(contact){
+  if(!contact.authorization){
+    contact.authorization={embassy:false,localAuthorities:false,contacts:[]};
+  }
+  if(!Array.isArray(contact.authorization.contacts)){
+    contact.authorization.contacts=[];
+  }
+  return contact.authorization;
+}
+function ecRenderAuthorization(contact){
+  const authorization=contact ? ecAuthorization(contact) : {embassy:false,localAuthorities:false,contacts:[]};
+  document.getElementById('ec-share-embassy').checked=!!authorization.embassy;
+  document.getElementById('ec-share-authorities').checked=!!authorization.localAuthorities;
+  ecShareContacts.replaceChildren();
+  ecAll().forEach(other=>{
+    if(contact && other.id===contact.id)return;
+    const label=document.createElement('label');
+    label.className='check';
+    const input=document.createElement('input');
+    input.type='checkbox';
+    input.className='ec-share-contact';
+    input.value=other.id;
+    input.checked=authorization.contacts.includes(other.id);
+    const text=document.createElement('span');
+    text.textContent=other.name+(other.rel ? " — "+other.rel : "");
+    label.append(input,text);
+    ecShareContacts.appendChild(label);
+  });
+}
 function ecRender(){
 ecThumbs.innerHTML="";
 const list = ecAll();
@@ -241,37 +366,99 @@ document.getElementById('ec-rel').value=m.rel||"";
 document.getElementById('ec-email').value=m.email||"";
 document.getElementById('ec-phone').value=m.phone||"";
 document.getElementById('ec-line').value=m.line||"";
-document.getElementById('ec-wa').value=m.wa||"";
+document.getElementById('ec-whatsapp').value=m.whatsapp||"";
 document.getElementById('ec-note').value=m.note||"";
+ecRenderAuthorization(m);
 ecDlg.showModal();
 }
 document.getElementById('ec-new').onclick=()=>{
 ecEditing=-1;
 document.getElementById('ec-title').textContent="New emergency contact";
-['ec-name','ec-rel','ec-email','ec-phone','ec-line','ec-wa','ec-note'].forEach(id=>document.getElementById(id).value="");
+['ec-name','ec-rel','ec-email','ec-phone','ec-line','ec-whatsapp','ec-note'].forEach(id=>document.getElementById(id).value="");
+ecRenderAuthorization(null);
 ecDlg.showModal();
 };
 document.getElementById('ec-close').onclick=()=>ecDlg.close();
 document.getElementById('ec-close-top').onclick=()=>ecDlg.close();
 document.getElementById('ec-save').onclick=()=>{
-const m={name:document.getElementById('ec-name').value,rel:document.getElementById('ec-rel').value,email:document.getElementById('ec-email').value,phone:document.getElementById('ec-phone').value,line:document.getElementById('ec-line').value,wa:document.getElementById('ec-wa').value,note:document.getElementById('ec-note').value};
-if(ecEditing<0){ecExtra.push(m);}else if(ecEditing<2){ecSamples[ecEditing]=m;}else{ecExtra[ecEditing-2]=m;}
+const existing=ecEditing<0 ? null : ecAll()[ecEditing];
+const authorization={
+  embassy:document.getElementById('ec-share-embassy').checked,
+  localAuthorities:document.getElementById('ec-share-authorities').checked,
+  contacts:Array.from(ecShareContacts.querySelectorAll('.ec-share-contact:checked'),input=>input.value)
+};
+const m={
+id:existing ? existing.id : "ec-contact-"+(++ecIdCounter),
+name:document.getElementById('ec-name').value,
+rel:document.getElementById('ec-rel').value,
+email:document.getElementById('ec-email').value,
+phone:document.getElementById('ec-phone').value,
+line:document.getElementById('ec-line').value,
+whatsapp:document.getElementById('ec-whatsapp').value,
+note:document.getElementById('ec-note').value,
+authorization
+};
+if(ecEditing<0){ecExtra.push(m);}else if(ecEditing<ecSamples.length){ecSamples[ecEditing]=m;}else{ecExtra[ecEditing-ecSamples.length]=m;}
 ecRender();ecDlg.close();
 };
 document.getElementById('ec-delete').onclick=()=>{
-if(ecEditing>=2){ecExtra.splice(ecEditing-2,1);}else if(ecEditing>=0){ecSamples.splice(ecEditing,1);}
-ecRender();ecDlg.close();
+if(ecEditing>=0){
+const removed=ecAll()[ecEditing];
+if(ecEditing<ecSamples.length){ecSamples.splice(ecEditing,1);}else{ecExtra.splice(ecEditing-ecSamples.length,1);}
+if(removed){
+  ecAll().forEach(contact=>{
+    const authorization=ecAuthorization(contact);
+    authorization.contacts=authorization.contacts.filter(id=>id!==removed.id);
+  });
+  scAll().forEach(contact=>{
+    const sa=scAuthorization(contact);
+    sa.contacts=sa.contacts.filter(id=>id!==removed.id);
+  });
+}
+}
+ecRender();scRender();ecDlg.close();
 };
 ecRender();
 const scSamples = [
-{name:"David Lee",rel:"Friend",email:"david.l@example.com",phone:"+1-212-555-0165",line:"",wa:"",note:"Secondary contact."},
-{name:"Anna Park",rel:"Neighbor",email:"anna.p@example.com",phone:"+1-212-555-0188",line:"",wa:"",note:"Secondary contact."}
+{id:"sc-sample-david",name:"David Lee",rel:"Friend",phone:"+1-212-555-0165",email:"david.l@example.com",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
+{id:"sc-sample-anna",name:"Anna Park",rel:"Neighbor",phone:"+1-212-555-0188",email:"anna.p@example.com",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
 ];
 let scExtra = [];
 let scEditing = -1;
+let scIdCounter = 0;
 const scThumbs = document.getElementById('sc-thumbs');
 const scDlg = document.getElementById('sc-dialog');
+const scShareContacts = document.getElementById('sc-share-contacts');
 function scAll(){ return [...scSamples, ...scExtra]; }
+function scAuthorization(contact){
+  if(!contact.authorization){
+    contact.authorization={embassy:false,localAuthorities:false,contacts:[]};
+  }
+  if(!Array.isArray(contact.authorization.contacts)){
+    contact.authorization.contacts=[];
+  }
+  return contact.authorization;
+}
+function scRenderAuthorization(){
+  const contact=scEditing<0 ? null : scAll()[scEditing];
+  const authorization=contact ? scAuthorization(contact) : {embassy:false,localAuthorities:false,contacts:[]};
+  document.getElementById('sc-share-embassy').checked=!!authorization.embassy;
+  document.getElementById('sc-share-authorities').checked=!!authorization.localAuthorities;
+  scShareContacts.replaceChildren();
+  ecAll().forEach(other=>{
+    const label=document.createElement('label');
+    label.className='check';
+    const input=document.createElement('input');
+    input.type='checkbox';
+    input.className='sc-share-contact';
+    input.value=other.id;
+    input.checked=authorization.contacts.includes(other.id);
+    const text=document.createElement('span');
+    text.textContent=other.name+(other.rel ? " — "+other.rel : "");
+    label.append(input,text);
+    scShareContacts.appendChild(label);
+  });
+}
 function scRender(){
 scThumbs.innerHTML="";
 const list = scAll();
@@ -287,28 +474,44 @@ scEditing=i;const m=scAll()[i];
 document.getElementById('sc-title').textContent="Contact - "+m.name;
 document.getElementById('sc-name').value=m.name||"";
 document.getElementById('sc-rel').value=m.rel||"";
-document.getElementById('sc-email').value=m.email||"";
 document.getElementById('sc-phone').value=m.phone||"";
-document.getElementById('sc-line').value=m.line||"";
-document.getElementById('sc-wa').value=m.wa||"";
+document.getElementById('sc-email').value=m.email||"";
 document.getElementById('sc-note').value=m.note||"";
+scRenderAuthorization();
 scDlg.showModal();
 }
 document.getElementById('sc-new').onclick=()=>{
 scEditing=-1;
 document.getElementById('sc-title').textContent="New secondary contact";
-['sc-name','sc-rel','sc-email','sc-phone','sc-line','sc-wa','sc-note'].forEach(id=>document.getElementById(id).value="");
+['sc-name','sc-rel','sc-phone','sc-email','sc-note'].forEach(id=>document.getElementById(id).value="");
+scRenderAuthorization();
 scDlg.showModal();
 };
 document.getElementById('sc-close').onclick=()=>scDlg.close();
 document.getElementById('sc-close-top').onclick=()=>scDlg.close();
 document.getElementById('sc-save').onclick=()=>{
-const m={name:document.getElementById('sc-name').value,rel:document.getElementById('sc-rel').value,email:document.getElementById('sc-email').value,phone:document.getElementById('sc-phone').value,line:document.getElementById('sc-line').value,wa:document.getElementById('sc-wa').value,note:document.getElementById('sc-note').value};
-if(scEditing<0){scExtra.push(m);}else if(scEditing<2){scSamples[scEditing]=m;}else{scExtra[scEditing-2]=m;}
+const existing=scEditing<0 ? null : scAll()[scEditing];
+const authorization={
+  embassy:document.getElementById('sc-share-embassy').checked,
+  localAuthorities:document.getElementById('sc-share-authorities').checked,
+  contacts:Array.from(scShareContacts.querySelectorAll('.sc-share-contact:checked'),input=>input.value)
+};
+const m={
+id:existing ? existing.id : "sc-contact-"+(++scIdCounter),
+name:document.getElementById('sc-name').value,
+rel:document.getElementById('sc-rel').value,
+phone:document.getElementById('sc-phone').value,
+email:document.getElementById('sc-email').value,
+note:document.getElementById('sc-note').value,
+authorization
+};
+if(scEditing<0){scExtra.push(m);}else if(scEditing<scSamples.length){scSamples[scEditing]=m;}else{scExtra[scEditing-scSamples.length]=m;}
 scRender();scDlg.close();
 };
 document.getElementById('sc-delete').onclick=()=>{
-if(scEditing>=2){scExtra.splice(scEditing-2,1);}else if(scEditing>=0){scSamples.splice(scEditing,1);}
+if(scEditing<0){}
+else if(scEditing<scSamples.length){scSamples.splice(scEditing,1);}
+else{scExtra.splice(scEditing-scSamples.length,1);}
 scRender();scDlg.close();
 };
 scRender();
