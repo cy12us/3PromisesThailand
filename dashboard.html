@@ -5,17 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Customer Dashboard — 3PromisesThailand</title>
-<link rel="icon" type="image/svg+xml" href="/3PromisesThailand_Icon.svg?v=2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
 <style>
 :root{
   --bg:#F4F3F0; --ink:#223733; --forest:#223E35; --secondary:#717B75;
   --sage:#395950; --copper:#A06F40; --border:#E1E4DE; --white:#FFF;
   --ivory:#F7F3EA; --card-personal:#E0E8E1; --card-account:#344D46;
-  --card-special:#EFE2CF; --card-landlord:#D7DDD7;
-  --card-belongings:#E6DAEF; --card-contracts:#D9E8F0; --card-financial:#F2ECF7;
+  --card-contracts:#D9E8F0; --card-landlord:#D7DDD7; --card-financial:#F2ECF7;
   --radius:20px; --pad:28px; --gap:18px;
   --shadow:0 1px 2px rgba(34,55,51,.05),0 4px 14px rgba(34,55,51,.06);
   --shadow-hover:0 2px 4px rgba(34,55,51,.07),0 8px 20px rgba(34,55,51,.09);
@@ -51,17 +47,15 @@ nav.app-nav a.back-home{display:inline-flex;align-items:center;gap:9px;border:1p
 .card .body{margin-top:auto;padding-top:40px}
 .card h2{margin:0 0 8px;font-weight:500;line-height:1.25}
 .card p{margin:0;line-height:1.5}
-.c-personal h2{font-size:24px}.c-special h2{font-size:23px}.c-financial h2{font-size:21px}
-.c-account h2,.c-contracts h2,.c-landlord h2,.c-belongings h2{font-size:19px}
-.c-personal p,.c-special p,.c-financial p{font-size:14px}
-.c-account p,.c-contracts p,.c-landlord p,.c-belongings p{font-size:13px}
+.c-personal h2{font-size:24px}.c-financial h2{font-size:21px}
+.c-account h2,.c-contracts h2,.c-landlord h2{font-size:19px}
+.c-personal p,.c-financial p{font-size:14px}
+.c-account p,.c-contracts p,.c-landlord p{font-size:13px}
 .card .arrow{position:absolute;right:22px;bottom:22px;font-size:18px;line-height:1}
 .span2{grid-column:span 2}
 .c-personal{background:var(--card-personal)}.c-personal p{color:#587064}.c-personal .icon{color:var(--sage)}
-.c-belongings{background:var(--card-belongings)}.c-belongings p{color:#60726B}.c-belongings .icon{color:var(--sage)}
 .c-contracts{background:var(--card-contracts)}.c-contracts .icon{color:var(--copper)}
 .c-account{background:var(--card-account);color:var(--ivory);border-color:transparent}.c-account h2{color:var(--ivory)}.c-account p{color:#D5DED5}.c-account .icon{color:var(--ivory)}
-.c-special{background:var(--card-special)}.c-special h2{color:#493B2D}.c-special p{color:#75614D}.c-special .icon{color:var(--copper)}
 .c-landlord{background:var(--card-landlord)}.c-landlord p{color:#60726B}.c-landlord .icon{color:var(--sage)}
 .c-financial{background:var(--card-financial)}.c-financial .icon{color:var(--sage)}
 footer.app{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--secondary);font-size:13px}
@@ -91,31 +85,23 @@ footer.app a{color:var(--forest)}
 <section class="grid" aria-label="Customer sections">
 <a class="card span2 c-personal" href="personal-information.html">
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.3c2.3.2 3.9 1.8 4.4 4.2"/></svg>
-<div class="body"><h2>Personal Information</h2><p>Keep your personal details, loved ones, emergency contacts, and representatives up to date.</p></div>
-<span class="arrow" aria-hidden="true">↗</span></a>
-<a class="card c-belongings" href="/personal-belongings.html">
-<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8.5" width="17" height="4"/><path d="M5.5 12.5V20h13v-7.5"/><path d="M12 8.5V20"/><path d="M12 8.5S7 8.5 5.5 6.8C4.3 5.4 5.2 3.8 6.7 3.8c2 0 4 3 5.3 4.7z"/><path d="M12 8.5s5-0.1 6.5-1.7c1.2-1.4 0.3-3-1.2-3-2 0-4 3-5.3 4.7z"/></svg>
-<div class="body"><h2>Personal Belongings</h2><p>Record personal belongings not addressed in your will, where they're located, and who you'd like to receive them.</p></div>
-<span class="arrow" aria-hidden="true">↗</span></a>
-<a class="card c-contracts" href="contracts-and-receipts.html">
-<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
-<div class="body"><h2>Contracts &amp; Receipts</h2><p>Store agreements and receipts for services you've arranged and paid for independently.</p></div>
+<div class="body"><h2>Personal Information</h2><p>Manage your personal details and designated contacts.</p></div>
 <span class="arrow" aria-hidden="true">↗</span></a>
 <a class="card c-account" href="my-account.html">
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9.5 12l2 2 3.5-4"/></svg>
-<div class="body"><h2>My Account</h2><p>Review your membership and manage your account settings.</p></div>
+<div class="body"><h2>My Account</h2><p>Manage your membership and account settings.</p></div>
 <span class="arrow" aria-hidden="true">↗</span></a>
-<a class="card c-special" href="personal-messages.html">
-<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H9l-5 4z"/><path d="M12 10.5c-1.8-1.8-4.7-.6-4.7 1.4 0 1.5 2.4 3 4.7 4.4 2.3-1.4 4.7-2.9 4.7-4.4 0-2-2.9-3.2-4.7-1.4z"/></svg>
-<div class="body"><h2>Personal Messages</h2><p>Leave personal messages for loved ones, friends, or anyone you choose. Share words of love, gratitude, apologies, or things left unsaid.</p></div>
+<a class="card c-contracts" href="contracts-and-receipts.html">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
+<div class="body"><h2>Contracts &amp; Receipts</h2><p>Store independently arranged service agreements and receipts.</p></div>
 <span class="arrow" aria-hidden="true">↗</span></a>
 <a class="card c-landlord" href="landlord-local-contacts.html">
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>
-<div class="body"><h2>Landlord &amp; Local Contacts</h2><p>Keep your landlord, property manager, and trusted local contacts easy to find.</p></div>
+<div class="body"><h2>Landlord &amp; Local Contacts</h2><p>Keep trusted local contacts easy to find.</p></div>
 <span class="arrow" aria-hidden="true">↗</span></a>
 <a class="card span2 c-financial" href="financial-institutional-contacts.html">
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 4l9 5.5"/><path d="M5 10v9M9.5 10v9M14.5 10v9M19 10v9"/><path d="M3.5 20.5h17"/></svg>
-<div class="body"><h2>Financial, Insurance &amp; Benefits Contacts</h2><p>Record your banks, insurers, pensions, and government benefits—and choose who receives each institution's information.</p></div>
+<div class="body"><h2>Financial, Insurance &amp; Benefits Contacts</h2><p>Record your financial institutions, insurers, pensions and government benefits.</p></div>
 <span class="arrow" aria-hidden="true">↗</span></a>
 </section>
 </div></main>
