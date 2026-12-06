@@ -111,6 +111,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </div>
 </div>
 </div></main>
+
 <dialog id="yi-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3>Your Information</h3><button type="button" class="dlg-close" id="yi-close-top" aria-label="Close">×</button></div>
@@ -161,6 +162,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </div></div>
 </div>
 </dialog>
+
 <dialog id="ec-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3 id="ec-title">Emergency contact</h3><button type="button" class="dlg-close" id="ec-close-top" aria-label="Close">×</button></div>
@@ -170,8 +172,10 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <p class="ec-privacy">You may add, update or remove this information at any time.</p>
 <label class="fld" for="ec-name">Name</label><input type="text" id="ec-name">
 <label class="fld" for="ec-rel">Relationship</label><input type="text" id="ec-rel">
-<label class="fld" for="ec-phone">Phone</label><input type="text" id="ec-phone">
 <label class="fld" for="ec-email">Email</label><input type="email" id="ec-email">
+<label class="fld" for="ec-phone">Phone</label><input type="text" id="ec-phone">
+<label class="fld" for="ec-line">Line ID</label><input type="text" id="ec-line">
+<label class="fld" for="ec-whatsapp">WhatsApp</label><input type="text" id="ec-whatsapp">
 <label class="fld" for="ec-note">Note</label><textarea id="ec-note"></textarea>
 <p class="ec-auth-title">Authorization to Share This Contact's Information</p>
 <p class="ec-auth-intro">Select the parties with whom you authorize 3 Promises Thailand to share this person's contact information when appropriate.</p>
@@ -186,6 +190,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </div></div>
 </div>
 </dialog>
+
 <dialog id="sc-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3 id="sc-title">Secondary contact</h3><button type="button" class="dlg-close" id="sc-close-top" aria-label="Close">×</button></div>
@@ -201,6 +206,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </div></div>
 </div>
 </dialog>
+
 <script>
 let yiData={first:"",middle:"",nick:"",last:"",dob:"",nat:"",pass:"",dl_state:"",dl_country:"",dl_type:"",dl_number:"",email:"",phone:"",line:"",province:"",district:"",subdistrict:"",cur:"",home:"",s1:false,s2:false,s3:false};
 const yiDlg=document.getElementById('yi-dialog');
@@ -287,8 +293,8 @@ yiDlg.close();
 yiRender();
 
 const ecSamples = [
-{id:"ec-sample-sarah",name:"Sarah Williams",rel:"Sister",phone:"+1-415-555-0142",email:"sarah.w@example.com",note:"Notify first. Has house key and family contacts.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
-{id:"ec-sample-michael",name:"Michael Williams",rel:"Brother",phone:"+1-415-555-0198",email:"michael.w@example.com",note:"Notify second if Sarah unavailable.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
+{id:"ec-sample-sarah",name:"Sarah Williams",rel:"Sister",email:"sarah.w@example.com",phone:"+1-415-555-0142",line:"",whatsapp:"",note:"Notify first. Has house key and family contacts.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
+{id:"ec-sample-michael",name:"Michael Williams",rel:"Brother",email:"michael.w@example.com",phone:"+1-415-555-0198",line:"",whatsapp:"",note:"Notify second if Sarah unavailable.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
 ];
 let ecExtra = [];
 let ecEditing = -1;
@@ -341,8 +347,10 @@ ecEditing=i;const m=ecAll()[i];
 document.getElementById('ec-title').textContent="Contact - "+m.name;
 document.getElementById('ec-name').value=m.name||"";
 document.getElementById('ec-rel').value=m.rel||"";
-document.getElementById('ec-phone').value=m.phone||"";
 document.getElementById('ec-email').value=m.email||"";
+document.getElementById('ec-phone').value=m.phone||"";
+document.getElementById('ec-line').value=m.line||"";
+document.getElementById('ec-whatsapp').value=m.whatsapp||"";
 document.getElementById('ec-note').value=m.note||"";
 ecRenderAuthorization(m);
 ecDlg.showModal();
@@ -350,7 +358,7 @@ ecDlg.showModal();
 document.getElementById('ec-new').onclick=()=>{
 ecEditing=-1;
 document.getElementById('ec-title').textContent="New emergency contact";
-['ec-name','ec-rel','ec-phone','ec-email','ec-note'].forEach(id=>document.getElementById(id).value="");
+['ec-name','ec-rel','ec-email','ec-phone','ec-line','ec-whatsapp','ec-note'].forEach(id=>document.getElementById(id).value="");
 ecRenderAuthorization(null);
 ecDlg.showModal();
 };
@@ -367,8 +375,10 @@ const m={
 id:existing ? existing.id : "ec-contact-"+(++ecIdCounter),
 name:document.getElementById('ec-name').value,
 rel:document.getElementById('ec-rel').value,
-phone:document.getElementById('ec-phone').value,
 email:document.getElementById('ec-email').value,
+phone:document.getElementById('ec-phone').value,
+line:document.getElementById('ec-line').value,
+whatsapp:document.getElementById('ec-whatsapp').value,
 note:document.getElementById('ec-note').value,
 authorization
 };
