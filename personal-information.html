@@ -61,6 +61,11 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 .auth-title{font-size:14px;font-weight:700;color:#223E35;margin:20px 0 6px}
 .auth-sub{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 4px}
 .auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
+.ec-privacy{font-size:13px;color:#223E35;line-height:1.5;margin:8px 0 0}
+.ec-auth-title{font-size:14px;font-weight:700;color:#223E35;margin:20px 0 6px}
+.ec-auth-intro,.ec-auth-note{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 8px}
+.ec-auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
+.ec-auth-options{margin-top:8px}
 #yi-summary{font-size:14px;color:#223E35;margin:10px 0 0;line-height:1.5}
 #yi-summary.empty{color:#717B75}
 </style>
@@ -159,11 +164,21 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <dialog id="ec-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3 id="ec-title">Emergency contact</h3><button type="button" class="dlg-close" id="ec-close-top" aria-label="Close">×</button></div>
+<p class="ec-privacy">We respect your privacy and freedom of choice.</p>
+<p class="ec-privacy">If a field does not apply to your emergency contact, you do not know the information, or you prefer not to provide it, simply leave it blank.</p>
+<p class="ec-privacy">We encourage you to provide at least one reliable means of contacting each person you designate.</p>
+<p class="ec-privacy">You may add, update or remove this information at any time.</p>
 <label class="fld" for="ec-name">Name</label><input type="text" id="ec-name">
 <label class="fld" for="ec-rel">Relationship</label><input type="text" id="ec-rel">
 <label class="fld" for="ec-phone">Phone</label><input type="text" id="ec-phone">
 <label class="fld" for="ec-email">Email</label><input type="email" id="ec-email">
 <label class="fld" for="ec-note">Note</label><textarea id="ec-note"></textarea>
+<p class="ec-auth-title">Authorization to Share This Contact's Information</p>
+<p class="ec-auth-intro">Select the parties with whom you authorize 3 Promises Thailand to share this person's contact information when appropriate.</p>
+<label class="check"><input type="checkbox" id="ec-share-embassy"><span>My embassy or consulate</span></label>
+<label class="check"><input type="checkbox" id="ec-share-authorities"><span>Local authorities</span></label>
+<div id="ec-share-contacts" class="ec-auth-options"></div>
+<p class="ec-auth-note">Your authorization helps the people looking out for you communicate with one another when it matters most. You may update or withdraw your authorization at any time.</p>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="ec-save">Save</button>
 <button type="button" class="btn-add" id="ec-delete">Delete</button>
@@ -245,7 +260,7 @@ document.getElementById('yi-s1').checked=!!yiData.s1;
 document.getElementById('yi-s2').checked=!!yiData.s2;
 document.getElementById('yi-s3').checked=!!yiData.s3;
 yiProvince.value=yiData.province||"";
-if(yiProvince.value){yiDistrict.disabled=false;} 
+if(yiProvince.value){yiDistrict.disabled=false;}
 yiDistrict.value=yiData.district||"";
 yiSub.value=yiData.subdistrict||"";
 yiDlg.showModal();
@@ -270,15 +285,47 @@ yiRender();
 yiDlg.close();
 };
 yiRender();
+
 const ecSamples = [
-{name:"Sarah Williams",rel:"Sister",phone:"+1-415-555-0142",email:"sarah.w@example.com",note:"Notify first. Has house key and family contacts."},
-{name:"Michael Williams",rel:"Brother",phone:"+1-415-555-0198",email:"michael.w@example.com",note:"Notify second if Sarah unavailable."}
+{id:"ec-sample-sarah",name:"Sarah Williams",rel:"Sister",phone:"+1-415-555-0142",email:"sarah.w@example.com",note:"Notify first. Has house key and family contacts.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
+{id:"ec-sample-michael",name:"Michael Williams",rel:"Brother",phone:"+1-415-555-0198",email:"michael.w@example.com",note:"Notify second if Sarah unavailable.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
 ];
 let ecExtra = [];
 let ecEditing = -1;
+let ecIdCounter = 0;
 const ecThumbs = document.getElementById('ec-thumbs');
 const ecDlg = document.getElementById('ec-dialog');
+const ecShareContacts = document.getElementById('ec-share-contacts');
 function ecAll(){ return [...ecSamples, ...ecExtra]; }
+function ecAuthorization(contact){
+  if(!contact.authorization){
+    contact.authorization={embassy:false,localAuthorities:false,contacts:[]};
+  }
+  if(!Array.isArray(contact.authorization.contacts)){
+    contact.authorization.contacts=[];
+  }
+  return contact.authorization;
+}
+function ecRenderAuthorization(contact){
+  const authorization=contact ? ecAuthorization(contact) : {embassy:false,localAuthorities:false,contacts:[]};
+  document.getElementById('ec-share-embassy').checked=!!authorization.embassy;
+  document.getElementById('ec-share-authorities').checked=!!authorization.localAuthorities;
+  ecShareContacts.replaceChildren();
+  ecAll().forEach(other=>{
+    if(contact && other.id===contact.id)return;
+    const label=document.createElement('label');
+    label.className='check';
+    const input=document.createElement('input');
+    input.type='checkbox';
+    input.className='ec-share-contact';
+    input.value=other.id;
+    input.checked=authorization.contacts.includes(other.id);
+    const text=document.createElement('span');
+    text.textContent=other.name+(other.rel ? " — "+other.rel : "");
+    label.append(input,text);
+    ecShareContacts.appendChild(label);
+  });
+}
 function ecRender(){
 ecThumbs.innerHTML="";
 const list = ecAll();
@@ -297,26 +344,52 @@ document.getElementById('ec-rel').value=m.rel||"";
 document.getElementById('ec-phone').value=m.phone||"";
 document.getElementById('ec-email').value=m.email||"";
 document.getElementById('ec-note').value=m.note||"";
+ecRenderAuthorization(m);
 ecDlg.showModal();
 }
 document.getElementById('ec-new').onclick=()=>{
 ecEditing=-1;
 document.getElementById('ec-title').textContent="New emergency contact";
 ['ec-name','ec-rel','ec-phone','ec-email','ec-note'].forEach(id=>document.getElementById(id).value="");
+ecRenderAuthorization(null);
 ecDlg.showModal();
 };
 document.getElementById('ec-close').onclick=()=>ecDlg.close();
 document.getElementById('ec-close-top').onclick=()=>ecDlg.close();
 document.getElementById('ec-save').onclick=()=>{
-const m={name:document.getElementById('ec-name').value,rel:document.getElementById('ec-rel').value,phone:document.getElementById('ec-phone').value,email:document.getElementById('ec-email').value,note:document.getElementById('ec-note').value};
-if(ecEditing<0){ecExtra.push(m);}else if(ecEditing<2){ecSamples[ecEditing]=m;}else{ecExtra[ecEditing-2]=m;}
+const existing=ecEditing<0 ? null : ecAll()[ecEditing];
+const authorization={
+  embassy:document.getElementById('ec-share-embassy').checked,
+  localAuthorities:document.getElementById('ec-share-authorities').checked,
+  contacts:Array.from(ecShareContacts.querySelectorAll('.ec-share-contact:checked'),input=>input.value)
+};
+const m={
+id:existing ? existing.id : "ec-contact-"+(++ecIdCounter),
+name:document.getElementById('ec-name').value,
+rel:document.getElementById('ec-rel').value,
+phone:document.getElementById('ec-phone').value,
+email:document.getElementById('ec-email').value,
+note:document.getElementById('ec-note').value,
+authorization
+};
+if(ecEditing<0){ecExtra.push(m);}else if(ecEditing<ecSamples.length){ecSamples[ecEditing]=m;}else{ecExtra[ecEditing-ecSamples.length]=m;}
 ecRender();ecDlg.close();
 };
 document.getElementById('ec-delete').onclick=()=>{
-if(ecEditing>=2){ecExtra.splice(ecEditing-2,1);}else if(ecEditing>=0){ecSamples.splice(ecEditing,1);}
+if(ecEditing>=0){
+const removed=ecAll()[ecEditing];
+if(ecEditing<ecSamples.length){ecSamples.splice(ecEditing,1);}else{ecExtra.splice(ecEditing-ecSamples.length,1);}
+if(removed){
+  ecAll().forEach(contact=>{
+    const authorization=ecAuthorization(contact);
+    authorization.contacts=authorization.contacts.filter(id=>id!==removed.id);
+  });
+}
+}
 ecRender();ecDlg.close();
 };
 ecRender();
+
 const scSamples = [
 {name:"David Lee",rel:"Friend",phone:"+1-212-555-0165",email:"david.l@example.com",note:"Secondary contact."},
 {name:"Anna Park",rel:"Neighbor",phone:"+1-212-555-0188",email:"anna.p@example.com",note:"Secondary contact."}
