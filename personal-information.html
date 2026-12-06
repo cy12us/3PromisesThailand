@@ -77,6 +77,15 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 .sc-auth-options{margin-top:8px}
 #yi-summary{font-size:14px;color:#223E35;margin:10px 0 0;line-height:1.5}
 #yi-summary.empty{color:#717B75}
+.landlord-panel{padding:16px 20px}
+.landlord-row{display:flex;align-items:center;gap:12px;min-height:48px}
+.landlord-title{margin:0;font-size:17px;font-weight:700;color:#223E35;white-space:nowrap;flex:0 0 auto}
+.landlord-row input{flex:1;min-width:0;padding:10px 14px;border:1px solid #E1E4DE;border-radius:12px;font-size:14px;background:#fff;font-family:inherit;box-sizing:border-box;color:#223E35}
+.landlord-row input::placeholder{color:#9aa8a2}
+.landlord-row input:focus{outline:3px solid #395950;outline-offset:2px}
+.landlord-row .btn-save{flex:0 0 auto}
+@media(max-width:700px){.landlord-row{flex-wrap:wrap}.landlord-title{width:100%} .landlord-row input{flex:1 1 calc(50% - 6px)}}
+@media(max-width:480px){.landlord-row input{flex:1 1 100%}.landlord-row .btn-save{width:100%}}
 </style>
 </head>
 <body>
@@ -119,6 +128,15 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <button type="button" class="btn-save" id="sc-new">+ New Contact</button>
 </div>
 <div class="thumb-grid" id="sc-thumbs"></div>
+</div>
+</div>
+<div class="panel landlord-panel">
+<div class="landlord-row">
+<h3 class="landlord-title">Landlord / Property Manager</h3>
+<input type="text" id="ll-name" placeholder="Name" autocomplete="off">
+<input type="text" id="ll-line" placeholder="LINE ID" autocomplete="off">
+<input type="text" id="ll-phone" placeholder="Phone" autocomplete="off">
+<button type="button" class="btn-save" id="ll-save">Save</button>
 </div>
 </div>
 </div></main>
@@ -233,7 +251,7 @@ const yiProvince=document.getElementById('yi-province');
 const yiDistrict=document.getElementById('yi-district');
 const yiSub=document.getElementById('yi-subdistrict');
 const yiSummary=document.getElementById('yi-summary');
-const TH_PROVINCES=["Amnat Charoen","Ang Thong","Ayutthaya","Bangkok","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Phang Nga","Phatthalung","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"];
+const TH_PROVINCES=["Amnat Charoen","Ang Thong","Ayutthaya","Bangkok","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Phang Nga","Phatthalung","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surat Thani","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"];
 function fillProvinces(){
   yiProvince.innerHTML='<option value="">Select province</option>';
   TH_PROVINCES.forEach(p=>{
@@ -310,6 +328,16 @@ yiRender();
 yiDlg.close();
 };
 yiRender();
+let llData={name:"",line:"",phone:""};
+function llLoad(){
+document.getElementById('ll-name').value=llData.name||"";
+document.getElementById('ll-line').value=llData.line||"";
+document.getElementById('ll-phone').value=llData.phone||"";
+}
+document.getElementById('ll-save').onclick=()=>{
+llData={name:document.getElementById('ll-name').value,line:document.getElementById('ll-line').value,phone:document.getElementById('ll-phone').value};
+};
+llLoad();
 const ecSamples = [
 {id:"ec-sample-sarah",name:"Sarah Williams",rel:"Sister",email:"sarah.w@example.com",phone:"+1-415-555-0142",line:"",whatsapp:"",note:"Notify first. Has house key and family contacts.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
 {id:"ec-sample-michael",name:"Michael Williams",rel:"Brother",email:"michael.w@example.com",phone:"+1-415-555-0198",line:"",whatsapp:"",note:"Notify second if Sarah unavailable.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
