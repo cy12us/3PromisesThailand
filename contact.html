@@ -35,6 +35,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:2px solid #b27c47;outline-offset:4px}
 .wrap{max-width:1190px;width:min(calc(100% - 72px),1190px);margin:auto;padding:36px 0 61px}
 header{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.header-actions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .brand{display:block;width:min(440px,65vw);flex:0 1 440px;margin-left:-8px}
 .brand img{width:100%;height:auto;display:block}
 .quiet-link{
@@ -48,6 +49,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:22px}
 .quiet-link:hover{background:#fff;transform:translateY(-2px);border-color:rgba(32,63,53,.35);box-shadow:0 8px 26px rgba(32,63,53,.07)}
 .quiet-link svg{width:15px;height:15px;stroke:currentColor;transition:transform .25s}
 .quiet-link:hover svg{transform:translateX(-3px)}
+button.quiet-link{cursor:pointer;color:var(--ink);font-family:var(--font)}
 button.quiet-link.nav-trigger{cursor:pointer;color:inherit;font-family:var(--font)}
 .nav-hamburger{display:inline-flex;flex-direction:column;gap:3px;margin-left:2px}
 .nav-hamburger i{display:block;width:15px;height:1.5px;background:currentColor}
@@ -140,9 +142,10 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
 }
 @media (max-width:540px){
   .wrap{width:calc(100% - 34px);padding:18px 0 42px}
-  header{gap:12px}
+  header{gap:12px;flex-wrap:wrap}
   .brand{width:min(65vw,300px)}
-  .quiet-link{font-size:12px;padding:10px 13px;gap:6px}
+  .header-actions{margin-left:auto;gap:8px}
+  .header-actions .quiet-link{margin-left:0;padding:10px 13px;font-size:12px}
   .quiet-link svg{width:14px;height:14px}
   .intro{padding:43px 0 24px}
   .subtitle{font-size:16px}
@@ -175,9 +178,12 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
     <a class="brand" href="index.html" aria-label="3PromisesThailand home">
       <img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark" width="440" height="110">
     </a>
-    <button class="quiet-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
-      Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
+    <div class="header-actions">
+      <button class="quiet-link" id="backBtn" type="button">← Back</button>
+      <button class="quiet-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
+        Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </header>
 
   <section class="intro" aria-labelledby="page-title">
@@ -316,6 +322,19 @@ dialog p{font-size:15px;line-height:1.65;color:#526c60}
   document.getElementById('close-chat-dialog').addEventListener('click', () => chat.close());
   chat.addEventListener('click', (event) => {
     if (event.target === chat) chat.close();
+  });
+})();
+</script>
+
+<script>
+(() => {
+  const backButton = document.getElementById('backBtn');
+  backButton.addEventListener('click', () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      window.location.href = 'index.html';
+    }
   });
 })();
 </script>
