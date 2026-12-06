@@ -25,6 +25,7 @@ header.app { background: transparent; }
 .page-kicker{font-size:15px;color:#557068;max-width:760px;margin:0 0 12px;line-height:1.6;font-weight:600}
 .page-intro{font-size:15px;color:#557068;max-width:760px;margin:0 0 12px;line-height:1.6}
 .page-intro-note{font-size:14px;color:#557068;max-width:760px;margin:0 0 22px;line-height:1.65}
+.saved-intro{font-size:13px;color:#526c60;line-height:1.6;margin:0 0 8px}
 .thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
 .thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
 .thumb.filled{background:#fff}
@@ -51,6 +52,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 .action-row{margin-top:20px}
 .recipient-list{margin:14px 0 0;padding-left:0;list-style:none;font-size:13px;color:#526c60;line-height:1.6}
 .recipient-list li{margin:4px 0}
+.recip-row{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
+.recip-actions{display:flex;gap:10px;margin-top:10px}
+.small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
+.small-btn.primary{background:#23453d;color:#fff;border-color:#23453d}
 .resp-list{margin:8px 0 0;padding-left:20px;font-size:13px;color:#526c60;line-height:1.6}
 .resp-closing{font-size:13px;color:#526c60;margin:10px 0 0;line-height:1.6}
 </style>
@@ -80,6 +85,8 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 
 <div class="panel">
   <h3>Saved Institutional Contacts</h3>
+  <p class="saved-intro">You may add, edit, save or delete institutional information at any time. If an optional field does not apply, the information is unknown, or you prefer not to provide it, simply leave it blank.</p>
+  <p class="saved-intro">You remain in control of your information and who receives it.</p>
   <p class="panel-desc">Select a thumbnail to view or edit its contact details and designated recipient. Demo only.</p>
   <div class="thumb-grid" id="thumbs" aria-label="Saved institution contact samples"></div>
   <ul class="recipient-list" id="recipient-list" aria-label="Designated email recipients"></ul>
@@ -152,6 +159,11 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     <label class="fld" for="f-recipient-contact">Designated recipient — email address</label>
     <input type="text" id="f-recipient-contact" autocomplete="off">
 
+    <div id="extra-recipients" aria-live="polite"></div>
+    <div class="recip-actions">
+      <button type="button" class="small-btn primary" id="add-recipient">+ Add recipient</button>
+    </div>
+
     <label class="fld" for="f-files">Attachments</label>
     <input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
     <p class="limit-note">Attachments count toward your 10 GB limit. Demo only — files are not uploaded.</p>
@@ -181,6 +193,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       ref: "",
       recipient: "Jordan Williams",
       recipientContact: "jordan@example.com",
+      recipients: [{name:"Jordan Williams", email:"jordan@example.com"}],
       notes: "Sample contact details only. No account number or balance included."
     },
     {
@@ -194,6 +207,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       ref: "",
       recipient: "Taylor Williams",
       recipientContact: "taylor@example.com",
+      recipients: [{name:"Taylor Williams", email:"taylor@example.com"}],
       notes: "Contact the provider directly for policy information."
     },
     {
@@ -207,6 +221,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       ref: "",
       recipient: "Jordan Williams",
       recipientContact: "jordan@example.com",
+      recipients: [{name:"Jordan Williams", email:"jordan@example.com"}],
       notes: "Fictional sample record."
     },
     {
@@ -220,6 +235,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       ref: "",
       recipient: "Morgan Williams",
       recipientContact: "morgan@example.com",
+      recipients: [{name:"Morgan Williams", email:"morgan@example.com"}],
       notes: "Fictional sample record."
     }
   ];
@@ -232,6 +248,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   const dialog = document.getElementById("contact-dialog");
   const fileInput = document.getElementById("f-files");
   const fileList = document.getElementById("file-list");
+  const extraRecipients = document.getElementById("extra-recipients");
 
   const fields = {
     institution: document.getElementById("f-institution"),
@@ -246,6 +263,14 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     recipientContact: document.getElementById("f-recipient-contact"),
     notes: document.getElementById("f-notes")
   };
+
+  function getRecipients(contact){
+    if(Array.isArray(contact.recipients) && contact.recipients.length) return contact.recipients;
+    const n=(contact.recipient||"").trim();
+    const e=(contact.recipientContact||"").trim();
+    if(n||e) return [{name:n, email:e}];
+    return [];
+  }
 
   function allContacts() {
     return [...samples, ...extra];
@@ -266,11 +291,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
         const label = document.createElement("span");
         label.textContent = contacts[i].type || "View contact";
         button.append(name, label);
+        const list = getRecipients(contacts[i]);
         const recip = document.createElement("span");
         recip.className = "recipient";
-        const rName = (contacts[i].recipient || "").trim();
-        const rEmail = (contacts[i].recipientContact || "").trim();
-        recip.textContent = [rName, rEmail].filter(Boolean).join(" · ") || "No recipient listed";
+        recip.textContent = list.length ? list.map(r=>[r.name,r.email].filter(Boolean).join(" · ")).join(" | ") : "No recipient listed";
         button.appendChild(recip);
         button.addEventListener("click", () => openContact(i));
         button.setAttribute("aria-label", "View " + contacts[i].institution);
@@ -289,13 +313,62 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 
     recipientList.replaceChildren();
     contacts.forEach((c) => {
-      const rName = (c.recipient || "").trim();
-      const rEmail = (c.recipientContact || "").trim();
-      if (!rName && !rEmail) return;
-      const li = document.createElement("li");
-      li.textContent = (c.institution ? c.institution + " → " : "") + [rName, rEmail].filter(Boolean).join(" · ");
-      recipientList.appendChild(li);
+      getRecipients(c).forEach((r)=>{
+        if(!r.name && !r.email) return;
+        const li = document.createElement("li");
+        li.textContent = (c.institution ? c.institution + " → " : "") + [r.name, r.email].filter(Boolean).join(" · ");
+        recipientList.appendChild(li);
+      });
     });
+  }
+
+  function addRecipientRow(name, email){
+    const row = document.createElement("div");
+    row.className = "recip-row";
+    const n = document.createElement("input");
+    n.type = "text";
+    n.placeholder = "Recipient name";
+    n.className = "extra-recip-name";
+    n.value = name || "";
+    n.setAttribute("aria-label","Additional recipient name");
+    const e = document.createElement("input");
+    e.type = "text";
+    e.placeholder = "Recipient email address";
+    e.className = "extra-recip-email";
+    e.value = email || "";
+    e.style.marginTop = "8px";
+    e.setAttribute("aria-label","Additional recipient email address");
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "small-btn";
+    del.textContent = "Delete recipient";
+    del.style.marginTop = "8px";
+    del.addEventListener("click", ()=> row.remove());
+    row.append(n, e, del);
+    extraRecipients.appendChild(row);
+  }
+
+  document.getElementById("add-recipient").addEventListener("click", ()=> addRecipientRow("", ""));
+
+  function fillRecipients(contact){
+    extraRecipients.replaceChildren();
+    const list = getRecipients(contact);
+    fields.recipient.value = list[0] ? (list[0].name||"") : (contact.recipient||"");
+    fields.recipientContact.value = list[0] ? (list[0].email||"") : (contact.recipientContact||"");
+    list.slice(1).forEach(r=> addRecipientRow(r.name, r.email));
+  }
+
+  function collectRecipients(){
+    const list = [];
+    const n0 = fields.recipient.value.trim();
+    const e0 = fields.recipientContact.value.trim();
+    if(n0||e0) list.push({name:n0, email:e0});
+    extraRecipients.querySelectorAll(".recip-row").forEach(row=>{
+      const n = row.querySelector(".extra-recip-name").value.trim();
+      const e = row.querySelector(".extra-recip-email").value.trim();
+      if(n||e) list.push({name:n, email:e});
+    });
+    return list;
   }
 
   function openContact(index) {
@@ -304,8 +377,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     document.getElementById("dialog-title").textContent = contact.institution || "Institution contact";
 
     Object.keys(fields).forEach((key) => {
+      if(key==="recipient"||key==="recipientContact") return;
       fields[key].value = contact[key] || "";
     });
+    fillRecipients(contact);
 
     fileInput.value = "";
     fileList.textContent = "";
@@ -319,6 +394,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     Object.values(fields).forEach((field) => {
       field.value = "";
     });
+    extraRecipients.replaceChildren();
 
     fileInput.value = "";
     fileList.textContent = "";
@@ -335,6 +411,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     Object.keys(fields).forEach((key) => {
       contact[key] = fields[key].value.trim();
     });
+    contact.recipients = collectRecipients();
 
     if (editing < 0) {
       extra.push(contact);
