@@ -15,10 +15,12 @@
 body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);font-weight:300;background:radial-gradient(ellipse 35% 24% at 93% 22%,rgba(216,155,75,.30),transparent 77%),radial-gradient(ellipse 39% 40% at 98% 8%,rgba(50,179,166,.37),transparent 78%),#D9E8F0;background-attachment:fixed}
 .wrap{max-width:1190px;width:min(calc(100% - 72px),1190px);margin:auto;padding:36px 0 58px}
 .header{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.header-actions{display:flex;align-items:center;gap:12px}
 .brand{display:block;width:min(440px,65vw);margin-left:-8px}
 .brand img{width:100%;height:auto;display:block}
 .home-button{display:inline-flex;gap:9px;align-items:center;text-decoration:none;background:rgba(255,255,255,.63);border:1px solid rgba(32,63,53,.20);padding:12px 18px;border-radius:99px;font:400 13px/1.2 var(--font);color:var(--ink)}
-.home-button.nav-trigger{cursor:pointer;font-family:var(--font)}
+button.home-button{cursor:pointer}
+.home-button.nav-trigger{font-family:var(--font)}
 .nav-hamburger{display:inline-flex;flex-direction:column;gap:3px}
 .nav-hamburger i{display:block;width:16px;height:1.5px;background:currentColor}
 .intro{padding:60px 0 0}
@@ -84,6 +86,12 @@ h1{font-weight:200;font-size:clamp(40px,4.6vw,58px);letter-spacing:-.04em;line-h
 .step-card.is-active{grid-column:1 / -1;min-height:0}
 .universal-nav-cols{grid-template-columns:1fr;gap:28px}
 }
+@media(max-width:520px){
+.header{gap:12px}
+.brand{width:min(300px,45vw)}
+.header-actions{gap:8px}
+.home-button{padding:10px 12px;font-size:12px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
@@ -91,7 +99,10 @@ h1{font-weight:200;font-size:clamp(40px,4.6vw,58px);letter-spacing:-.04em;line-h
 <main class="wrap">
 <header class="header">
 <a class="brand" href="index.html" aria-label="3PromisesThailand homepage"><img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark"></a>
+<div class="header-actions">
+<button class="home-button" id="backBtn" type="button">← Back</button>
 <button class="home-button nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
 </header>
 <section class="intro">
 <p class="eyebrow">START SIMPLY. ADD WHAT MATTERS.</p>
@@ -190,6 +201,12 @@ setCard(card,willOpen);
 });
 });
 })();
+</script>
+<script>
+document.getElementById('backBtn').addEventListener('click',()=>{
+if(window.history.length>1){window.history.back();}
+else{window.location.href='index.html';}
+});
 </script>
 <script>
 (function(){
