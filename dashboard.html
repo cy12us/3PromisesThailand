@@ -11,7 +11,7 @@
   --bg:#F4F3F0; --ink:#223733; --forest:#223E35; --secondary:#717B75;
   --sage:#395950; --copper:#A06F40; --border:#E1E4DE; --white:#FFF;
   --ivory:#F7F3EA; --card-personal:#E0E8E1; --card-account:#344D46;
-  --card-contracts:#D9E8F0; --card-landlord:#D7DDD7; --card-financial:#F2ECF7;
+  --card-special:#EFE2CF; --card-contracts:#D9E8F0; --card-landlord:#D7DDD7; --card-financial:#F2ECF7;
   --radius:20px; --pad:28px; --gap:18px;
   --shadow:0 1px 2px rgba(34,55,51,.05),0 4px 14px rgba(34,55,51,.06);
   --shadow-hover:0 2px 4px rgba(34,55,51,.07),0 8px 20px rgba(34,55,51,.09);
@@ -47,15 +47,16 @@ nav.app-nav a.back-home{display:inline-flex;align-items:center;gap:9px;border:1p
 .card .body{margin-top:auto;padding-top:40px}
 .card h2{margin:0 0 8px;font-weight:500;line-height:1.25}
 .card p{margin:0;line-height:1.5}
-.c-personal h2{font-size:24px}.c-financial h2{font-size:21px}
+.c-personal h2{font-size:24px}.c-special h2{font-size:23px}.c-financial h2{font-size:21px}
 .c-account h2,.c-contracts h2,.c-landlord h2{font-size:19px}
-.c-personal p,.c-financial p{font-size:14px}
+.c-personal p,.c-special p,.c-financial p{font-size:14px}
 .c-account p,.c-contracts p,.c-landlord p{font-size:13px}
 .card .arrow{position:absolute;right:22px;bottom:22px;font-size:18px;line-height:1}
 .span2{grid-column:span 2}
 .c-personal{background:var(--card-personal)}.c-personal p{color:#587064}.c-personal .icon{color:var(--sage)}
 .c-contracts{background:var(--card-contracts)}.c-contracts .icon{color:var(--copper)}
 .c-account{background:var(--card-account);color:var(--ivory);border-color:transparent}.c-account h2{color:var(--ivory)}.c-account p{color:#D5DED5}.c-account .icon{color:var(--ivory)}
+.c-special{background:var(--card-special)}.c-special h2{color:#493B2D}.c-special p{color:#75614D}.c-special .icon{color:var(--copper)}
 .c-landlord{background:var(--card-landlord)}.c-landlord p{color:#60726B}.c-landlord .icon{color:var(--sage)}
 .c-financial{background:var(--card-financial)}.c-financial .icon{color:var(--sage)}
 footer.app{border-top:1px solid var(--border);padding:28px 0 40px;color:var(--secondary);font-size:13px}
@@ -94,6 +95,10 @@ footer.app a{color:var(--forest)}
 <a class="card c-contracts" href="contracts-and-receipts.html">
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12h5M10 16h5"/></svg>
 <div class="body"><h2>Contracts &amp; Receipts</h2><p>Store independently arranged service agreements and receipts.</p></div>
+<span class="arrow" aria-hidden="true">↗</span></a>
+<a class="card span2 c-special" href="personal-messages.html">
+<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H9l-5 4z"/><path d="M12 10.5c-1.8-1.8-4.7-.6-4.7 1.4 0 1.5 2.4 3 4.7 4.4 2.3-1.4 4.7-2.9 4.7-4.4 0-2-2.9-3.2-4.7-1.4z"/></svg>
+<div class="body"><h2>Personal Messages</h2><p>Leave personal messages for loved ones, friends or anyone you choose.</p></div>
 <span class="arrow" aria-hidden="true">↗</span></a>
 <a class="card c-landlord" href="landlord-local-contacts.html">
 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg>
