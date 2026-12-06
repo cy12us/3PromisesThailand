@@ -33,7 +33,11 @@ header.app { background:transparent; }
 #ec-thumbs .thumb span,#sc-thumbs .thumb span{font-size:10px;line-height:1.3;color:#717B75}
 @media(max-width:700px){.ec-row{flex-direction:column}.ec-label{flex:none}}
 dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:680px;width:calc(100% - 40px)}
-dialog .dlg-body{padding:24px}
+dialog .dlg-body{padding:24px;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto}
+dialog .dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+dialog .dlg-head h3{margin:0}
+dialog .dlg-close{border:1px solid #E1E4DE;background:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px 12px;border-radius:999px;color:#223E35;flex-shrink:0}
+dialog .dlg-close:focus-visible{outline:3px solid #395950;outline-offset:2px}
 dialog .fld{display:block;margin:14px 0 6px;font-size:13px;font-weight:600;color:#223E35;padding-top:0}
 dialog .fld:first-of-type{margin-top:8px}
 dialog input[type=text],dialog input[type=email],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff;font-family:inherit;box-sizing:border-box}
@@ -104,7 +108,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </div></main>
 <dialog id="yi-dialog">
 <div class="dlg-body">
-<h3>Your Information</h3>
+<div class="dlg-head"><h3>Your Information</h3><button type="button" class="dlg-close" id="yi-close-top" aria-label="Close">×</button></div>
 <p class="yi-notice"><strong>Your Information. Your Choice.</strong></p>
 <p class="yi-notice">We respect your privacy and freedom of choice.</p>
 <p class="yi-notice">Apart from the identity and account information required to enroll and maintain your membership, you decide what information to provide, withhold or remove at any time.</p>
@@ -154,7 +158,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </dialog>
 <dialog id="ec-dialog">
 <div class="dlg-body">
-<h3 id="ec-title">Emergency contact</h3>
+<div class="dlg-head"><h3 id="ec-title">Emergency contact</h3><button type="button" class="dlg-close" id="ec-close-top" aria-label="Close">×</button></div>
 <label class="fld" for="ec-name">Name</label><input type="text" id="ec-name">
 <label class="fld" for="ec-rel">Relationship</label><input type="text" id="ec-rel">
 <label class="fld" for="ec-phone">Phone</label><input type="text" id="ec-phone">
@@ -169,7 +173,7 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 </dialog>
 <dialog id="sc-dialog">
 <div class="dlg-body">
-<h3 id="sc-title">Secondary contact</h3>
+<div class="dlg-head"><h3 id="sc-title">Secondary contact</h3><button type="button" class="dlg-close" id="sc-close-top" aria-label="Close">×</button></div>
 <label class="fld" for="sc-name">Name</label><input type="text" id="sc-name">
 <label class="fld" for="sc-rel">Relationship</label><input type="text" id="sc-rel">
 <label class="fld" for="sc-phone">Phone</label><input type="text" id="sc-phone">
@@ -248,6 +252,7 @@ yiDlg.showModal();
 }
 document.getElementById('yi-new').onclick=yiOpen;
 document.getElementById('yi-close').onclick=()=>yiDlg.close();
+document.getElementById('yi-close-top').onclick=()=>yiDlg.close();
 document.getElementById('yi-save').onclick=()=>{
 ['first','middle','nick','last','dob','nat','pass','cur','home'].forEach(k=>yiData[k]=document.getElementById('yi-'+k).value);
 yiData.dl_state=document.getElementById('yi-dl-state').value;
@@ -301,6 +306,7 @@ document.getElementById('ec-title').textContent="New emergency contact";
 ecDlg.showModal();
 };
 document.getElementById('ec-close').onclick=()=>ecDlg.close();
+document.getElementById('ec-close-top').onclick=()=>ecDlg.close();
 document.getElementById('ec-save').onclick=()=>{
 const m={name:document.getElementById('ec-name').value,rel:document.getElementById('ec-rel').value,phone:document.getElementById('ec-phone').value,email:document.getElementById('ec-email').value,note:document.getElementById('ec-note').value};
 if(ecEditing<0){ecExtra.push(m);}else if(ecEditing<2){ecSamples[ecEditing]=m;}else{ecExtra[ecEditing-2]=m;}
@@ -347,13 +353,14 @@ document.getElementById('sc-title').textContent="New secondary contact";
 scDlg.showModal();
 };
 document.getElementById('sc-close').onclick=()=>scDlg.close();
+document.getElementById('sc-close-top').onclick=()=>scDlg.close();
 document.getElementById('sc-save').onclick=()=>{
 const m={name:document.getElementById('sc-name').value,rel:document.getElementById('sc-rel').value,phone:document.getElementById('sc-phone').value,email:document.getElementById('sc-email').value,note:document.getElementById('sc-note').value};
 if(scEditing<0){scExtra.push(m);}else if(scEditing<2){scSamples[scEditing]=m;}else{scExtra[scEditing-2]=m;}
 scRender();scDlg.close();
 };
 document.getElementById('sc-delete').onclick=()=>{
-if(scEditing>=2){scExtra.splice(scEditing-2,1);}else if(scEditing>=0){scSamples.splice(ecEditing,1);}
+if(scEditing>=2){scExtra.splice(scEditing-2,1);}else if(scEditing>=0){scSamples.splice(scEditing,1);}
 scRender();scDlg.close();
 };
 scRender();
