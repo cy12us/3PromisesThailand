@@ -50,8 +50,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 .warn-note{font-size:12px;color:#8a5a3c;background:#fdf6ec;border:1px solid #e8d5b8;border-radius:10px;padding:10px 12px;margin:14px 0 0;line-height:1.5}
 .file-list{font-size:12px;color:#526c60;margin:6px 0 0;overflow-wrap:anywhere}
 .action-row{margin-top:20px}
-.recipient-list{margin:14px 0 0;padding-left:0;list-style:none;font-size:13px;color:#526c60;line-height:1.6}
-.recipient-list li{margin:4px 0}
 .recip-row{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
 .recip-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
 .small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
@@ -86,7 +84,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   <p class="saved-intro">You remain in control of your information and who receives it.</p>
   <p class="panel-desc">Select a thumbnail to view or edit its contact details and designated recipient. Demo only.</p>
   <div class="thumb-grid" id="thumbs" aria-label="Saved institution contact samples"></div>
-  <ul class="recipient-list" id="recipient-list" aria-label="Designated email recipients"></ul>
 </div>
 <div class="panel">
   <h3>Keep our responsibilities clearly defined</h3>
@@ -148,7 +145,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     </div>
     <div id="extra-recipients" aria-live="polite"></div>
     <div class="recip-actions">
-      <button type="button" class="small-btn primary" id="add-recipient">+ Add new recipient</button>
+      <button type="button" class="small-btn primary" id="add-recipient">+ Add recipient</button>
     </div>
     <label class="fld" for="f-files">Attachments</label>
     <input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
@@ -174,7 +171,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   const extra = [];
   let editing = -1;
   const thumbs = document.getElementById("thumbs");
-  const recipientList = document.getElementById("recipient-list");
   const dialog = document.getElementById("contact-dialog");
   const fileInput = document.getElementById("f-files");
   const fileList = document.getElementById("file-list");
@@ -220,15 +216,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       }
       thumbs.appendChild(button);
     }
-    recipientList.replaceChildren();
-    contacts.forEach((c) => {
-      getRecipients(c).forEach((r)=>{
-        if(!r.name && !r.email) return;
-        const li = document.createElement("li");
-        li.textContent = (c.institution ? c.institution + " → " : "") + [r.name, r.email].filter(Boolean).join(" · ");
-        recipientList.appendChild(li);
-      });
-    });
   }
   function addRecipientRow(name, email){
     const row = document.createElement("div");
