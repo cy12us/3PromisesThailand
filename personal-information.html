@@ -210,6 +210,8 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <label class="fld" for="sc-rel">Relationship</label><input type="text" id="sc-rel">
 <label class="fld" for="sc-phone">Phone</label><input type="text" id="sc-phone">
 <label class="fld" for="sc-email">Email</label><input type="email" id="sc-email">
+<label class="fld" for="sc-line">Line ID</label><input type="text" id="sc-line">
+<label class="fld" for="sc-whatsapp">WhatsApp</label><input type="text" id="sc-whatsapp">
 <label class="fld" for="sc-note">Note</label><textarea id="sc-note"></textarea>
 <p class="sc-auth-title">Authorization to Share This Contact's Information</p>
 <p class="sc-auth-intro">Select the parties with whom you authorize 3 Promises Thailand to share this person's contact information when appropriate.</p>
@@ -231,7 +233,7 @@ const yiProvince=document.getElementById('yi-province');
 const yiDistrict=document.getElementById('yi-district');
 const yiSub=document.getElementById('yi-subdistrict');
 const yiSummary=document.getElementById('yi-summary');
-const TH_PROVINCES=["Amnat Charoen","Ang Thong","Ayutthaya","Bangkok","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Phang Nga","Phatthalung","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surat Thani","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"];
+const TH_PROVINCES=["Amnat Charoen","Ang Thong","Ayutthaya","Bangkok","Bueng Kan","Buri Ram","Chachoengsao","Chai Nat","Chaiyaphum","Chanthaburi","Chiang Mai","Chiang Rai","Chon Buri","Chumphon","Kalasin","Kamphaeng Phet","Kanchanaburi","Khon Kaen","Krabi","Lampang","Lamphun","Loei","Lop Buri","Mae Hong Son","Maha Sarakham","Mukdahan","Nakhon Nayok","Nakhon Pathom","Nakhon Phanom","Nakhon Ratchasima","Nakhon Sawan","Nakhon Si Thammarat","Nan","Narathiwat","Nong Bua Lam Phu","Nong Khai","Nonthaburi","Pathum Thani","Pattani","Phang Nga","Phatthalung","Phayao","Phetchabun","Phetchaburi","Phichit","Phitsanulok","Phra Nakhon Si Ayutthaya","Phrae","Phuket","Prachin Buri","Prachuap Khiri Khan","Ranong","Ratchaburi","Rayong","Roi Et","Sa Kaeo","Sakon Nakhon","Samut Prakan","Samut Sakhon","Samut Songkhram","Saraburi","Satun","Si Sa Ket","Sing Buri","Songkhla","Sukhothai","Suphan Buri","Surin","Tak","Trang","Trat","Ubon Ratchathani","Udon Thani","Uthai Thani","Uttaradit","Yala","Yasothon"];
 function fillProvinces(){
   yiProvince.innerHTML='<option value="">Select province</option>';
   TH_PROVINCES.forEach(p=>{
@@ -420,8 +422,8 @@ ecRender();scRender();ecDlg.close();
 };
 ecRender();
 const scSamples = [
-{id:"sc-sample-david",name:"David Lee",rel:"Friend",phone:"+1-212-555-0165",email:"david.l@example.com",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
-{id:"sc-sample-anna",name:"Anna Park",rel:"Neighbor",phone:"+1-212-555-0188",email:"anna.p@example.com",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
+{id:"sc-sample-david",name:"David Lee",rel:"Friend",phone:"+1-212-555-0165",email:"david.l@example.com",line:"",whatsapp:"",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
+{id:"sc-sample-anna",name:"Anna Park",rel:"Neighbor",phone:"+1-212-555-0188",email:"anna.p@example.com",line:"",whatsapp:"",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
 ];
 let scExtra = [];
 let scEditing = -1;
@@ -476,6 +478,8 @@ document.getElementById('sc-name').value=m.name||"";
 document.getElementById('sc-rel').value=m.rel||"";
 document.getElementById('sc-phone').value=m.phone||"";
 document.getElementById('sc-email').value=m.email||"";
+document.getElementById('sc-line').value=m.line||"";
+document.getElementById('sc-whatsapp').value=m.whatsapp||"";
 document.getElementById('sc-note').value=m.note||"";
 scRenderAuthorization();
 scDlg.showModal();
@@ -483,7 +487,7 @@ scDlg.showModal();
 document.getElementById('sc-new').onclick=()=>{
 scEditing=-1;
 document.getElementById('sc-title').textContent="New secondary contact";
-['sc-name','sc-rel','sc-phone','sc-email','sc-note'].forEach(id=>document.getElementById(id).value="");
+['sc-name','sc-rel','sc-phone','sc-email','sc-line','sc-whatsapp','sc-note'].forEach(id=>document.getElementById(id).value="");
 scRenderAuthorization();
 scDlg.showModal();
 };
@@ -502,6 +506,8 @@ name:document.getElementById('sc-name').value,
 rel:document.getElementById('sc-rel').value,
 phone:document.getElementById('sc-phone').value,
 email:document.getElementById('sc-email').value,
+line:document.getElementById('sc-line').value,
+whatsapp:document.getElementById('sc-whatsapp').value,
 note:document.getElementById('sc-note').value,
 authorization
 };
