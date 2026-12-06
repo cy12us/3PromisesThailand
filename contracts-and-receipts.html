@@ -51,9 +51,14 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 .sect-sub{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 8px}
 .check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin:10px 0;color:#223E35}
 .check input{width:auto;accent-color:#264a3e;margin-top:3px;flex-shrink:0}
+.check span small{display:block;color:#717B75;font-size:12px;margin-top:2px}
 .recip-row{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
 .small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
 .small-btn.primary{background:#23453d;color:#fff;border-color:#23453d}
+.steward-box{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
+.how-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:#526c60;line-height:1.6}
+.how-list li{margin:4px 0}
+.consider{font-size:13px;color:#526c60;line-height:1.6;margin:12px 0 0}
 .access-table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:13px;color:#223E35}
 .access-table th,.access-table td{text-align:left;padding:10px 12px;border:1px solid #E1E4DE;vertical-align:top}
 .access-table th{background:#F4F3F0;font-size:12px}
@@ -76,7 +81,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 <p class="page-intro-note">After your death has been officially verified, we follow up with your service providers, document their progress and keep your designated contacts informed.</p>
 <div class="panel">
   <h3>New Contract or Receipt</h3>
-  <p class="panel-desc">You may also store other important documents, including deeds, agreements, proof of payment and receipts for significant purchases.</p>
+  <p class="panel-desc">Store a service agreement, contract or receipt for services you arranged yourself. Demo only — information is not saved.</p>
   <button type="button" class="btn-save" id="open-new">+ New Contract or Receipt</button>
 </div>
 <div class="panel">
@@ -159,11 +164,27 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     <input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
     <p class="limit-note">Files count toward your 10 GB storage allowance.</p>
     <p class="file-list" id="file-list" aria-live="polite"></p>
-    <p class="sect-title">Designated Recipients</p>
-    <p class="sect-sub">Choose who should receive this information after your death.</p>
+    <p class="sect-title">Who should receive this information?</p>
+    <p class="sect-sub">Select the recipients you wish to receive these documents after your death has been officially verified.</p>
     <div id="recip-list"></div>
+    <div class="steward-box">
+      <label class="check"><input type="checkbox" id="f-steward"><span>3 Promises Thailand — Professional Stewardship<small>Authorize us to receive these documents after your death to fulfill our professional stewardship responsibilities.</small><small>You may update or withdraw your authorization at any time.</small></span></label>
+    </div>
     <div id="extra-recipients" aria-live="polite"></div>
     <div style="margin-top:10px"><button type="button" class="small-btn primary" id="add-recipient">+ Add another recipient</button></div>
+    <p class="sect-title">How it works</p>
+    <ol class="how-list">
+      <li>The client designates 3 Promises Thailand as a recipient.</li>
+      <li>Our Independent Security Partner safeguards the corresponding decryption key.</li>
+      <li>During the client's lifetime, we cannot decrypt these documents.</li>
+      <li>After official verification of death and fulfillment of the authorized release conditions, our ISP releases the decryption key to our authorized stewardship representative.</li>
+      <li>We review the relevant contracts and receipts, follow up with service providers, document their progress and keep designated contacts informed.</li>
+    </ol>
+    <p class="consider"><strong>One important consideration</strong></p>
+    <p class="consider">For clients requesting professional stewardship of independently arranged services, we should require authorization to receive the relevant supporting documents. Otherwise, we may be unable to fulfill that responsibility.</p>
+    <p class="consider">Our privacy statement should also make clear that we cannot read encrypted confidential information unless the client has expressly designated us as a recipient and the release conditions have been satisfied.</p>
+    <p class="consider">No separate encryption architecture. No special administrative access. No master decryption key.</p>
+    <p class="consider">Same encryption system. Same release conditions. Same client control. KISS.</p>
     <div class="action-row">
       <div class="action-main">
         <button type="button" class="btn-save" id="save-doc">Save</button>
@@ -181,6 +202,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     ,{name:"David Lee", detail:"Friend"}
     ,{name:"Anna Park", detail:"Neighbor"}
   ];
+  const STEWARD_LABEL = "3 Promises Thailand — Professional Stewardship";
   const samples = [
     {title:"Sample cremation agreement (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Funeral Services",companyAddr:"",country:"Thailand",contact:"Service Coordinator",phone:"+66-2-555-0101",email:"care@example.com",website:"https://example.com",ref:"EX-0001",date:"2026-10-01",service:"Cremation service",details:"Sample service details.",notes:"Fictional sample record.",recipients:["Sarah Williams — Sister"]},
     {title:"Sample repatriation receipt (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Repatriation Co.",companyAddr:"",country:"Thailand",contact:"Operations",phone:"+66-2-555-0102",email:"ops@example.com",website:"https://example.com",ref:"EX-0002",date:"2026-10-15",service:"Repatriation service",details:"Sample service details.",notes:"Fictional sample record.",recipients:["Michael Williams — Brother"]}
@@ -193,6 +215,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   const fileList = document.getElementById("file-list");
   const recipList = document.getElementById("recip-list");
   const extraRecipients = document.getElementById("extra-recipients");
+  const stewardBox = document.getElementById("f-steward");
   const categorySel = document.getElementById("f-category");
   const categoryOtherWrap = document.getElementById("f-category-other-wrap");
   const categoryOther = document.getElementById("f-category-other");
@@ -235,6 +258,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       const sp=document.createElement("span");sp.textContent=label;
       lab.append(cb,sp);recipList.appendChild(lab);
     });
+    stewardBox.checked=(selected||[]).includes(STEWARD_LABEL);
   }
   function addRecipientRow(name){
     const row=document.createElement("div");row.className="recip-row";
@@ -247,6 +271,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   document.getElementById("add-recipient").addEventListener("click",()=>addRecipientRow(""));
   function collectRecipients(){
     const list=Array.from(recipList.querySelectorAll(".recip-check:checked"),c=>c.value);
+    if(stewardBox.checked) list.push(STEWARD_LABEL);
     extraRecipients.querySelectorAll(".extra-recip-name").forEach(n=>{const v=n.value.trim();if(v)list.push(v);});
     return list;
   }
@@ -258,7 +283,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     fileInput.value="";fileList.textContent=m.files||"";
     extraRecipients.replaceChildren();
     renderRecipients(m.recipients||[]);
-    (m.recipients||[]).filter(r=>!baseRecipients.some(b=>(b.name+(b.detail?" — "+b.detail:""))===r)).forEach(c=>addRecipientRow(c));
+    (m.recipients||[]).filter(r=>!baseRecipients.some(b=>(b.name+(b.detail?" — "+b.detail:""))===r) && r!==STEWARD_LABEL).forEach(c=>addRecipientRow(c));
     document.getElementById("delete-doc").hidden=false;
     dialog.showModal();
   }
