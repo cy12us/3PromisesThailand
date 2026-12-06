@@ -1,4 +1,4 @@
-<!-- contracts-and-receipts.html -->
+\<!-- contracts-and-receipts.html -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -58,9 +58,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 .small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
 .small-btn.primary{background:#23453d;color:#fff;border-color:#23453d}
 .steward-box{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
-.how-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:#526c60;line-height:1.6}
-.how-list li{margin:4px 0}
-.consider{font-size:13px;color:#526c60;line-height:1.6;margin:12px 0 0}
+.scope-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:#223E35;line-height:1.6}
+.scope-list li{margin:4px 0}
+.scope-text{font-size:13px;color:#223E35;line-height:1.6;margin:10px 0 0}
+.scope-does-not{font-size:13px;color:#223E35;line-height:1.6;margin:14px 0 0;font-weight:700}
 .access-table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:13px;color:#223E35}
 .access-table th,.access-table td{text-align:left;padding:10px 12px;border:1px solid #E1E4DE;vertical-align:top}
 .access-table th{background:#F4F3F0;font-size:12px}
@@ -188,19 +189,28 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       <textarea id="f-new-notes" rows="2"></textarea>
       <div style="margin-top:10px"><button type="button" class="small-btn primary" id="add-recipient">+ Add recipient</button></div>
     </div>
-    <p class="sect-title">How it works</p>
-    <ol class="how-list">
-      <li>The client designates 3 Promises Thailand as a recipient.</li>
-      <li>Our Independent Security Partner safeguards the corresponding decryption key.</li>
-      <li>During the client's lifetime, we cannot decrypt these documents.</li>
-      <li>After official verification of death and fulfillment of the authorized release conditions, our ISP releases the decryption key to our authorized stewardship representative.</li>
-      <li>We review the relevant contracts and receipts, follow up with service providers, document their progress and keep designated contacts informed.</li>
-    </ol>
-    <p class="consider"><strong>One important consideration</strong></p>
-    <p class="consider">For clients requesting professional stewardship of independently arranged services, we should require authorization to receive the relevant supporting documents. Otherwise, we may be unable to fulfill that responsibility.</p>
-    <p class="consider">Our privacy statement should also make clear that we cannot read encrypted confidential information unless the client has expressly designated us as a recipient and the release conditions have been satisfied.</p>
-    <p class="consider">No separate encryption architecture. No special administrative access. No master decryption key.</p>
-    <p class="consider">Same encryption system. Same release conditions. Same client control. KISS.</p>
+    <p class="sect-title">Scope and Limitations of Professional Stewardship</p>
+    <p class="scope-text">Professional stewardship applies exclusively to services you have independently arranged and paid for during your lifetime, to be carried out after your death, including funeral, cremation, repatriation, memorial and transportation services.</p>
+    <p class="scope-text">Following official verification of your death, and subject to your authorization and the availability of relevant supporting documents, our responsibility is to:</p>
+    <ul class="scope-list">
+      <li>Communicate with your independently selected service providers.</li>
+      <li>Follow up on the services you have arranged.</li>
+      <li>Document their progress, completion or non-completion based on available information.</li>
+      <li>Keep your designated contacts informed.</li>
+    </ul>
+    <p class="scope-does-not">3 Promises Thailand does not:</p>
+    <ul class="scope-list">
+      <li>Arrange, purchase or pay for services on your behalf.</li>
+      <li>Perform the services contracted with independent providers.</li>
+      <li>Modify, cancel or enter into service agreements on your behalf.</li>
+      <li>Guarantee the availability or performance of service providers.</li>
+      <li>Guarantee the accuracy or completeness of information supplied by service providers.</li>
+      <li>Enforce contractual obligations or resolve contractual disputes.</li>
+      <li>Assume financial responsibility for outstanding payments or additional expenses.</li>
+      <li>Administer estates, distribute assets or assume the responsibilities of an estate administrator.</li>
+    </ul>
+    <p class="scope-text"><strong>We take responsibility for our own commitments, not the commitments made by independent service providers.</strong></p>
+    <p class="scope-text">Professional stewardship does not extend to other contracts, agreements, deeds, receipts or personal documents. These are securely stored and delivered to your designated recipients according to your instructions.</p>
     <div class="action-row">
       <div class="action-main">
         <button type="button" class="btn-save" id="save-doc">Save</button>
@@ -248,12 +258,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     details:document.getElementById("f-details"),
     notes:document.getElementById("f-notes")
   };
-
   function syncCategoryFields(){
     const isOther = categorySel.value === "Other documents";
     categoryOtherWrap.hidden = !isOther;
     if(!isOther) categoryOther.value = "";
-
     const isAfterDeathService = categorySel.value === "Services arranged after death";
     stewardRow.hidden = !isAfterDeathService;
     if(!isAfterDeathService){
@@ -262,11 +270,8 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       stewardBox.checked = false;
     }
   }
-
   categorySel.addEventListener("change",syncCategoryFields);
-
   function all(){return [...samples,...extra];}
-
   function render(){
     thumbs.replaceChildren();
     const list=all();
@@ -295,7 +300,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       thumbs.appendChild(b);
     }
   }
-
   function renderDraftRecipients(){
     recipList.replaceChildren();
     draftRecipients.forEach((r,idx)=>{
@@ -320,7 +324,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     stewardRow.hidden = categorySel.value !== "Services arranged after death" || stewardDeleted;
     stewardBox.checked = !!draftSteward;
   }
-
   document.getElementById("add-recipient").addEventListener("click",()=>{
     const name=document.getElementById("f-new-name").value.trim();
     const email=document.getElementById("f-new-email").value.trim();
@@ -332,17 +335,14 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     document.getElementById("f-new-notes").value="";
     renderDraftRecipients();
   });
-
   document.getElementById("delete-steward").addEventListener("click",()=>{
     draftSteward=false;
     stewardDeleted=true;
     renderDraftRecipients();
   });
-
   stewardBox.addEventListener("change",()=>{
     draftSteward=stewardBox.checked;
   });
-
   function openDoc(i){
     editing=i;
     const m=all()[i];
@@ -361,7 +361,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     document.getElementById("delete-doc").hidden=false;
     dialog.showModal();
   }
-
   function openNew(){
     editing=-1;
     document.getElementById("dialog-title").textContent="New Contract or Receipt";
@@ -381,11 +380,9 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     document.getElementById("delete-doc").hidden=true;
     dialog.showModal();
   }
-
   document.getElementById("open-new").addEventListener("click",openNew);
   document.getElementById("close-dialog").addEventListener("click",()=>dialog.close());
   document.getElementById("close-dialog-top").addEventListener("click",()=>dialog.close());
-
   document.getElementById("save-doc").addEventListener("click",()=>{
     const m={};
     Object.keys(F).forEach(k=>m[k]=F[k].value.trim());
@@ -399,18 +396,15 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     render();
     dialog.close();
   });
-
   document.getElementById("delete-doc").addEventListener("click",()=>{
     if(editing>=samples.length)extra.splice(editing-samples.length,1);
     else if(editing>=0)samples.splice(editing,1);
     render();
     dialog.close();
   });
-
   fileInput.addEventListener("change",()=>{
     fileList.textContent=Array.from(fileInput.files,f=>f.name).join(", ");
   });
-
   render();
 })();
 </script>
