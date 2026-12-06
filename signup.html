@@ -27,6 +27,7 @@
     a:focus-visible, button:focus-visible {outline:2px solid #b27c47;outline-offset:4px}
     .wrap {max-width:1190px;width:min(calc(100% - 72px),1190px);margin:auto;padding:36px 0 61px}
     header {display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .header-actions {display:flex;align-items:center;gap:10px;flex:0 0 auto}
     .brand {display:block;width:min(440px,65vw);flex:0 1 440px;margin-left:-8px}
     .brand img {width:100%;height:auto;display:block}
     .quiet-link {display:inline-flex;align-items:center;gap:9px;justify-content:center;flex:0 0 auto;
@@ -37,7 +38,7 @@
     .quiet-link:hover {background:#fff;transform:translateY(-2px);border-color:rgba(32,63,53,.35);box-shadow:0 8px 26px rgba(32,63,53,.07)}
     .quiet-link svg {width:15px;height:15px;stroke:currentColor;transition:transform .25s}
     .quiet-link:hover svg {transform:translateX(-3px)}
-    button.quiet-link.nav-trigger {cursor:pointer;color:inherit;font-family:var(--font)}
+    button.quiet-link {cursor:pointer;color:inherit;font-family:var(--font)}
     .nav-hamburger {display:inline-flex;flex-direction:column;gap:3px;margin-left:2px}
     .nav-hamburger i {display:block;width:15px;height:1.5px;background:currentColor}
     .intro {padding:63px 0 29px}
@@ -108,7 +109,7 @@
     @media(max-width:900px){.grid {grid-template-columns:1fr}.journey,.entry {min-height:0}.entry {gap:28px}}
     @media(max-width:760px){.universal-nav-cols{grid-template-columns:1fr;gap:28px}}
     @media(max-width:600px){.wrap {width:calc(100% - 32px);padding:20px 0 34px}header {flex-wrap:wrap;gap:6px}
-      .brand {width:min(365px,90vw);flex:0 1 auto}.quiet-link {margin-left:auto;padding:10px 13px;font-size:12px}
+      .brand {width:min(365px,90vw);flex:0 1 auto}.header-actions {margin-left:auto;gap:8px}.header-actions .quiet-link {margin-left:0;padding:10px 13px;font-size:12px}
       .intro {padding:35px 2px 23px}h1 {font-size:clamp(26px,7.1vw,36px)}.subtitle {font-size:16px}
       .rule {margin:22px 0}.journey,.entry {border-radius:22px;padding:27px 25px}
       .entry h2 {font-size:clamp(26px,7.1vw,35px)}.lower {grid-template-columns:1fr}
@@ -129,9 +130,12 @@
     <a class="brand" href="index.html" aria-label="3PromisesThailand homepage">
       <img src="logo-v26-dark.svg" alt="3PromisesThailand oak emblem and wordmark" width="440" height="110">
     </a>
-    <button class="quiet-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
-      Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
-    </button>
+    <div class="header-actions">
+      <button class="quiet-link" id="backBtn" type="button">← Back</button>
+      <button class="quiet-link nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">
+        Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span>
+      </button>
+    </div>
   </header>
   <section class="intro" aria-labelledby="page-title">
     <p class="eyebrow">3PromisesThailand · Enrollment</p>
@@ -221,6 +225,15 @@
     </footer>
   </div>
 </div>
+<script>
+document.getElementById('backBtn').addEventListener('click', function () {
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.href = 'index.html';
+  }
+});
+</script>
 <script>
 (() => {
   const overlay = document.getElementById('universalNav');
