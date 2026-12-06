@@ -25,6 +25,7 @@ header.app { background: transparent; }
 .page-intro{font-size:15px;color:#557068;max-width:760px;margin:0 0 12px;line-height:1.6}
 .page-intro-note{font-size:14px;color:#557068;max-width:760px;margin:0 0 22px;line-height:1.65}
 .saved-intro{font-size:13px;color:#526c60;line-height:1.6;margin:0 0 8px}
+.saved-page-intro{font-size:13px;color:#526c60;line-height:1.6;margin:0 0 12px}
 .thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
 .thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
 .thumb.filled{background:#fff}
@@ -58,9 +59,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 .small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
 .small-btn.primary{background:#23453d;color:#fff;border-color:#23453d}
 .steward-box{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
-.how-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:#526c60;line-height:1.6}
-.how-list li{margin:4px 0}
-.consider{font-size:13px;color:#526c60;line-height:1.6;margin:12px 0 0}
+.scope-list{margin:10px 0 0;padding-left:20px;font-size:13px;color:#223E35;line-height:1.6}
+.scope-list li{margin:4px 0}
+.scope-text{font-size:13px;color:#223E35;line-height:1.6;margin:10px 0 0}
+.scope-does-not{font-size:13px;color:#223E35;line-height:1.6;margin:14px 0 0;font-weight:700}
 .access-table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:13px;color:#223E35}
 .access-table th,.access-table td{text-align:left;padding:10px 12px;border:1px solid #E1E4DE;vertical-align:top}
 .access-table th{background:#F4F3F0;font-size:12px}
@@ -89,6 +91,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 </div>
 <div class="panel">
   <h3>Saved Contracts &amp; Receipts</h3>
+  <p class="saved-page-intro">Professional stewardship applies exclusively to the <strong>Services arranged after death</strong> category. All other contracts, receipts and documents are securely stored and delivered to your designated recipients according to your instructions.</p>
   <p class="saved-intro">You may add, edit, save or delete contracts and receipts at any time. If an optional field does not apply, the information is unknown, or you prefer not to provide it, simply leave it blank.</p>
   <p class="panel-desc">Select a thumbnail to view or edit. Demo only.</p>
   <div class="thumb-grid" id="thumbs" aria-label="Saved contracts and receipts"></div>
