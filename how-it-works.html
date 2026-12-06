@@ -74,11 +74,14 @@ h1{font-weight:200;font-size:clamp(40px,4.6vw,58px);letter-spacing:-.04em;line-h
 .universal-nav-foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:20px;font-size:13px;color:#D8E2DE}
 .universal-nav-foot a{color:inherit;text-decoration:none}
 @media(max-width:860px){
-.hi-grid{grid-template-columns:1fr}
-.s1,.s2,.s3,.s4,.notif,.local,.secure{grid-column:1;grid-row:auto}
-.notif,.secure,.local{min-height:0}
-.bento-top{min-height:150px}
 .wrap{width:calc(100% - 32px)}
+.hi-grid{grid-template-columns:1fr 1fr;gap:12px}
+.s1,.s2,.s3,.s4{grid-column:auto;grid-row:auto;min-height:172px}
+.s1.bento-top,.s2.bento-top,.s3.bento-top,.s4.bento-top{min-height:172px}
+.step-title{font-size:19px}
+.link-card{min-height:0}
+.notif,.local,.secure{grid-column:1 / -1;grid-row:auto}
+.step-card.is-active{grid-column:1 / -1;min-height:0}
 .universal-nav-cols{grid-template-columns:1fr;gap:28px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
@@ -113,24 +116,24 @@ h1{font-weight:200;font-size:clamp(40px,4.6vw,58px);letter-spacing:-.04em;line-h
 <div class="detail"><div class="detail-inner"><p>Leave personal messages for loved ones, friends or anyone you choose. Express love, gratitude, forgiveness, or things left unsaid. You may update or remove messages at any time.</p></div></div>
 <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
 </article>
-<a class="bento link-card notif" href="how-will-we-know.html">
-<div><h3>How will you know when I need help?</h3></div>
-<p>Learn how we&rsquo;re notified and what happens next.</p>
-<span class="arrow" aria-hidden="true">↗</span>
-</a>
 <article class="bento bento-top step-card s4">
 <button class="step-btn" type="button" aria-expanded="false"><p class="step-label">STEP FOUR</p><div class="step-head"><h3 class="step-title">Upload documents</h3></div></button>
 <div class="detail"><div class="detail-inner"><p>Securely store contracts and receipts for services you have independently arranged and paid for, including funeral, cremation or repatriation services. All other documents are securely stored and delivered to your designated recipients according to your instructions.</p></div></div>
 <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
 </article>
-<a class="bento link-card secure" href="information-security.html">
-<div><h3>How is my information kept secure?</h3></div>
-<p>Learn how your information is protected and securely delivered to your designated recipients.</p>
+<a class="bento link-card notif" href="how-will-we-know.html">
+<div><h3>How will you know when I need help?</h3></div>
+<p>Learn how we&rsquo;re notified and what happens next.</p>
 <span class="arrow" aria-hidden="true">↗</span>
 </a>
 <a class="bento link-card local" href="our-local-network.html">
 <div><h3>What if I live outside Bangkok?</h3></div>
 <p>Learn how our local support network works, wherever you live in Thailand.</p>
+<span class="arrow" aria-hidden="true">↗</span>
+</a>
+<a class="bento link-card secure" href="information-security.html">
+<div><h3>How is my information kept secure?</h3></div>
+<p>Learn how your information is protected and securely delivered to your designated recipients.</p>
 <span class="arrow" aria-hidden="true">↗</span>
 </a>
 </section>
