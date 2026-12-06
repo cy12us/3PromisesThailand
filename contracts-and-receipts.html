@@ -108,6 +108,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   </table>
   <p class="access-note">We need to resolve how clients authorize access to service agreements and proof of payment that our employees may need when following up with providers.</p>
   <p class="access-note">We cannot promise to follow up on contractual obligations if we cannot access the information necessary to understand those obligations.</p>
+  <h3 style="margin-top:22px">Page clarification</h3>
+  <p class="access-note">Professional stewardship applies exclusively to independently arranged and paid services intended to be carried out after your death. All other contracts, receipts and documents are securely stored and delivered to your designated recipients according to your instructions.</p>
+  <p class="access-note">We do not interpret contracts, enforce agreements, collect debts, resolve disputes or administer estates.</p>
+  <p class="access-note">For all other document categories, our responsibility begins and ends with secure storage and authorized delivery.</p>
 </div>
 </div></main>
 <dialog id="doc-dialog" aria-labelledby="dialog-title">
@@ -168,8 +172,10 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     <p class="file-list" id="file-list" aria-live="polite"></p>
     <p class="sect-title">Who should receive this information?</p>
     <p class="sect-sub">Select the recipients you wish to receive these documents after your death has been officially verified.</p>
-    <div class="steward-box" id="steward-row">
-      <label class="check"><input type="checkbox" id="f-steward"><span>3 Promises Thailand — Professional Stewardship<small>Authorize us to receive these documents after your death to fulfill our professional stewardship responsibilities.</small><small>You may update or withdraw your authorization at any time.</small></span></label>
+    <div class="steward-box" id="steward-row" hidden>
+      <p class="sect-title" style="margin-top:0">Professional Stewardship</p>
+      <label class="check"><input type="checkbox" id="f-steward"><span>Authorize 3 Promises Thailand as a recipient</span></label>
+      <p class="sect-sub">By selecting this option, you authorize 3 Promises Thailand to receive these documents after your death has been officially verified, follow up with your independently arranged and paid service providers, document their progress and keep your designated contacts informed.</p>
       <div style="margin-top:8px"><button type="button" class="small-btn" id="delete-steward">Delete recipient</button></div>
     </div>
     <div id="recip-list"></div>
@@ -206,10 +212,9 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 </dialog>
 <script>
 (() => {
-  const STEWARD_LABEL = "3 Promises Thailand — Professional Stewardship";
   const samples = [
-    {title:"Sample cremation agreement (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Funeral Services",companyAddr:"",country:"Thailand",contact:"Service Coordinator",phone:"+66-2-555-0101",email:"care@example.com",website:"https://example.com",ref:"EX-0001",date:"2026-10-01",service:"Cremation service",details:"Sample service details.",notes:"Fictional sample record.",steward:true,recipients:[{name:"Sarah Williams",email:"sarah.w@example.com",notes:"Sister"}]},
-    {title:"Sample repatriation receipt (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Repatriation Co.",companyAddr:"",country:"Thailand",contact:"Operations",phone:"+66-2-555-0102",email:"ops@example.com",website:"https://example.com",ref:"EX-0002",date:"2026-10-15",service:"Repatriation service",details:"Sample service details.",notes:"Fictional sample record.",steward:true,recipients:[{name:"Michael Williams",email:"michael.w@example.com",notes:"Brother"}]}
+    {title:"Sample cremation agreement (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Funeral Services",companyAddr:"",country:"Thailand",contact:"Service Coordinator",phone:"+66-2-555-0101",email:"care@example.com",website:"https://example.com",ref:"EX-0001",date:"2026-10-01",service:"Cremation service",details:"Sample service details.",notes:"Fictional sample record.",files:"",steward:true,recipients:[{name:"Sarah Williams",email:"sarah.w@example.com",notes:"Sister"}]},
+    {title:"Sample repatriation receipt (fictional)",category:"Services arranged after death",categoryOther:"",company:"Example Repatriation Co.",companyAddr:"",country:"Thailand",contact:"Operations",phone:"+66-2-555-0102",email:"ops@example.com",website:"https://example.com",ref:"EX-0002",date:"2026-10-15",service:"Repatriation service",details:"Sample service details.",notes:"Fictional sample record.",files:"",steward:true,recipients:[{name:"Michael Williams",email:"michael.w@example.com",notes:"Brother"}]}
   ];
   const extra = [];
   let editing = -1;
@@ -226,75 +231,129 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   const categorySel = document.getElementById("f-category");
   const categoryOtherWrap = document.getElementById("f-category-other-wrap");
   const categoryOther = document.getElementById("f-category-other");
-  function syncCategoryOther(){
+  const F = {
+    title:document.getElementById("f-title"),
+    category:categorySel,
+    categoryOther:categoryOther,
+    company:document.getElementById("f-company"),
+    companyAddr:document.getElementById("f-company-addr"),
+    country:document.getElementById("f-country"),
+    contact:document.getElementById("f-contact"),
+    phone:document.getElementById("f-phone"),
+    email:document.getElementById("f-email"),
+    website:document.getElementById("f-website"),
+    ref:document.getElementById("f-ref"),
+    date:document.getElementById("f-date"),
+    service:document.getElementById("f-service"),
+    details:document.getElementById("f-details"),
+    notes:document.getElementById("f-notes")
+  };
+
+  function syncCategoryFields(){
     const isOther = categorySel.value === "Other documents";
     categoryOtherWrap.hidden = !isOther;
     if(!isOther) categoryOther.value = "";
+
+    const isAfterDeathService = categorySel.value === "Services arranged after death";
+    stewardRow.hidden = !isAfterDeathService;
+    if(!isAfterDeathService){
+      draftSteward = false;
+      stewardDeleted = false;
+      stewardBox.checked = false;
+    }
   }
-  categorySel.addEventListener("change", syncCategoryOther);
-  const F = {title:document.getElementById("f-title"),category:document.getElementById("f-category"),categoryOther:document.getElementById("f-category-other"),company:document.getElementById("f-company"),companyAddr:document.getElementById("f-company-addr"),country:document.getElementById("f-country"),contact:document.getElementById("f-contact"),phone:document.getElementById("f-phone"),email:document.getElementById("f-email"),website:document.getElementById("f-website"),ref:document.getElementById("f-ref"),date:document.getElementById("f-date"),service:document.getElementById("f-service"),details:document.getElementById("f-details"),notes:document.getElementById("f-notes")};
+
+  categorySel.addEventListener("change",syncCategoryFields);
+
   function all(){return [...samples,...extra];}
+
   function render(){
     thumbs.replaceChildren();
     const list=all();
     for(let i=0;i<8;i++){
-      const b=document.createElement("button");b.type="button";
+      const b=document.createElement("button");
+      b.type="button";
       if(i<list.length){
         b.className="thumb filled";
-        const s=document.createElement("strong");s.textContent=list[i].title||"Untitled";
-        const t=document.createElement("span");t.textContent=list[i].service||list[i].category||"View document";
+        const s=document.createElement("strong");
+        s.textContent=list[i].title||"Untitled";
+        const t=document.createElement("span");
+        t.textContent=list[i].service||list[i].category||"View document";
         b.append(s,t);
         b.addEventListener("click",()=>openDoc(i));
         b.setAttribute("aria-label","View "+(list[i].title||"document"));
       }else{
         b.className="thumb empty";
-        const s=document.createElement("strong");s.textContent="";
-        const t=document.createElement("span");t.textContent="Empty";
-        b.append(s,t);b.disabled=true;b.setAttribute("aria-label","Empty document placeholder");
+        const s=document.createElement("strong");
+        s.textContent="";
+        const t=document.createElement("span");
+        t.textContent="Empty";
+        b.append(s,t);
+        b.disabled=true;
+        b.setAttribute("aria-label","Empty document placeholder");
       }
       thumbs.appendChild(b);
     }
   }
+
   function renderDraftRecipients(){
     recipList.replaceChildren();
     draftRecipients.forEach((r,idx)=>{
-      const row=document.createElement("div");row.className="recip-row";
-      const s=document.createElement("strong");s.textContent=r.name||"Unnamed recipient";
-      const e=document.createElement("span");e.textContent=[r.email,r.notes].filter(Boolean).join(" · ");
-      const del=document.createElement("button");del.type="button";del.className="small-btn";del.textContent="Delete recipient";del.style.marginTop="8px";
-      del.addEventListener("click",()=>{draftRecipients.splice(idx,1);renderDraftRecipients();});
-      row.append(s,e,del);
+      const row=document.createElement("div");
+      row.className="recip-row";
+      const name=document.createElement("strong");
+      name.textContent=r.name||"Unnamed recipient";
+      const details=document.createElement("span");
+      details.textContent=[r.email,r.notes].filter(Boolean).join(" · ");
+      const del=document.createElement("button");
+      del.type="button";
+      del.className="small-btn";
+      del.textContent="Delete recipient";
+      del.style.marginTop="8px";
+      del.addEventListener("click",()=>{
+        draftRecipients.splice(idx,1);
+        renderDraftRecipients();
+      });
+      row.append(name,details,del);
       recipList.appendChild(row);
     });
-    stewardRow.style.display = stewardDeleted ? "none" : "";
+    stewardRow.hidden = categorySel.value !== "Services arranged after death" || stewardDeleted;
     stewardBox.checked = !!draftSteward;
   }
+
   document.getElementById("add-recipient").addEventListener("click",()=>{
-    const n=document.getElementById("f-new-name").value.trim();
-    const e=document.getElementById("f-new-email").value.trim();
-    const nt=document.getElementById("f-new-notes").value.trim();
-    if(!n && !e && !nt) return;
-    draftRecipients.push({name:n,email:e,notes:nt});
+    const name=document.getElementById("f-new-name").value.trim();
+    const email=document.getElementById("f-new-email").value.trim();
+    const notes=document.getElementById("f-new-notes").value.trim();
+    if(!name && !email && !notes) return;
+    draftRecipients.push({name,email,notes});
     document.getElementById("f-new-name").value="";
     document.getElementById("f-new-email").value="";
     document.getElementById("f-new-notes").value="";
     renderDraftRecipients();
   });
+
   document.getElementById("delete-steward").addEventListener("click",()=>{
     draftSteward=false;
     stewardDeleted=true;
     renderDraftRecipients();
   });
-  stewardBox.addEventListener("change",()=>{draftSteward=stewardBox.checked;});
+
+  stewardBox.addEventListener("change",()=>{
+    draftSteward=stewardBox.checked;
+  });
+
   function openDoc(i){
-    editing=i;const m=all()[i];
+    editing=i;
+    const m=all()[i];
     document.getElementById("dialog-title").textContent=m.title||"Contract or Receipt";
     Object.keys(F).forEach(k=>F[k].value=m[k]||"");
-    syncCategoryOther();
-    fileInput.value="";fileList.textContent=m.files||"";
-    draftRecipients=Array.isArray(m.recipients)?m.recipients.map(r=>({...r})): [];
+    categoryOtherWrap.hidden = categorySel.value !== "Other documents";
+    fileInput.value="";
+    fileList.textContent=m.files||"";
+    draftRecipients=Array.isArray(m.recipients)?m.recipients.map(r=>({...r})):[];
     draftSteward=!!m.steward;
-    stewardDeleted=false;
+    stewardDeleted=!!m.stewardDeleted;
     document.getElementById("f-new-name").value="";
     document.getElementById("f-new-email").value="";
     document.getElementById("f-new-notes").value="";
@@ -302,16 +361,19 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     document.getElementById("delete-doc").hidden=false;
     dialog.showModal();
   }
+
   function openNew(){
     editing=-1;
     document.getElementById("dialog-title").textContent="New Contract or Receipt";
     Object.values(F).forEach(f=>f.value="");
-    document.getElementById("f-category").value="Services arranged after death";
-    syncCategoryOther();
-    fileInput.value="";fileList.textContent="";
+    categorySel.value="Services arranged after death";
+    categoryOtherWrap.hidden=true;
+    fileInput.value="";
+    fileList.textContent="";
     draftRecipients=[];
     draftSteward=false;
     stewardDeleted=false;
+    stewardBox.checked=false;
     document.getElementById("f-new-name").value="";
     document.getElementById("f-new-email").value="";
     document.getElementById("f-new-notes").value="";
@@ -319,26 +381,36 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     document.getElementById("delete-doc").hidden=true;
     dialog.showModal();
   }
+
   document.getElementById("open-new").addEventListener("click",openNew);
   document.getElementById("close-dialog").addEventListener("click",()=>dialog.close());
   document.getElementById("close-dialog-top").addEventListener("click",()=>dialog.close());
+
   document.getElementById("save-doc").addEventListener("click",()=>{
-    const m={};Object.keys(F).forEach(k=>m[k]=F[k].value.trim());
+    const m={};
+    Object.keys(F).forEach(k=>m[k]=F[k].value.trim());
     m.files=fileList.textContent||"";
-    m.steward = !stewardDeleted && stewardBox.checked;
-    m.stewardDeleted = stewardDeleted;
+    m.steward=categorySel.value==="Services arranged after death" && !stewardDeleted && stewardBox.checked;
+    m.stewardDeleted=stewardDeleted;
     m.recipients=draftRecipients.map(r=>({...r}));
     if(editing<0)extra.push(m);
     else if(editing<samples.length)samples[editing]=m;
     else extra[editing-samples.length]=m;
-    render();dialog.close();
+    render();
+    dialog.close();
   });
+
   document.getElementById("delete-doc").addEventListener("click",()=>{
     if(editing>=samples.length)extra.splice(editing-samples.length,1);
     else if(editing>=0)samples.splice(editing,1);
-    render();dialog.close();
+    render();
+    dialog.close();
   });
-  fileInput.addEventListener("change",()=>{fileList.textContent=Array.from(fileInput.files,f=>f.name).join(", ");});
+
+  fileInput.addEventListener("change",()=>{
+    fileList.textContent=Array.from(fileInput.files,f=>f.name).join(", ");
+  });
+
   render();
 })();
 </script>
