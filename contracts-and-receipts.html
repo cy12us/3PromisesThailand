@@ -25,7 +25,6 @@ header.app { background: transparent; }
 .page-intro{font-size:15px;color:#557068;max-width:760px;margin:0 0 12px;line-height:1.6}
 .page-intro-note{font-size:14px;color:#557068;max-width:760px;margin:0 0 22px;line-height:1.65}
 .saved-intro{font-size:13px;color:#526c60;line-height:1.6;margin:0 0 8px}
-.saved-page-intro{font-size:13px;color:#526c60;line-height:1.6;margin:0 0 12px}
 .thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
 .thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
 .thumb.filled{background:#fff}
@@ -91,7 +90,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 </div>
 <div class="panel">
   <h3>Saved Contracts &amp; Receipts</h3>
-  <p class="saved-page-intro">Professional stewardship applies exclusively to the <strong>Services arranged after death</strong> category. Specifically: funeral, cremation, repatriation, memorial and transportation services. All other contracts, receipts and documents are securely stored and delivered to your designated recipients according to your instructions.</p>
+  <p class="saved-page-intro">Professional stewardship applies exclusively to the <strong>Services arranged after death</strong> category. All other contracts, receipts and documents are securely stored and delivered to your designated recipients according to your instructions.</p>
   <p class="saved-intro">You may add, edit, save or delete contracts and receipts at any time. If an optional field does not apply, the information is unknown, or you prefer not to provide it, simply leave it blank.</p>
   <p class="panel-desc">Select a thumbnail to view or edit. Demo only.</p>
   <div class="thumb-grid" id="thumbs" aria-label="Saved contracts and receipts"></div>
@@ -121,7 +120,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
 <dialog id="doc-dialog" aria-labelledby="dialog-title">
   <div class="dlg-body">
     <div class="dlg-head"><h3 id="dialog-title">New Contract or Receipt</h3><button type="button" class="dlg-close" id="close-dialog-top" aria-label="Close">×</button></div>
-    <p class="form-intro" id="form-intro" hidden>Professional stewardship applies exclusively to the <strong>Services arranged after death</strong> category. Specifically: funeral, cremation, repatriation, memorial and transportation services. All other contracts, receipts and documents are securely stored and delivered to your designated recipients according to your instructions.</p>
+    <p class="form-intro" id="form-intro" hidden>Professional stewardship applies exclusively to the <strong>Services arranged after death</strong> category. All other contracts, receipts and documents are securely stored and delivered to your designated recipients according to your instructions.</p>
     <label class="fld" for="f-title">Document title<span class="req">*</span></label>
     <input type="text" id="f-title" autocomplete="off">
     <label class="fld" for="f-category">Document category<span class="req">*</span></label>
@@ -193,6 +192,13 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
       <textarea id="f-new-notes" rows="2"></textarea>
       <div style="margin-top:10px"><button type="button" class="small-btn primary" id="add-recipient">+ Add recipient</button></div>
     </div>
+    <div class="action-row">
+      <div class="action-main">
+        <button type="button" class="btn-save" id="save-doc">Save</button>
+        <button type="button" class="btn-add" id="delete-doc">Delete</button>
+        <button type="button" class="btn-add" id="close-dialog">Close</button>
+      </div>
+    </div>
     <p class="sect-title">Scope and Limitations of Professional Stewardship</p>
     <p class="scope-text">Professional stewardship applies exclusively to services you have independently arranged and paid for during your lifetime, to be carried out after your death, including funeral, cremation, repatriation, memorial and transportation services.</p>
     <p class="scope-text">Following official verification of your death, and subject to your authorization and the availability of relevant supporting documents, our responsibility is to:</p>
@@ -215,13 +221,6 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
     </ul>
     <p class="scope-text"><strong>We take responsibility for our own commitments, not the commitments made by independent service providers.</strong></p>
     <p class="scope-text">Professional stewardship does not extend to other contracts, agreements, deeds, receipts or personal documents. These are securely stored and delivered to your designated recipients according to your instructions.</p>
-    <div class="action-row">
-      <div class="action-main">
-        <button type="button" class="btn-save" id="save-doc">Save</button>
-        <button type="button" class="btn-add" id="delete-doc">Delete</button>
-        <button type="button" class="btn-add" id="close-dialog">Close</button>
-      </div>
-    </div>
   </div>
 </dialog>
 <script>
