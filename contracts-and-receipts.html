@@ -4,139 +4,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contracts and Receipts - Customer Dashboard</title>
+<title>Contracts &amp; Receipts - Customer Dashboard</title>
 <link rel="stylesheet" href="app.css">
 <style>
-html{min-height:100%;background:#D9E8F0}
-body{
+html { min-height:100%; background:#D9E8F0; }
+body {
   background:
-    radial-gradient(ellipse 35% 24% at 93% 22%,rgba(216,155,75,.30),transparent 77%),
-    radial-gradient(ellipse 39% 40% at 98% 8%,rgba(50,179,166,.37),transparent 78%),
+    radial-gradient(ellipse 35% 24% at 93% 22%, rgba(216, 155, 75, 0.30), transparent 77%),
+    radial-gradient(ellipse 39% 40% at 98% 8%, rgba(50, 179, 166, .53), transparent 78%),
+    radial-gradient(ellipse 24% 20% at 77% 19%, rgba(162, 222, 211, .25), transparent 88%),
+    radial-gradient(ellipse 67% 58% at 30% 78%, rgba(247, 243, 242, .82), transparent 89%),
     #D9E8F0;
-  background-attachment:fixed;
 }
-header.app{background:transparent}
+header.app { background: transparent; }
 .page-topbar{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:112px;padding:20px 0 22px;margin-bottom:35px;border-bottom:1px solid #e6e6e1}
 .brand-home{display:inline-flex;align-items:center;text-decoration:none}
 .page-logo{display:block;width:clamp(228px,30vw,355px);height:auto}
 .dashboard-return{display:inline-flex;gap:10px;align-items:center;justify-content:center;white-space:nowrap;border:1px solid #c8d7cd;border-radius:999px;padding:13px 23px;min-height:46px;color:#264a3e;text-decoration:none;font-size:14px;font-weight:600;background:#fff}
-.thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px;min-width:0;width:100%;box-sizing:border-box}
-.thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;box-sizing:border-box}
+.wrap > h1{letter-spacing:-.056em;font-weight:200;font-size:clamp(35px,4.1vw,51px);line-height:1.16;margin:0 0 14px;color:#173f38}
+.page-intro{font-size:15px;color:#557068;max-width:760px;margin:0 0 12px;line-height:1.6}
+.page-intro-note{font-size:14px;color:#557068;max-width:760px;margin:0 0 22px;line-height:1.65}
+.saved-intro{font-size:13px;color:#526c60;line-height:1.6;margin:0 0 8px}
+.thumb-grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;margin-top:14px}
+.thumb{background:#F4F3F0;border:1px solid #E1E4DE;border-radius:10px;min-height:84px;padding:8px 7px;cursor:pointer;text-align:left;font-family:inherit;display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0}
 .thumb.filled{background:#fff}
 .thumb.empty{border-style:dashed;color:#717B75;cursor:default}
 .thumb strong{display:block;color:#223E35;font-size:11px;line-height:1.3;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.thumb span{font-size:10px;line-height:1.3;color:#717B75}
+.thumb span{font-size:10px;line-height:1.3;color:#717B75;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:700px){.thumb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 40px)}
+dialog{border:1px solid #E1E4DE;border-radius:20px;padding:0;max-width:620px;width:calc(100% - 40px);max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:rgba(25,48,39,.35)}
 dialog .dlg-body{padding:24px}
+dialog .dlg-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px}
+dialog .dlg-head h3{margin:0}
+dialog .dlg-close{border:1px solid #E1E4DE;background:#fff;font-size:22px;line-height:1;cursor:pointer;padding:6px 12px;border-radius:999px;color:#223E35;flex-shrink:0}
+dialog .dlg-close:focus-visible{outline:3px solid #395950;outline-offset:2px}
 dialog .fld{display:block;margin:22px 0 8px;font-size:13px;font-weight:600;color:#223E35;padding-top:4px}
-dialog .fld:first-of-type{margin-top:8px}
-dialog input[type=text],dialog input[type=number],dialog input[type=date],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff}
-dialog textarea{min-height:70px}
+dialog input[type=text],dialog input[type=email],dialog input[type=url],dialog input[type=date],dialog input[type=file],dialog textarea,dialog select{display:block;width:100%;padding:12px;border:1px solid #E1E4DE;border-radius:12px;font-size:15px;margin:0;background:#fff;box-sizing:border-box}
+dialog textarea{min-height:90px}
 dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #395950;outline-offset:2px}
+.req{font-size:11px;font-weight:400;color:#717B75;margin-left:6px}
 .limit-note{font-size:12px;color:#717B75;margin:6px 0 0}
+.file-list{font-size:12px;color:#526c60;margin:6px 0 0;overflow-wrap:anywhere}
+.action-row{margin-top:20px}
+.sect-title{font-size:14px;font-weight:700;color:#223E35;margin:22px 0 6px}
+.sect-sub{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 8px}
+.check{display:flex;gap:8px;align-items:flex-start;font-weight:400;font-size:14px;margin:10px 0;color:#223E35}
+.check input{width:auto;accent-color:#264a3e;margin-top:3px;flex-shrink:0}
+.recip-row{border:1px solid #E1E4DE;border-radius:12px;padding:12px;margin-top:10px;background:#fff}
+.small-btn{border:1px solid rgba(47,90,70,.16);background:#fff;border-radius:999px;padding:8px 14px;font-size:12.5px;cursor:pointer}
+.small-btn.primary{background:#23453d;color:#fff;border-color:#23453d}
+.access-table{width:100%;border-collapse:collapse;margin:12px 0 0;font-size:13px;color:#223E35}
+.access-table th,.access-table td{text-align:left;padding:10px 12px;border:1px solid #E1E4DE;vertical-align:top}
+.access-table th{background:#F4F3F0;font-size:12px}
+.access-note{font-size:13px;color:#526c60;line-height:1.6;margin:12px 0 0}
 </style>
 </head>
 <body>
 <main class="page"><div class="wrap">
 <header class="app">
-<div class="page-topbar">
-<a class="brand-home" href="/"><img class="page-logo" alt="3PromisesUS" src="logo-v26-dark.svg"></a>
-<a class="dashboard-return" href="dashboard.html">← Back to Dashboard</a>
-</div>
+  <div class="page-topbar">
+    <a class="brand-home" href="/" aria-label="3PromisesThailand home">
+      <img class="page-logo" alt="3PromisesThailand" src="../logo-v26-dark.svg">
+    </a>
+    <a class="dashboard-return" href="dashboard.html" aria-label="Back to Dashboard">← Back to Dashboard</a>
+  </div>
 </header>
-<h1>Contracts and Receipts</h1>
-
+<p class="crumb">Customer Dashboard / Contracts &amp; Receipts</p>
+<h1>Contracts &amp; Receipts</h1>
+<p class="page-intro">If you independently arrange and pay for services such as funeral, cremation or repatriation during your lifetime, securely store your service agreements, contracts and receipts here, updating them whenever your arrangements change.</p>
+<p class="page-intro-note">After your death has been officially verified, we follow up with your service providers, document their progress and keep your designated contacts informed.</p>
 <div class="panel">
-<h3>Add a contract or receipt</h3>
-<p class="panel-desc">You may also store other important documents, including deeds, agreements, proof of payment and receipts for significant purchases.</p>
-<button type="button" class="btn-save" id="open-new">+ New Arrangement</button>
+  <h3>New Contract or Receipt</h3>
+  <p class="panel-desc">Store a service agreement, contract or receipt for services you arranged yourself. Demo only — information is not saved.</p>
+  <button type="button" class="btn-save" id="open-new">+ New Contract or Receipt</button>
 </div>
-
 <div class="panel">
-<h3>Saved Contracts &amp; Receipts</h3>
-<p class="panel-desc">Click a thumbnail to view, edit, save, or delete. Demo only.</p>
-<div class="thumb-grid" id="thumbs"></div>
+  <h3>Saved Contracts &amp; Receipts</h3>
+  <p class="saved-intro">You may add, edit, save or delete contracts and receipts at any time. If an optional field does not apply, the information is unknown, or you prefer not to provide it, simply leave it blank.</p>
+  <p class="panel-desc">Select a thumbnail to view or edit. Demo only.</p>
+  <div class="thumb-grid" id="thumbs" aria-label="Saved contracts and receipts"></div>
 </div>
-
 <div class="panel">
-<h3>&nbsp;</h3>
-<p class="panel-desc"></p>
+  <h3>Important operational distinction</h3>
+  <p class="panel-desc">Unlike Personal Messages, contracts and receipts for independently arranged services present a different requirement.</p>
+  <p class="panel-desc">Our employees need access to certain information to perform our professional stewardship responsibilities.</p>
+  <table class="access-table" aria-label="Information access table">
+    <tr><th>Information</th><th>Access</th></tr>
+    <tr><td>Service provider's name and contact details</td><td>3 Promises Thailand</td></tr>
+    <tr><td>Type of service arranged</td><td>3 Promises Thailand</td></tr>
+    <tr><td>Payment status</td><td>3 Promises Thailand</td></tr>
+    <tr><td>Service details and instructions needed for follow-up</td><td>3 Promises Thailand, with client authorization</td></tr>
+    <tr><td>Confidential attachments</td><td>Encrypted</td></tr>
+    <tr><td>Miscellaneous private contracts and receipts</td><td>Encrypted</td></tr>
+    <tr><td>Recipient decryption keys</td><td>Independent Security Partner</td></tr>
+  </table>
+  <p class="access-note">We need to resolve how clients authorize access to service agreements and proof of payment that our employees may need when following up with providers.</p>
+  <p class="access-note">We cannot promise to follow up on contractual obligations if we cannot access the information necessary to understand those obligations.</p>
 </div>
-
 </div></main>
-
-<dialog id="cr-dialog">
-<div class="dlg-body">
-<h3 id="dlg-title">Arrangement</h3>
-<label class="fld" for="f-company">Company name</label><input type="text" id="f-company">
-<label class="fld" for="f-contact">Salesperson / Contact name</label><input type="text" id="f-contact">
-<label class="fld" for="f-service">Description of contracted service</label><textarea id="f-service" rows="2"></textarea>
-<label class="fld" for="f-amount">Amount paid</label><input type="number" id="f-amount" step="0.01" min="0">
-<label class="fld" for="f-date">Date paid</label><input type="date" id="f-date">
-<label class="fld" for="f-files">Payment receipt / Signed contract</label><input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
-<p class="limit-note">Attachments count toward your 10GB limit. Demo only — files are not uploaded.</p>
-<label class="fld" for="f-notes">Notes</label><textarea id="f-notes" rows="2"></textarea>
-<div class="action-row"><div class="action-main">
-<button type="button" class="btn-save" id="dlg-save">Save</button>
-<button type="button" class="btn-add" id="dlg-delete">Delete</button>
-<button type="button" class="btn-add" id="dlg-close">Close</button>
-</div></div>
-</div>
+<dialog id="doc-dialog" aria-labelledby="dialog-title">
+  <div class="dlg-body">
+    <div class="dlg-head"><h3 id="dialog-title">New Contract or Receipt</h3><button type="button" class="dlg-close" id="close-dialog-top" aria-label="Close">×</button></div>
+    <label class="fld" for="f-title">Document title<span class="req">*</span></label>
+    <input type="text" id="f-title" autocomplete="off">
+    <label class="fld" for="f-category">Document category<span class="req">*</span></label>
+    <select id="f-category">
+      <option value="">Select category</option>
+      <option selected>Services arranged after death</option>
+      <option>Other contract or receipt</option>
+    </select>
+    <label class="fld" for="f-company">Company, organization or individual</label>
+    <input type="text" id="f-company" autocomplete="off">
+    <label class="fld" for="f-country">Country</label>
+    <input type="text" id="f-country" autocomplete="off">
+    <label class="fld" for="f-contact">Contact person's name</label>
+    <input type="text" id="f-contact" autocomplete="off">
+    <label class="fld" for="f-phone">Telephone number</label>
+    <input type="text" id="f-phone" autocomplete="off">
+    <label class="fld" for="f-email">Email address</label>
+    <input type="email" id="f-email" autocomplete="off">
+    <label class="fld" for="f-website">Website</label>
+    <input type="url" id="f-website" placeholder="https://">
+    <label class="fld" for="f-ref">Contract or receipt reference number</label>
+    <input type="text" id="f-ref" autocomplete="off">
+    <label class="fld" for="f-date">Document date</label>
+    <input type="date" id="f-date">
+    <p class="sect-title">Service Arrangement</p>
+    <label class="fld" for="f-service">Type of service</label>
+    <select id="f-service">
+      <option value="">Select service</option>
+      <option>Funeral service</option>
+      <option>Cremation service</option>
+      <option>Repatriation service</option>
+      <option>Memorial service</option>
+      <option>Transportation service</option>
+      <option>Other arranged service</option>
+    </select>
+    <label class="fld" for="f-details">Service details and instructions</label>
+    <textarea id="f-details"></textarea>
+    <label class="fld" for="f-notes">Additional notes</label>
+    <textarea id="f-notes"></textarea>
+    <label class="fld" for="f-files">Attach contracts, receipts or supporting documents</label>
+    <input type="file" id="f-files" multiple accept=".pdf,.jpg,.jpeg,.png,.webp">
+    <p class="limit-note">Files count toward your 10 GB storage allowance.</p>
+    <p class="file-list" id="file-list" aria-live="polite"></p>
+    <p class="sect-title">Designated Recipients</p>
+    <p class="sect-sub">Choose who should receive this information after your death.</p>
+    <div id="recip-list"></div>
+    <div id="extra-recipients" aria-live="polite"></div>
+    <div style="margin-top:10px"><button type="button" class="small-btn primary" id="add-recipient">+ Add another recipient</button></div>
+    <div class="action-row">
+      <div class="action-main">
+        <button type="button" class="btn-save" id="save-doc">Save</button>
+        <button type="button" class="btn-add" id="delete-doc">Delete</button>
+        <button type="button" class="btn-add" id="close-dialog">Close</button>
+      </div>
+    </div>
+  </div>
 </dialog>
-
 <script>
-const samples = [
-{company:"Bangkok Memorial Services",contact:"Khun Nid",service:"Pre-arranged cremation service",amount:"45000",date:"2025-08-12",notes:"Contract signed and paid in full. Copy in files."},
-{company:"Mu much Insurance",contact:"Agent Somchai",service:"Life insurance policy",amount:"12000",date:"2026-01-15",notes:"Annual premium receipt."},
-{company:"Bumrungrad Hospital",contact:"Billing Dept",service:"Health checkup package",amount:"18500",date:"2026-03-02",notes:"Receipt for annual checkup."},
-{company:"SCB Bank",contact:"Branch manager",service:"Safe deposit box rental",amount:"2500",date:"2026-05-20",notes:"Yearly rental receipt."}
-];
-let extra = [];
-let editing = -1;
-const thumbs = document.getElementById('thumbs');
-const dlg = document.getElementById('cr-dialog');
-function all(){ return [...samples, ...extra]; }
-function render(){
-thumbs.innerHTML="";
-const list = all();
-for(let i=0;i<8;i++){
-const b=document.createElement('button');
-if(i<list.length){b.className="thumb filled";b.innerHTML="<strong>"+list[i].company+"</strong><span>View</span>";b.onclick=()=>openEdit(i);}
-else{b.className="thumb empty";b.innerHTML="<strong>&nbsp;</strong><span>Empty</span>";}
-thumbs.appendChild(b);
-}
-}
-function openEdit(i){
-editing=i;const m=all()[i];
-document.getElementById('dlg-title').textContent=m.company||"Arrangement";
-document.getElementById('f-company').value=m.company||"";
-document.getElementById('f-contact').value=m.contact||"";
-document.getElementById('f-service').value=m.service||"";
-document.getElementById('f-amount').value=m.amount||"";
-document.getElementById('f-date').value=m.date||"";
-document.getElementById('f-notes').value=m.notes||"";
-dlg.showModal();
-}
-document.getElementById('open-new').onclick=()=>{
-editing=-1;
-document.getElementById('dlg-title').textContent="New arrangement";
-['f-company','f-contact','f-service','f-amount','f-date','f-notes'].forEach(id=>document.getElementById(id).value="");
-document.getElementById('f-files').value="";
-dlg.showModal();
-};
-document.getElementById('dlg-close').onclick=()=>dlg.close();
-document.getElementById('dlg-save').onclick=()=>{
-const m={company:document.getElementById('f-company').value,contact:document.getElementById('f-contact').value,service:document.getElementById('f-service').value,amount:document.getElementById('f-amount').value,date:document.getElementById('f-date').value,notes:document.getElementById('f-notes').value};
-if(editing<0){extra.push(m);}else if(editing<4){samples[editing]=m;}else{extra[editing-4]=m;}
-render();dlg.close();
-};
-document.getElementById('dlg-delete').onclick=()=>{
-if(editing>=4){extra.splice(editing-4,1);}
-else if(editing>=0){samples.splice(editing,1);}
-render();dlg.close();
-};
-render();
+(() => {
+  const baseRecipients = [
+    {name:"Sarah Williams", detail:"Sister"},
+    ,{name:"Michael Williams", detail:"Brother"}
+    ,{name:"David Lee", detail:"Friend"}
+    ,{name:"Anna Park", detail:"Neighbor"}
+  ];
+  const samples = [
+    {title:"Sample cremation agreement (fictional)",category:"Services arranged after death",company:"Example Funeral Services",country:"Thailand",contact:"Service Coordinator",phone:"+66-2-555-0101",email:"care@example.com",website:"https://example.com",ref:"EX-0001",date:"2026-10-01",service:"Cremation service",details:"Sample service details.",notes:"Fictional sample record.",recipients:["Sarah Williams — Sister"]},
+    {title:"Sample repatriation receipt (fictional)",category:"Services arranged after death",company:"Example Repatriation Co.",country:"Thailand",contact:"Operations",phone:"+66-2-555-0102",email:"ops@example.com",website:"https://example.com",ref:"EX-0002",date:"2026-10-15",service:"Repatriation service",details:"Sample service details.",notes:"Fictional sample record.",recipients:["Michael Williams — Brother"]}
+  ];
+  const extra = [];
+  let editing = -1;
+  const thumbs = document.getElementById("thumbs");
+  const dialog = document.getElementById("doc-dialog");
+  const fileInput = document.getElementById("f-files");
+  const fileList = document.getElementById("file-list");
+  const recipList = document.getElementById("recip-list");
+  const extraRecipients = document.getElementById("extra-recipients");
+  const F = {title:document.getElementById("f-title"),category:document.getElementById("f-category"),company:document.getElementById("f-company"),country:document.getElementById("f-country"),contact:document.getElementById("f-contact"),phone:document.getElementById("f-phone"),email:document.getElementById("f-email"),website:document.getElementById("f-website"),ref:document.getElementById("f-ref"),date:document.getElementById("f-date"),service:document.getElementById("f-service"),details:document.getElementById("f-details"),notes:document.getElementById("f-notes")};
+  function all(){return [...samples,...extra];}
+  function render(){
+    thumbs.replaceChildren();
+    const list=all();
+    for(let i=0;i<8;i++){
+      const b=document.createElement("button");b.type="button";
+      if(i<list.length){
+        b.className="thumb filled";
+        const s=document.createElement("strong");s.textContent=list[i].title||"Untitled";
+        const t=document.createElement("span");t.textContent=list[i].service||list[i].category||"View document";
+        b.append(s,t);
+        b.addEventListener("click",()=>openDoc(i));
+        b.setAttribute("aria-label","View "+(list[i].title||"document"));
+      }else{
+        b.className="thumb empty";
+        const s=document.createElement("strong");s.textContent="";
+        const t=document.createElement("span");t.textContent="Empty";
+        b.append(s,t);b.disabled=true;b.setAttribute("aria-label","Empty document placeholder");
+      }
+      thumbs.appendChild(b);
+    }
+  }
+  function renderRecipients(selected){
+    recipList.replaceChildren();
+    baseRecipients.forEach(r=>{
+      const label=r.name+(r.detail?" — "+r.detail:"");
+      const lab=document.createElement("label");lab.className="check";
+      const cb=document.createElement("input");cb.type="checkbox";cb.className="recip-check";cb.value=label;
+      cb.checked=(selected||[]).includes(label);
+      const sp=document.createElement("span");sp.textContent=label;
+      lab.append(cb,sp);recipList.appendChild(lab);
+    });
+  }
+  function addRecipientRow(name){
+    const row=document.createElement("div");row.className="recip-row";
+    const inp=document.createElement("input");inp.type="text";inp.placeholder="Recipient name";inp.className="extra-recip-name";inp.value=name||"";inp.setAttribute("aria-label","Additional recipient name");
+    const wrap=document.createElement("div");wrap.style.marginTop="8px";
+    const del=document.createElement("button");del.type="button";del.className="small-btn";del.textContent="Delete recipient";
+    del.addEventListener("click",()=>row.remove());
+    wrap.appendChild(del);row.append(inp,wrap);extraRecipients.appendChild(row);
+  }
+  document.getElementById("add-recipient").addEventListener("click",()=>addRecipientRow(""));
+  function collectRecipients(){
+    const list=Array.from(recipList.querySelectorAll(".recip-check:checked"),c=>c.value);
+    extraRecipients.querySelectorAll(".extra-recip-name").forEach(n=>{const v=n.value.trim();if(v)list.push(v);});
+    return list;
+  }
+  function openDoc(i){
+    editing=i;const m=all()[i];
+    document.getElementById("dialog-title").textContent=m.title||"Contract or Receipt";
+    Object.keys(F).forEach(k=>F[k].value=m[k]||"");
+    fileInput.value="";fileList.textContent=m.files||"";
+    extraRecipients.replaceChildren();
+    const base=(m.recipients||[]).filter(r=>baseRecipients.some(b=>(b.name+(b.detail?" — "+b.detail:""))===r));
+    const custom=(m.recipients||[]).filter(r=>!baseRecipients.some(b=>(b.name+(b.detail?" — "+b.detail:""))===r));
+    renderRecipients(m.recipients||[]);
+    custom.forEach(c=>addRecipientRow(c));
+    document.getElementById("delete-doc").hidden=false;
+    dialog.showModal();
+  }
+  function openNew(){
+    editing=-1;
+    document.getElementById("dialog-title").textContent="New Contract or Receipt";
+    Object.values(F).forEach(f=>f.value="");
+    document.getElementById("f-category").value="Services arranged after death";
+    fileInput.value="";fileList.textContent="";
+    extraRecipients.replaceChildren();renderRecipients([]);
+    document.getElementById("delete-doc").hidden=true;
+    dialog.showModal();
+  }
+  document.getElementById("open-new").addEventListener("click",openNew);
+  document.getElementById("close-dialog").addEventListener("click",()=>dialog.close());
+  document.getElementById("close-dialog-top").addEventListener("click",()=>dialog.close());
+  document.getElementById("save-doc").addEventListener("click",()=>{
+    const m={};Object.keys(F).forEach(k=>m[k]=F[k].value.trim());
+    m.files=fileList.textContent||"";m.recipients=collectRecipients();
+    if(editing<0)extra.push(m);
+    else if(editing<samples.length)samples[editing]=m;
+    else extra[editing-samples.length]=m;
+    render();dialog.close();
+  });
+  document.getElementById("delete-doc").addEventListener("click",()=>{
+    if(editing>=samples.length)extra.splice(editing-samples.length,1);
+    else if(editing>=0)samples.splice(editing,1);
+    render();dialog.close();
+  });
+  fileInput.addEventListener("change",()=>{fileList.textContent=Array.from(fileInput.files,f=>f.name).join(", ");});
+  render();
+})();
 </script>
 </body>
 </html>
