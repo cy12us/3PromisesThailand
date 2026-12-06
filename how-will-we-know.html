@@ -31,6 +31,7 @@
     .site-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:25px}
     .brand{display:flex;align-items:center;max-width:355px;min-width:0}
     .brand img{width:340px;max-width:100%;height:auto;display:block}
+    .header-actions{display:flex;align-items:center;gap:12px}
     .back{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;padding:10px 16px;border-radius:100px;border:1px solid rgba(33,70,61,.16);background:rgba(255,255,255,.62);text-decoration:none;font-size:12px;font-weight:500;transition:background .2s,transform .2s;box-shadow:0 2px 8px rgba(53,85,83,.025)}
     .back:hover{background:#fff;transform:translateY(-1px)}
     .back svg{width:15px;height:15px}
@@ -173,9 +174,11 @@
       .next{padding:21px}.next h2{font-size:21px}
       footer{align-items:flex-start;flex-direction:column}.wrap{width:min(100% - 30px,990px)}
       .universal-nav-cols{grid-template-columns:1fr;gap:28px}
+      .header-actions{gap:8px}
     }
     @media (max-width:440px){
       .brand{max-width:200px}.brand img{width:200px}.back{font-size:0;padding:9px}.back svg{width:18px;height:18px}
+      .header-actions #backBtn{font-size:10px;padding:8px 10px}
       h1{font-size:37px}.intro{font-size:15px}.mini-card{grid-template-columns:minmax(0,1fr) 100px;padding:14px}.qr-placeholder{width:99px;height:102px}
       .channel{font-size:10px}.step-card h2{font-size:27px}.outcome{padding:23px 21px}.outcome h3{font-size:22px}.promises-line{padding:15px 17px}.after-head{gap:14px}
     }
@@ -188,7 +191,10 @@
 <a aria-label="3PromisesThailand Home" class="brand" href="index.html">
 <img alt="3PromisesThailand" height="110" src="logo-v26-dark.svg" width="450"/>
 </a>
+<div class="header-actions">
+<button class="back" id="backBtn" type="button">← Back</button>
 <button class="back nav-trigger" id="navTrigger" type="button" aria-haspopup="dialog" aria-controls="universalNav">Explore the Service <span class="nav-hamburger" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
 </header>
 <section aria-labelledby="page-title" class="hero">
 <p class="eyebrow">HOW WE'RE NOTIFIED</p>
@@ -329,6 +335,15 @@
       feedback.textContent = copied ? 'Copied!' : 'Select the text to copy';
       if (!copied) document.getElementById('sample-message').focus?.();
     });
+</script>
+<script>
+document.getElementById('backBtn').addEventListener('click',function(){
+  if(window.history.length>1){
+    window.history.back();
+  }else{
+    window.location.href='how-it-works.html';
+  }
+});
 </script>
 <script>
 (function(){
