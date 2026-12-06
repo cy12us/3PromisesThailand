@@ -66,6 +66,11 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 .ec-auth-intro,.ec-auth-note{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 8px}
 .ec-auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
 .ec-auth-options{margin-top:8px}
+.sc-privacy{font-size:13px;color:#223E35;line-height:1.5;margin:8px 0 0}
+.sc-auth-title{font-size:14px;font-weight:700;color:#223E35;margin:20px 0 6px}
+.sc-auth-intro,.sc-auth-note{font-size:13px;color:#223E35;line-height:1.5;margin:0 0 8px}
+.sc-auth-note{font-size:12px;color:#717B75;margin:12px 0 0}
+.sc-auth-options{margin-top:8px}
 #yi-summary{font-size:14px;color:#223E35;margin:10px 0 0;line-height:1.5}
 #yi-summary.empty{color:#717B75}
 </style>
@@ -194,11 +199,21 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <dialog id="sc-dialog">
 <div class="dlg-body">
 <div class="dlg-head"><h3 id="sc-title">Secondary contact</h3><button type="button" class="dlg-close" id="sc-close-top" aria-label="Close">×</button></div>
+<p class="sc-privacy">We respect your privacy and freedom of choice.</p>
+<p class="sc-privacy">If a field does not apply to your secondary contact, you do not know the information, or you prefer not to provide it, simply leave it blank.</p>
+<p class="sc-privacy">We encourage you to provide at least one reliable means of contacting each person you designate.</p>
+<p class="sc-privacy">You may add, update or remove this information at any time.</p>
 <label class="fld" for="sc-name">Name</label><input type="text" id="sc-name">
 <label class="fld" for="sc-rel">Relationship</label><input type="text" id="sc-rel">
 <label class="fld" for="sc-phone">Phone</label><input type="text" id="sc-phone">
 <label class="fld" for="sc-email">Email</label><input type="email" id="sc-email">
 <label class="fld" for="sc-note">Note</label><textarea id="sc-note"></textarea>
+<p class="sc-auth-title">Authorization to Share This Contact's Information</p>
+<p class="sc-auth-intro">Select the parties with whom you authorize 3 Promises Thailand to share this person's contact information when appropriate.</p>
+<label class="check"><input type="checkbox" id="sc-share-embassy"><span>My embassy or consulate</span></label>
+<label class="check"><input type="checkbox" id="sc-share-authorities"><span>Local authorities</span></label>
+<div id="sc-share-contacts" class="sc-auth-options"></div>
+<p class="sc-auth-note">Your authorization helps the people looking out for you communicate with one another when it matters most. You may update or withdraw your authorization at any time.</p>
 <div class="action-row"><div class="action-main">
 <button type="button" class="btn-save" id="sc-save">Save</button>
 <button type="button" class="btn-add" id="sc-delete">Delete</button>
@@ -394,21 +409,56 @@ if(removed){
     const authorization=ecAuthorization(contact);
     authorization.contacts=authorization.contacts.filter(id=>id!==removed.id);
   });
+  scAll().forEach(contact=>{
+    const sa=scAuthorization(contact);
+    sa.contacts=sa.contacts.filter(id=>id!==removed.id);
+  });
 }
 }
-ecRender();ecDlg.close();
+ecRender();scRender();ecDlg.close();
 };
 ecRender();
 
 const scSamples = [
-{name:"David Lee",rel:"Friend",phone:"+1-212-555-0165",email:"david.l@example.com",note:"Secondary contact."},
-{name:"Anna Park",rel:"Neighbor",phone:"+1-212-555-0188",email:"anna.p@example.com",note:"Secondary contact."}
+{id:"sc-sample-david",name:"David Lee",rel:"Friend",phone:"+1-212-555-0165",email:"david.l@example.com",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}},
+{id:"sc-sample-anna",name:"Anna Park",rel:"Neighbor",phone:"+1-212-555-0188",email:"anna.p@example.com",note:"Secondary contact.",authorization:{embassy:false,localAuthorities:false,contacts:[]}}
 ];
 let scExtra = [];
 let scEditing = -1;
+let scIdCounter = 0;
 const scThumbs = document.getElementById('sc-thumbs');
 const scDlg = document.getElementById('sc-dialog');
+const scShareContacts = document.getElementById('sc-share-contacts');
 function scAll(){ return [...scSamples, ...scExtra]; }
+function scAuthorization(contact){
+  if(!contact.authorization){
+    contact.authorization={embassy:false,localAuthorities:false,contacts:[]};
+  }
+  if(!Array.isArray(contact.authorization.contacts)){
+    contact.authorization.contacts=[];
+  }
+  return contact.authorization;
+}
+function scRenderAuthorization(){
+  const contact=scEditing<0 ? null : scAll()[scEditing];
+  const authorization=contact ? scAuthorization(contact) : {embassy:false,localAuthorities:false,contacts:[]};
+  document.getElementById('sc-share-embassy').checked=!!authorization.embassy;
+  document.getElementById('sc-share-authorities').checked=!!authorization.localAuthorities;
+  scShareContacts.replaceChildren();
+  ecAll().forEach(other=>{
+    const label=document.createElement('label');
+    label.className='check';
+    const input=document.createElement('input');
+    input.type='checkbox';
+    input.className='sc-share-contact';
+    input.value=other.id;
+    input.checked=authorization.contacts.includes(other.id);
+    const text=document.createElement('span');
+    text.textContent=other.name+(other.rel ? " — "+other.rel : "");
+    label.append(input,text);
+    scShareContacts.appendChild(label);
+  });
+}
 function scRender(){
 scThumbs.innerHTML="";
 const list = scAll();
@@ -427,23 +477,41 @@ document.getElementById('sc-rel').value=m.rel||"";
 document.getElementById('sc-phone').value=m.phone||"";
 document.getElementById('sc-email').value=m.email||"";
 document.getElementById('sc-note').value=m.note||"";
+scRenderAuthorization();
 scDlg.showModal();
 }
 document.getElementById('sc-new').onclick=()=>{
 scEditing=-1;
 document.getElementById('sc-title').textContent="New secondary contact";
 ['sc-name','sc-rel','sc-phone','sc-email','sc-note'].forEach(id=>document.getElementById(id).value="");
+scRenderAuthorization();
 scDlg.showModal();
 };
 document.getElementById('sc-close').onclick=()=>scDlg.close();
 document.getElementById('sc-close-top').onclick=()=>scDlg.close();
 document.getElementById('sc-save').onclick=()=>{
-const m={name:document.getElementById('sc-name').value,rel:document.getElementById('sc-rel').value,phone:document.getElementById('sc-phone').value,email:document.getElementById('sc-email').value,note:document.getElementById('sc-note').value};
-if(scEditing<0){scExtra.push(m);}else if(scEditing<2){scSamples[scEditing]=m;}else{scExtra[scEditing-2]=m;}
+const existing=scEditing<0 ? null : scAll()[scEditing];
+const authorization={
+  embassy:document.getElementById('sc-share-embassy').checked,
+  localAuthorities:document.getElementById('sc-share-authorities').checked,
+  contacts:Array.from(scShareContacts.querySelectorAll('.sc-share-contact:checked'),input=>input.value)
+};
+const m={
+id:existing ? existing.id : "sc-contact-"+(++scIdCounter),
+name:document.getElementById('sc-name').value,
+rel:document.getElementById('sc-rel').value,
+phone:document.getElementById('sc-phone').value,
+email:document.getElementById('sc-email').value,
+note:document.getElementById('sc-note').value,
+authorization
+};
+if(scEditing<0){scExtra.push(m);}else if(scEditing<scSamples.length){scSamples[scEditing]=m;}else{scExtra[scEditing-scSamples.length]=m;}
 scRender();scDlg.close();
 };
 document.getElementById('sc-delete').onclick=()=>{
-if(scEditing>=2){scExtra.splice(scEditing-2,1);}else if(scEditing>=0){scSamples.splice(scEditing,1);}
+if(scEditing<0){}
+else if(scEditing<scSamples.length){scSamples.splice(scEditing,1);}
+else{scExtra.splice(scEditing-scSamples.length,1);}
 scRender();scDlg.close();
 };
 scRender();
