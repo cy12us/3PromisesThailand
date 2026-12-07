@@ -69,7 +69,13 @@ dialog input:focus,dialog textarea:focus{outline:3px solid #395950;outline-offse
   <p class="panel-desc">Write, edit or delete messages and change recipients at any time. Messages are securely stored and delivered to your designated recipients after your death has been officially verified. 
 
 Recipients must verify their identity and email address and sign a digital consent form before receiving their decryption codes.</p>
-  <button type="button" class="btn-save" id="open-new">+ New Message</button>
+<div id="test-auth" style="margin:12px 0;padding:12px;border:1px dashed #999;border-radius:12px;">
+<strong>TEST sign-in (test only)</strong><br>
+<input type="email" id="test-email" placeholder="you@test.com" autocomplete="off" style="max-width:280px;">
+<button type="button" id="test-send-link">Send TEST link</button>
+<span id="test-auth-status" style="font-size:12px;margin-left:8px;"></span>
+</div>
+<button type="button" class="btn-save" id="open-new">+ New Message</button>
 </div>
 <div class="panel">
   <h3>Saved Messages</h3>
