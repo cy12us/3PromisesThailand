@@ -193,5 +193,19 @@ Recipients must verify their identity and email address and sign a digital conse
   render();
 })();
 </script>
+<script>
+// TEST-only sign-in for TEST tables
+document.getElementById("test-send-link").addEventListener("click", async () => {
+  const email = document.getElementById("test-email").value.trim();
+  const status = document.getElementById("test-auth-status");
+  if (!email) { status.textContent = "Enter a TEST email first."; return; }
+  status.textContent = "Sending TEST link...";
+  const { error } = await sb.auth.signInWithOtp({
+    email,
+    options: { emailRedirectTo: window.location.href }
+  });
+  status.textContent = error ? ("TEST error: " + error.message) : "Check that email for TEST login link.";
+});
+</script>
 </body>
 </html>
