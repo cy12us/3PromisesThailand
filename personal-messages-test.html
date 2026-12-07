@@ -1,4 +1,4 @@
-<!-- personal-messages.html -->
+<!-- personal-messages-test.html -->
 <!doctype html>
 <html lang="en">
 <head>
@@ -186,7 +186,7 @@ Recipients must verify their identity and email address and sign a digital conse
     const { data: rec, error: recErr } = await sb.from("pm_test_recipients").insert([{
       user_id: user.id,
       first_name: m.first, middle_name: m.middle, last_name: m.last,
-      relationship: m.rel, email: m.email, phone: m.phone
+      relationship: m.rel, email: m.email, phone: m.phone, line_id: m.line
     }]).select().single();
     if(recErr){ alert("TEST recipient error: "+recErr.message); return; }
     const { error: msgErr } = await sb.from("pm_test_messages").insert([{
