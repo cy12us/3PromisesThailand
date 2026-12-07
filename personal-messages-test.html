@@ -92,6 +92,8 @@ Recipients must verify their identity and email address and sign a digital conse
     <input type="email" id="f-email" autocomplete="off">
     <label class="fld" for="f-phone">Telephone number<span class="req">Optional</span></label>
     <input type="text" id="f-phone" autocomplete="off">
+    <label class="fld" for="f-line">LINE ID<span class="req">Optional</span></label>
+    <input type="text" id="f-line" autocomplete="off">
     <label class="fld" for="f-subject">Subject<span class="req">Optional</span></label>
     <input type="text" id="f-subject" autocomplete="off">
     <label class="fld" for="f-body">Personal message<span class="req">Required unless a file is attached</span></label>
@@ -121,7 +123,7 @@ Recipients must verify their identity and email address and sign a digital conse
   const fileInput = document.getElementById("f-files");
   const fileList = document.getElementById("file-list");
   const dateLine = document.getElementById("date-line");
-  const F = {first:document.getElementById("f-first"),middle:document.getElementById("f-middle"),last:document.getElementById("f-last"),rel:document.getElementById("f-rel"),email:document.getElementById("f-email"),phone:document.getElementById("f-phone"),subject:document.getElementById("f-subject"),body:document.getElementById("f-body")};
+  const F = {first:document.getElementById("f-first"),middle:document.getElementById("f-middle"),last:document.getElementById("f-last"),rel:document.getElementById("f-rel"),email:document.getElementById("f-email"),phone:document.getElementById("f-phone"),line:document.getElementById("f-line"),subject:document.getElementById("f-subject"),body:document.getElementById("f-body")};
   function today(){return new Date().toISOString().slice(0,10);}
   function all(){return [...samples,...extra];}
   function nameOf(m){return [m.first,m.middle,m.last].filter(Boolean).join(" ") || "Untitled";}
