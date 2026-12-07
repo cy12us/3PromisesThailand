@@ -177,9 +177,23 @@ Recipients must verify their identity and email address and sign a digital conse
   document.getElementById("open-new").addEventListener("click",openNew);
   document.getElementById("close-dialog").addEventListener("click",()=>dialog.close());
   document.getElementById("close-dialog-top").addEventListener("click",()=>dialog.close());
-  document.getElementById("save-msg").addEventListener("click",()=>{
+    document.getElementById("save-msg").addEventListener("click", async ()=>{
     const m={};Object.keys(F).forEach(k=>m[k]=F[k].value.trim());
     m.files=fileList.textContent||"";
+    // TEST-only Supabase save
+    const { data: { user } } = await sb.auth.getUser();
+    if(!user){ alert("TEST: send login link first."); return; }
+    const { data: rec, error: recErr } = await sb.from("pm_test_recipients").insert([{
+      user_id: user.id,
+      first_name: m.first, middle_name: m.middle, last_name: m.last,
+      relationship: m.rel, email: m.email, phone: m.phone
+    }]).select().single();
+    if(recErr){ alert("TEST recipient error: "+recErr.message); return; }
+    const { error: msgErr } = await sb.from("pm_test_messages").insert([{
+      user_id: user.id, recipient_id: rec.id,
+      subject_cipher: m.subject, body_cipher: m.body
+    }]);
+    if(msgErr){ alert("TEST message error: "+msgErr.message); return; }
     if(editing<0){m.created=today();m.updated=today();extra.push(m);}
     else{const cur=all()[editing];m.created=cur.created||today();m.updated=today();if(editing<samples.length)samples[editing]=m;else extra[editing-samples.length]=m;}
     render();dialog.close();
