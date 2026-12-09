@@ -186,7 +186,7 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
    </nav>
  </header>
  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-interactive" id="heroInteractive" tabindex="0" role="link" aria-label="Explore the three services" data-href="three-services.html">
+    <div class="hero-interactive" id="heroInteractive" tabindex="0" role="group" aria-label="Homepage headlines. Activate to toggle.">
       <div class="hero-layer hero-layer-default" aria-hidden="false">
         <p class="hero-eyebrow">3 PROMISES THAILAND</p>
         <p class="hero-white" id="hero-title">You're thousands of miles<br>from home.</p>
@@ -299,35 +299,37 @@ markCurrent();
 (function(){
 var box=document.getElementById('heroInteractive');
 if(!box)return;
-var target=box.getAttribute('data-href')||'three-services.html';
 var def=box.querySelector('.hero-layer-default');
 var svc=box.querySelector('.hero-layer-service');
+var svcTitle=box.querySelector('.svc-title');
+var svcLink=box.querySelector('.svc-link');
 var isTouch=window.matchMedia('(hover: none)').matches;
 function setState(revealed){
 box.classList.toggle('is-revealed',revealed);
 if(def)def.setAttribute('aria-hidden',revealed?'true':'false');
 if(svc)svc.setAttribute('aria-hidden',revealed?'false':'true');
 }
-function go(){window.location.href=target;}
+function showSecond(){setState(true);}
+function showFirst(){setState(false);}
+function toggle(){setState(!box.classList.contains('is-revealed'));}
+if(def){
+def.style.cursor='pointer';
+def.addEventListener('click',function(e){e.stopPropagation();showSecond();});
+}
+if(svcTitle){
+svcTitle.style.cursor='pointer';
+svcTitle.addEventListener('click',function(e){e.stopPropagation();showFirst();});
+}
 if(!isTouch){
 box.addEventListener('mouseenter',function(){setState(true);});
 box.addEventListener('mouseleave',function(){setState(false);});
-box.addEventListener('click',function(e){
-if(e.target.closest('.svc-link'))return;
-go();
-});
 box.addEventListener('keydown',function(e){
-if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}
+if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}
 });
 }else{
 box.setAttribute('role','button');
-box.addEventListener('click',function(e){
-if(e.target.closest('.svc-link'))return;
-setState(!box.classList.contains('is-revealed'));
-});
-box.addEventListener('keydown',function(e){
-if(e.key==='Enter'||e.key===' '){e.preventDefault();setState(!box.classList.contains('is-revealed'));}
-});
+if(def){def.addEventListener('click',function(e){e.stopPropagation();showSecond();});}
+if(svcTitle){svcTitle.addEventListener('click',function(e){e.stopPropagation();showFirst();});}
 document.addEventListener('click',function(e){if(!box.contains(e.target))setState(false);});
 document.addEventListener('touchmove',function(e){if(!box.contains(e.target))setState(false);},{passive:true});
 }
