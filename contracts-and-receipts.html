@@ -110,7 +110,17 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   </table>
   <h3 style="margin-top:22px">What if you authorize us to receive a confidential document?</h3>
   <p class="access-note">We receive it after your death has been officially verified, just as any other designated recipient would.</p>
-  <p class="access-note">However, receiving a document does not expand our professional stewardship responsibilities beyond their established scope.</p>
+  <p class="access-note">Professional stewardship applies exclusively to independently arranged and paid services intended to be carried out after your death.</p>
+  <p class="access-note">Our responsibilities are limited to:</p>
+  <ul class="scope-list">
+    <li>Communicating with your service providers.</li>
+    <li>Following up on the services you independently arranged and paid for.</li>
+    <li>Documenting their progress, completion or non-completion.</li>
+    <li>Keeping your designated contacts informed.</li>
+  </ul>
+  <p class="access-note">We do not interpret contracts, enforce agreements, collect debts, resolve disputes or administer estates.</p>
+  <p class="access-note">For all other contracts, receipts and documents, our responsibility begins and ends with secure storage and authorized delivery.</p>
+  <p class="access-note">Designating 3 Promises Thailand as a recipient does not expand these responsibilities.</p>
   <h3 style="margin-top:22px">Your Information, Your Decision</h3>
   <p class="access-note">You may grant or withdraw authorization at any time during your lifetime.</p>
   <p class="access-note">Our ability to follow up with independently arranged service providers depends on the information and documentation you authorize us to receive.</p>
@@ -359,7 +369,7 @@ dialog input:focus,dialog textarea:focus,dialog select:focus{outline:3px solid #
   document.getElementById("close-dialog").addEventListener("click",()=>dialog.close());
   document.getElementById("close-dialog-top").addEventListener("click",()=>dialog.close());
   document.getElementById("save-doc").addEventListener("click",()=>{
-    const m={};Object.keys(F).forEach(k=>m[k]=F[k].value.trim());
+    const m={};Object.keys(F).forEach(k=>F[k].value=m[k].value.trim());
     m.files=fileList.textContent||"";
     m.steward=categorySel.value==="Services arranged after death" && !stewardDeleted && stewardBox.checked;
     m.stewardDeleted=stewardDeleted;
