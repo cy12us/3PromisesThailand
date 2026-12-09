@@ -24,7 +24,10 @@ header.app { background:transparent; }
 .crumb{font-size:12px;color:#7b8e89;margin:26px 0 4px}
 .wrap > h1{letter-spacing:-.056em;font-weight:200;font-size:clamp(35px,4.1vw,51px);line-height:1.16;margin:0 0 14px;color:#173f38}
 .page-intro{font-size:15px;color:#557068;max-width:760px;margin:0 0 12px;line-height:1.6}
-.page-intro + .page-intro{font-size:14px;margin:0 0 22px;line-height:1.65}
+.info-section{max-width:760px;margin:0 0 22px}
+.info-section h3{font-size:17px;font-weight:700;color:#223E35;margin:20px 0 8px}
+.info-section p{font-size:14px;color:#557068;line-height:1.65;margin:0 0 10px}
+.info-section a{color:#264a3e}
 .ec-row{display:flex;gap:18px;align-items:flex-start}
 .ec-label{flex:0 0 190px;min-width:0}
 .ec-label h3{margin:0 0 8px}
@@ -99,7 +102,19 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <p class="crumb">Customer Dashboard / Personal Information</p>
 <h1>Personal Information</h1>
 <p class="page-intro">Manage your personal information, emergency contacts and secondary contacts in one place. Keeping this information up to date helps 3 Promises Thailand communicate with the people looking out for you when assistance or notification is needed.</p>
-<p class="page-intro">You can add, update or remove optional information and manage your sharing preferences at any time.</p>
+<div class="info-section">
+<h3>Information Security and Access</h3>
+<p>Your personal information is encrypted during transmission and while in storage.</p>
+<p>Unlike Confidential Information, authorized 3 Promises Thailand personnel may access this information when necessary to establish, verify and maintain your account and to facilitate communication when assistance or notification is needed.</p>
+<h3>Information Sharing and Authorization</h3>
+<p>With your authorization, we may share your identity verification details and emergency contact information with your embassy or consulate, along with any other information you authorize us to share, to facilitate assistance or notification.</p>
+<p>In providing our services, we share your personal information only in accordance with your authorization.</p>
+<p>Your information sharing permissions are managed in accordance with Thailand's Personal Data Protection Act (PDPA) and our <a href="privacy.html">Privacy Policy</a>.</p>
+<h3>Your Information, Your Decision</h3>
+<p>You can add, update or remove optional information and grant, change or withdraw your sharing permissions at any time.</p>
+<p>Withholding or withdrawing certain permissions may limit our ability to facilitate assistance or notification.</p>
+<p>3 Promises Thailand respects your privacy, freedom of choice and right to control your personal information.</p>
+</div>
 <div class="panel">
 <div class="ec-row">
 <div class="ec-label">
@@ -227,14 +242,14 @@ dialog .row5 > div:nth-child(3){grid-column:1 / -1}
 <label class="fld" for="sc-name">Name</label><input type="text" id="sc-name">
 <label class="fld" for="sc-rel">Relationship</label><input type="text" id="sc-rel">
 <label class="fld" for="sc-phone">Phone</label><input type="text" id="sc-phone">
-<label class="fld" for="sc-email">Email</label><input type="email" id="sc-email">
+<label class="fld" for="sc-email">Email</label><input type="text" id="sc-email">
 <label class="fld" for="sc-line">Line ID</label><input type="text" id="sc-line">
 <label class="fld" for="sc-whatsapp">WhatsApp</label><input type="text" id="sc-whatsapp">
 <label class="fld" for="sc-note">Note</label><textarea id="sc-note"></textarea>
 <p class="sc-auth-title">Authorization to Share This Contact's Information</p>
 <p class="sc-auth-intro">Select the parties with whom you authorize 3 Promises Thailand to share this person's contact information when appropriate.</p>
-<label class="check"><input type="checkbox" id="sc-share-embassy"><span>My embassy or consulate</span></label>
-<label class="check"><input type="checkbox" id="sc-share-authorities"><span>Local authorities</span></label>
+<label class="check"><input type="checkbox" id="ec-share-embassy"><span>My embassy or consulate</span></label>
+<label class="check"><input type="checkbox" id="ec-share-authorities"><span>Local authorities</span></label>
 <div id="sc-share-contacts" class="sc-auth-options"></div>
 <p class="sc-auth-note">Your authorization helps the people looking out for you communicate with one another when it matters most. You may update or withdraw your authorization at any time.</p>
 <div class="action-row"><div class="action-main">
