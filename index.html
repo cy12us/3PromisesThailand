@@ -200,18 +200,18 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
     <!-- ASK-01 Ask 3Promises TEST UI -->
     <div class="ask-wrap" id="askBlock" aria-labelledby="ask-title">
       <h2 class="ask-title" id="ask-title">Ask 3Promises</h2>
-      <form class="ask-form" id="askForm" onsubmit="return false;">
+      <div class="ask-form">
         <input class="ask-input" id="askInput" type="text" placeholder="What would you like to know?" autocomplete="off" maxlength="1000" aria-label="What would you like to know?">
-        <button class="ask-submit" type="submit" aria-label="Ask">↑</button>
-      </form>
+        <button class="ask-submit" id="askSubmit" type="button" aria-label="Ask">↑</button>
+      </div>
       <p class="ask-caption">AI-powered answers about our company and services.</p>
       <p class="ask-notice">AI information assistant. Please do not share personal or confidential information. Not for emergencies or incident reports. <a href="/privacy.html">Privacy notice</a></p>
       <div class="ask-window" id="askWindow" hidden>
         <div class="ask-log" id="askLog" aria-live="polite"></div>
-        <form class="ask-follow" id="askFollow" onsubmit="return false;">
+        <div class="ask-follow">
           <input id="askFollowInput" type="text" placeholder="Follow up..." autocomplete="off">
-          <button type="submit">Send</button>
-        </form>
+          <button id="askFollowBtn" type="button">Send</button>
+        </div>
         <div class="ask-actions">
           <button type="button" id="askClear">Clear</button>
           <button type="button" id="askClose">Close</button>
@@ -340,9 +340,9 @@ document.addEventListener('click',function(e){
 <script>
 (function(){
 function $(id){return document.getElementById(id);}
-var form=$('askForm'), input=$('askInput'), win=$('askWindow'), log=$('askLog');
-var follow=$('askFollow'), followInput=$('askFollowInput');
-if(!form||!input||!win||!log)return;
+var input=$('askInput'), btn=$('askSubmit'), win=$('askWindow'), log=$('askLog');
+var fInput=$('askFollowInput'), fBtn=$('askFollowBtn');
+if(!input||!btn||!win||!log)return;
 function showWin(){ win.hidden=false; win.removeAttribute('hidden'); win.style.display='block'; }
 function addQA(q){
   var qp=document.createElement('p'); qp.className='ask-q'; qp.textContent=q;
@@ -350,19 +350,21 @@ function addQA(q){
   log.appendChild(qp); log.appendChild(ap);
   log.scrollTop=log.scrollHeight;
 }
-function submitQ(src){
-  var q=(src&&src.value||'').trim();
-  if(!q)return false;
+function submitFrom(el){
+  var q=(el&&el.value||'').trim();
+  if(!q) return;
   showWin();
   addQA(q);
-  src.value='';
-  if(src===input){ try{input.focus();}catch(e){} }
-  return false;
+  el.value='';
 }
-form.addEventListener('submit',function(e){ if(e)e.preventDefault(); if(e)e.stopPropagation(); submitQ(input); return false; });
-if(follow){ follow.addEventListener('submit',function(e){ if(e)e.preventDefault(); if(e)e.stopPropagation(); submitQ(followInput); return false; }); }
+btn.addEventListener('click',function(){ submitFrom(input); });
+input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); submitFrom(input); } });
+if(fBtn&&fInput){
+  fBtn.addEventListener('click',function(){ submitFrom(fInput); });
+  fInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); submitFrom(fInput); } });
+}
 var clearBtn=$('askClear'), closeBtn=$('askClose');
-if(clearBtn)clearBtn.addEventListener('click',function(){ log.innerHTML=''; if(followInput)followInput.value=''; });
+if(clearBtn)clearBtn.addEventListener('click',function(){ log.innerHTML=''; if(fInput)fInput.value=''; });
 if(closeBtn)closeBtn.addEventListener('click',function(){ win.hidden=true; win.style.display='none'; });
 })();
 </script>
