@@ -38,14 +38,31 @@ a{ color:inherit; text-decoration:none }
 .hero-tag{letter-spacing:.25em; font-size:12px; font-weight:700; color:#efc489; margin:0 0 22px;}
 h1{font-size:clamp(45px,5.55vw,76px);line-height:1.095;font-weight:200;letter-spacing:-.052em;margin:0 0 29px;max-width:820px;text-wrap:balance;text-shadow:0 2px 26px rgba(0,0,0,.17)}
 h1 em{display:block;font-weight:200;color:#efc489;font-style:normal}
-.hero-summary{font-size:19px;line-height:1.6;max-width:600px;f$
-.hero-cta{display:flex;gap:15px;margin-top:34px;flex-wra.hero-summary{font-size:19px;line-height:1.6;max-width:600px;font-weight:400;color:#e6eee9;margin:0;text-shadow:0 1px 15px rgba(0,0,0,.25)}
+.hero-summary{font-size:19px;line-height:1.6;max-width:600px;font-weight:400;color:#e6eee9;margin:0;text-shadow:0 1px 15px rgba(0,0,0,.25)}
 .hero-cta{display:flex;gap:15px;margin-top:34px;flex-wrap:wrap}
 .cta{display:inline-flex;gap:30px;align-items:center;justify-content:space-between;min-height:54px;padding:0 24px;border-radius:15px;font-size:15px;font-weight:600; transition:transform .2s,background .2s}
 .cta:hover{transform:translateY(-2px)}
 .cta-primary{background:linear-gradient(130deg,#f6d395,#dea957);color:#123d37;box-shadow:0 10px 30px rgba(0,0,0,.16)}
 .cta-secondary{border:1px solid rgba(239,215,169,.75);background:rgba(0,44,48,.38);backdrop-filter:blur(9px)}
 .arrow{font-size:24px;line-height:1;font-weight:300}
+/* Interactive Service One hero */
+.hero-interactive{display:grid;min-height:410px;padding:30px 0;}
+.hero-layer{grid-area:1/1;transition:opacity .65s ease,transform .65s ease;}
+.hero-default{opacity:1;transform:translateY(0);}
+.hero-service{opacity:0;transform:translateY(12px);pointer-events:none;}
+.hero-interactive.is-service .hero-default{opacity:0;transform:translateY(-12px);pointer-events:none;}
+.hero-interactive.is-service .hero-service{opacity:1;transform:translateY(0);pointer-events:auto;}
+.hero-eyebrow{font-size:10px;letter-spacing:3px;color:#E5BD82;margin:0 0 18px;font-weight:700;}
+.hero-white{font-size:clamp(25px,4.5vw,39px);font-weight:200;line-height:1.25;color:#F5F4ED;margin:0;}
+.hero-gold{font-size:clamp(23px,4vw,34px);font-weight:200;line-height:1.25;color:#E5BD82;margin:12px 0 0;}
+.hero-gold-line{width:55px;height:1px;background:#E5BD82;margin-top:22px;}
+.svc-eyebrow{font-size:10px;letter-spacing:3px;color:#E5BD82;margin:0 0 18px;font-weight:700;}
+.svc-head{font-size:clamp(24px,4vw,34px);font-weight:200;line-height:1.25;color:#F5F4ED;margin:0 0 16px;cursor:pointer;background:none;border:0;text-align:left;font-family:inherit;padding:0;}
+.svc-body{font-size:14px;font-weight:300;line-height:1.6;color:#F5F4ED;margin:0 0 8px;max-width:640px;}
+.svc-meanwhile{font-size:18px;font-weight:300;line-height:1.6;color:#E5BD82;margin:14px 0;}
+.svc-explore{display:inline-block;font-size:12px;letter-spacing:1px;color:#E5BD82;margin-top:14px;text-decoration:none;}
+.svc-explore:focus-visible,.hero-interactive:focus-visible{outline:2px solid #E5BD82;outline-offset:4px;}
+.head-toggle{background:none;border:0;padding:0;text-align:left;font-family:inherit;cursor:pointer;display:block;width:100%;}
 .quote-section{max-width:850px; margin-top:170px;}
 .quote-card{position:relative;padding:42px 48px 35px;border-radius:27px;background:rgba(3,44,45,.67);border:1px solid rgba(246,242,225,.31);box-shadow:0 30px 60px rgba(0,29,30,.16);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
 .quote-kicker{font-size:11px;letter-spacing:.2em;font-weight:700;color:#efd09b;margin:0 0 17px}
@@ -75,7 +92,6 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
 .site-footer{padding:0 0 48px;font-size:12px;color:#d3e1d9}
 .site-footer nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .site-footer a{border:1px solid rgba(239,215,169,.4);border-radius:999px;padding:8px 14px;text-decoration:none}
-/* Universal nav overlay */
 .universal-nav{position:fixed;inset:0;z-index:200;overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility .3s}
 .universal-nav.is-open{opacity:1;visibility:visible}
 .universal-nav-bg{position:fixed;inset:0;background:linear-gradient(90deg,rgba(2,35,41,.84),rgba(2,35,41,.68) 45%,rgba(2,35,41,.55)),url(assets/wat-arun-home.webp) center center/cover no-repeat;filter:blur(2px);transform:scale(1.02)}
@@ -98,11 +114,17 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
 @media(max-width:760px){
 .scene{min-height:auto;background-position:61% top;background-size:auto 100%}
 .wrap{width:calc(100% - 36px)}.site-header{padding-top:18px;flex-wrap:wrap;gap:12px}.brand img{width:min(285px,80vw)}
-.hero{margin-top:75px;max-width:100%}.hero-tag{font-size:10px}h1{font-size:clamp(40px,10vw,55px);line-height:1.1;margin-bottom:23px}.hero-summary{font-size:16px;line-height:1.56;max-width:500px}.cta{min-height:48px;font-size:13px;padding:0 18px;gap:18px}.quote-section{margin-top:165px}.quote-card{padding:33px 25px 27px;border-radius:20px}.quote-kicker{font-size:10px}.quote-mark{right:19px;top:27px;font-size:72px}blockquote{font-size:clamp(21px,5.4vw,28px);line-height:1.48}.benefits{margin-top:66px;padding-bottom:32px}.benefits-heading{display:block}.benefits-heading h2{font-size:36px}.benefits-heading p{margin-top:10px}.benefit-grid{grid-template-columns:repeat(2,1fr);gap:10px}.benefit-card{padding:19px 17px;min-height:220px;border-radius:17px}.benefit-card h3{font-size:18px}.benefit-card p{font-size:12px}.benefit-card svg{margin-bottom:14px}
+.hero{margin-top:40px;max-width:100%}.hero-tag{font-size:10px}h1{font-size:clamp(40px,10vw,55px);line-height:1.1;margin-bottom:23px}.hero-summary{font-size:16px;line-height:1.56;max-width:500px}.cta{min-height:48px;font-size:13px;padding:0 18px;gap:18px}.quote-section{margin-top:60px}.quote-card{padding:33px 25px 27px;border-radius:20px}.quote-kicker{font-size:10px}.quote-mark{right:19px;top:27px;font-size:72px}blockquote{font-size:clamp(21px,5.4vw,28px);line-height:1.48}.benefits{margin-top:66px;padding-bottom:32px}.benefits-heading{display:block}.benefits-heading h2{font-size:36px}.benefits-heading p{margin-top:10px}.benefit-grid{grid-template-columns:repeat(2,1fr);gap:10px}.benefit-card{padding:19px 17px;min-height:220px;border-radius:17px}.benefit-card h3{font-size:18px}.benefit-card p{font-size:12px}.benefit-card svg{margin-bottom:14px}
 .universal-nav-cols{grid-template-columns:1fr;gap:28px}
+.hero-interactive{min-height:0;padding:12px 0 18px;}
+.hero-white{font-size:clamp(24px,7.5vw,32px);}
+.hero-gold{font-size:clamp(22px,7vw,29px);}
+.svc-head{font-size:clamp(23px,7vw,30px);}
+.svc-body{font-size:13px;}
+.svc-meanwhile{font-size:16px;}
 }
-@media(max-width:500px){.benefit-grid{grid-template-columns:1fr}.benefit-card{min-height:155px}.hero-cta{gap:9px}.cta{width:100%}.quote-section{margin-top:120px}.benefits-heading h2{font-size:32px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta,.universal-nav,.universal-nav-col a::after{transition:none}}
+@media(max-width:500px){.benefit-grid{grid-template-columns:1fr}.benefit-card{min-height:155px}.hero-cta{gap:9px}.cta{width:100%}.quote-section{margin-top:50px}.benefits-heading h2{font-size:32px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cta,.universal-nav,.universal-nav-col a::after,.hero-layer{transition:none}}
 .benefit-card[href]{display:block;color:inherit;cursor:pointer;transition:background-color .2s ease,border-color .2s ease,transform .2s ease}
 .benefit-card[href]:hover{filter:brightness(.97);transform:translateY(-2px)}
 .benefit-card[href]:focus-visible{outline:3px solid #e6b978;outline-offset:4px}
@@ -133,14 +155,14 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
   .hero-summary{font-size:16px;line-height:1.7;max-width:540px;}
   .hero-cta{margin-top:34px;gap:12px;}
   .cta{min-height:54px;border-radius:13px;font-size:14px;padding-inline:20px;}
-  .quote-section{margin-top:112px;}
+  .quote-section{margin-top:60px;}
   .quote-card{padding:32px 26px 30px;}
 }
 @media (max-width:500px){
   .hero h1{font-size:clamp(35px,9.5vw,44px);}
   .hero-cta{gap:12px;}
   .cta{width:100%;}
-  .quote-section{margin-top:105px;}
+  .quote-section{margin-top:50px;}
 }
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -160,8 +182,25 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
 </div>   </nav>
  </header>
  <section class="hero wrap" aria-labelledby="hero-title">
-    <p class="hero-tag">A SAFETY NET FOR LIFE ABROAD</p>
-    <h1 id="hero-title">You're thousands of miles from home.<em>If something happens to you in Thailand, what happens next?</em></h1>
+    <div class="hero-interactive" id="heroInteractive" tabindex="0" role="button" aria-label="Interactive hero. Activate to explore services.">
+      <div class="hero-layer hero-default" aria-hidden="false">
+        <p class="hero-eyebrow">3 PROMISES THAILAND</p>
+        <button type="button" class="head-toggle" id="headDefault" aria-label="Show Service One">
+          <span class="hero-white">You're thousands of miles<br>from home.</span>
+          <span class="hero-gold">If something happens to you<br>in Thailand, what happens next?</span>
+        </button>
+        <div class="hero-gold-line" aria-hidden="true"></div>
+      </div>
+      <div class="hero-layer hero-service" aria-hidden="true">
+        <p class="svc-eyebrow">SERVICE 01 — COMMUNICATION &amp; COORDINATION</p>
+        <button type="button" class="svc-head" id="headService">Will anyone know who to contact?</button>
+        <p class="svc-body">The person who finds you.<br>The police. The hospital. The morgue. Your embassy.</p>
+        <p class="svc-meanwhile">Meanwhile, your family has no idea that anything has happened to you.</p>
+        <p class="svc-body">We connect the people looking out for you in Thailand with your loved ones overseas.</p>
+        <a class="svc-explore" href="three-services.html">EXPLORE OUR THREE SERVICES →</a>
+      </div>
+    </div>
+    <h1 id="hero-title" hidden>You're thousands of miles from home.</h1>
     <p class="hero-summary" data-i18n="hero.sub">Keep your important information, documents, and personal messages secure and up to date. When the time comes, we deliver.</p>
     <div class="hero-cta"><a class="cta cta-primary" href="https://www.3promisesthailand.com/signup.html">Join the Waitlist <span class="arrow" aria-hidden="true">→</span></a><a class="cta cta-secondary" href="try-demo-free.html">Try the Free Demo <span class="arrow" aria-hidden="true">→</span></a></div>
  </section>
@@ -256,6 +295,36 @@ markCurrent();
 // - Supabase waitlist submit + email notification
 // - Auth check
 // - Analytics
+</script>
+<script>
+(function(){
+var box=document.getElementById('heroInteractive');
+if(!box)return;
+var defBtn=document.getElementById('headDefault');
+var svcBtn=document.getElementById('headService');
+var defLayer=box.querySelector('.hero-default');
+var svcLayer=box.querySelector('.hero-service');
+var fine=window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+function setState(service){
+  box.classList.toggle('is-service',service);
+  defLayer.setAttribute('aria-hidden',service?'true':'false');
+  svcLayer.setAttribute('aria-hidden',service?'false':'true');
+}
+function toggle(){setState(!box.classList.contains('is-service'));}
+if(fine){
+  box.addEventListener('mouseenter',function(){setState(true);});
+  box.addEventListener('mouseleave',function(){setState(false);});
+}
+defBtn.addEventListener('click',function(e){e.stopPropagation();toggle();});
+svcBtn.addEventListener('click',function(e){e.stopPropagation();toggle();});
+box.addEventListener('keydown',function(e){
+  if(e.key==='Enter'||e.key===' '){if(document.activeElement===box){e.preventDefault();toggle();}}
+  if(e.key==='Escape'){setState(false);}
+});
+document.addEventListener('click',function(e){
+  if(!box.contains(e.target))setState(false);
+});
+})();
 </script>
 <script src="js/i18n.js" defer></script>
 </body>
