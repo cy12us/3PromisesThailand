@@ -8,6 +8,8 @@ const MODEL = Deno.env.get("ASK_MODEL") ?? "gpt-4o-mini";
 
 const ALLOWED_ORIGINS = [
   "https://test.3promisesthailand.com",
+  "https://3promisesthailand.com",
+"https://www.3promisesthailand.com",
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ];
