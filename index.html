@@ -45,7 +45,6 @@ h1 em{display:block;font-weight:200;color:#efc489;font-style:normal}
 .cta-primary{background:linear-gradient(130deg,#f6d395,#dea957);color:#123d37;box-shadow:0 10px 30px rgba(0,0,0,.16)}
 .cta-secondary{border:1px solid rgba(239,215,169,.75);background:rgba(0,44,48,.38);backdrop-filter:blur(9px)}
 .arrow{font-size:24px;line-height:1;font-weight:300}
-/* Interactive Service One hero */
 .hero-interactive{display:grid;min-height:410px;padding:30px 0;}
 .hero-layer{grid-area:1/1;transition:opacity .65s ease,transform .65s ease;}
 .hero-default{opacity:1;transform:translateY(0);}
@@ -63,7 +62,6 @@ h1 em{display:block;font-weight:200;color:#efc489;font-style:normal}
 .svc-explore{display:inline-block;font-size:12px;letter-spacing:1px;color:#E5BD82;margin-top:14px;text-decoration:none;}
 .svc-explore:focus-visible,.hero-interactive:focus-visible{outline:2px solid #E5BD82;outline-offset:4px;}
 .head-toggle{background:none;border:0;padding:0;text-align:left;font-family:inherit;cursor:pointer;display:block;width:100%;}
-/* ASK-01 Ask 3Promises */
 .ask-wrap{max-width:860px;margin:0;padding:10px 0 0;}
 .ask-title{font-weight:200;letter-spacing:-.04em;font-size:clamp(28px,3vw,40px);margin:0 0 16px;color:#F5F4ED;}
 .ask-form{display:flex;gap:12px;align-items:center;max-width:560px;}
@@ -74,7 +72,10 @@ h1 em{display:block;font-weight:200;color:#efc489;font-style:normal}
 .ask-notice{font-size:12px;color:#d3e1d9;margin:8px 0 0;max-width:640px;line-height:1.5;}
 .ask-notice a{color:#E5BD82;text-decoration:underline;}
 .ask-window{margin-top:16px;max-width:640px;border-radius:16px;background:rgba(3,44,45,.67);border:1px solid rgba(246,242,225,.31);padding:16px;}
+.ask-window[hidden]{display:none !important;}
 .ask-log{font-size:14px;line-height:1.6;color:#F5F4ED;max-height:320px;overflow:auto;}
+.ask-q{font-weight:600;margin:0 0 6px;}
+.ask-a{margin:0 0 14px;opacity:.92;}
 .ask-follow{display:flex;gap:8px;margin-top:12px;}
 .ask-follow input{flex:1;border-radius:12px;padding:10px 12px;border:1px solid rgba(229,189,130,.55);background:rgba(0,0,0,.25);color:#F5F4ED;}
 .ask-actions{display:flex;gap:8px;margin-top:12px;}
@@ -199,7 +200,7 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
     <!-- ASK-01 Ask 3Promises TEST UI -->
     <div class="ask-wrap" id="askBlock" aria-labelledby="ask-title">
       <h2 class="ask-title" id="ask-title">Ask 3Promises</h2>
-      <form class="ask-form" id="askForm">
+      <form class="ask-form" id="askForm" onsubmit="return false;">
         <input class="ask-input" id="askInput" type="text" placeholder="What would you like to know?" autocomplete="off" maxlength="1000" aria-label="What would you like to know?">
         <button class="ask-submit" type="submit" aria-label="Ask">↑</button>
       </form>
@@ -207,7 +208,7 @@ blockquote{font-size:clamp(22px,2.5vw,32px);line-height:1.42;letter-spacing:-.02
       <p class="ask-notice">AI information assistant. Please do not share personal or confidential information. Not for emergencies or incident reports. <a href="/privacy.html">Privacy notice</a></p>
       <div class="ask-window" id="askWindow" hidden>
         <div class="ask-log" id="askLog" aria-live="polite"></div>
-        <form class="ask-follow" id="askFollow">
+        <form class="ask-follow" id="askFollow" onsubmit="return false;">
           <input id="askFollowInput" type="text" placeholder="Follow up..." autocomplete="off">
           <button type="submit">Send</button>
         </form>
@@ -338,29 +339,31 @@ document.addEventListener('click',function(e){
 </script>
 <script>
 (function(){
-var form=document.getElementById('askForm');
-var input=document.getElementById('askInput');
-var win=document.getElementById('askWindow');
-var log=document.getElementById('askLog');
-if(!form)return;
-function openWin(q){
-  win.hidden=false;
-  var p=document.createElement('p');
-  p.textContent=q;
-  log.appendChild(p);
-  var l=document.createElement('p');
-  l.textContent='TEST UI only — backend not connected yet.';
-  log.appendChild(l);
+function $(id){return document.getElementById(id);}
+var form=$('askForm'), input=$('askInput'), win=$('askWindow'), log=$('askLog');
+var follow=$('askFollow'), followInput=$('askFollowInput');
+if(!form||!input||!win||!log)return;
+function showWin(){ win.hidden=false; win.removeAttribute('hidden'); win.style.display='block'; }
+function addQA(q){
+  var qp=document.createElement('p'); qp.className='ask-q'; qp.textContent=q;
+  var ap=document.createElement('p'); ap.className='ask-a'; ap.textContent='TEST UI only — backend not connected yet.';
+  log.appendChild(qp); log.appendChild(ap);
+  log.scrollTop=log.scrollHeight;
 }
-form.addEventListener('submit',function(e){
-  e.preventDefault();
-  var q=input.value.trim();
-  if(!q)return;
-  openWin(q);
-  input.value='';
-});
-document.getElementById('askClose').addEventListener('click',function(){win.hidden=true;});
-document.getElementById('askClear').addEventListener('click',function(){log.innerHTML='';});
+function submitQ(src){
+  var q=(src&&src.value||'').trim();
+  if(!q)return false;
+  showWin();
+  addQA(q);
+  src.value='';
+  if(src===input){ try{input.focus();}catch(e){} }
+  return false;
+}
+form.addEventListener('submit',function(e){ if(e)e.preventDefault(); if(e)e.stopPropagation(); submitQ(input); return false; });
+if(follow){ follow.addEventListener('submit',function(e){ if(e)e.preventDefault(); if(e)e.stopPropagation(); submitQ(followInput); return false; }); }
+var clearBtn=$('askClear'), closeBtn=$('askClose');
+if(clearBtn)clearBtn.addEventListener('click',function(){ log.innerHTML=''; if(followInput)followInput.value=''; });
+if(closeBtn)closeBtn.addEventListener('click',function(){ win.hidden=true; win.style.display='none'; });
 })();
 </script>
 <script src="js/i18n.js" defer></script>
