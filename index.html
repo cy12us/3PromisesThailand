@@ -343,19 +343,34 @@ function $(id){return document.getElementById(id);}
 var input=$('askInput'), btn=$('askSubmit'), win=$('askWindow'), log=$('askLog');
 var fInput=$('askFollowInput'), fBtn=$('askFollowBtn');
 if(!input||!btn||!win||!log)return;
+var TEST_URL='https://igiotdsfolmftkexbwmx.supabase.co/functions/v1/ask-3promises';
+var TEST_KEY='sb_publishable_MTZ0EdQ7i1Hrx7sefVdRnQ_CPmjnJOY';
+var history=[];
 function showWin(){ win.hidden=false; win.removeAttribute('hidden'); win.style.display='block'; }
-function addQA(q){
+function addQ(q){
   var qp=document.createElement('p'); qp.className='ask-q'; qp.textContent=q;
-  var ap=document.createElement('p'); ap.className='ask-a'; ap.textContent='TEST UI only — backend not connected yet.';
-  log.appendChild(qp); log.appendChild(ap);
-  log.scrollTop=log.scrollHeight;
+  log.appendChild(qp); log.scrollTop=log.scrollHeight; return qp;
 }
-function submitFrom(el){
+function addA(t){
+  var ap=document.createElement('p'); ap.className='ask-a'; ap.textContent=t;
+  log.appendChild(ap); log.scrollTop=log.scrollHeight;
+}
+async function submitFrom(el){
   var q=(el&&el.value||'').trim();
   if(!q) return;
-  showWin();
-  addQA(q);
-  el.value='';
+  showWin(); addQ(q); el.value='';
+  addA('Thinking...');
+  try{
+    var resp=await fetch(TEST_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','apikey':TEST_KEY,'Authorization':'Bearer '+TEST_KEY},
+      body:JSON.stringify({message:q,history:history})
+    });
+    var data=await resp.json();
+    log.lastChild.remove();
+    if(data.answer){ addA(data.answer); history.push({role:'user',content:q},{role:'assistant',content:data.answer}); history=history.slice(-12); }
+    else{ addA('TEST: '+(data.code||'unavailable')+'.'); }
+  }catch(e){ if(log.lastChild)log.lastChild.remove(); addA('TEST: could not reach backend.'); }
 }
 btn.addEventListener('click',function(){ submitFrom(input); });
 input.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); submitFrom(input); } });
@@ -364,9 +379,9 @@ if(fBtn&&fInput){
   fInput.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); submitFrom(fInput); } });
 }
 var clearBtn=$('askClear'), closeBtn=$('askClose');
-if(clearBtn)clearBtn.addEventListener('click',function(){ log.innerHTML=''; if(fInput)fInput.value=''; });
+if(clearBtn)clearBtn.addEventListener('click',function(){ log.innerHTML=''; history=[]; if(fInput)fInput.value=''; });
 if(closeBtn)closeBtn.addEventListener('click',function(){ win.hidden=true; win.style.display='none'; });
-window.addEventListener('pagehide',function(){ try{ log.innerHTML=''; }catch(e){} });
+window.addEventListener('pagehide',function(){ try{ log.innerHTML=''; history=[]; }catch(e){} });
 })();
 </script>
 <script src="js/i18n.js" defer></script>
